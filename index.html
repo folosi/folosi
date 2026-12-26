@@ -625,10 +625,10 @@ var I18N = {
     'ob.monthTotal':'إجمالي الشهر','ob.paidIn':'اتدفع في {month}','ob.left':'الباقي','ob.items':'بنود الشهر',
     'ob.emptyTitle':'مفيش التزامات','ob.emptyBody':'إيجار، قسط، نت، موبايل… ضيفهم هنا والمبلغ هيتخصم من المتاح.',
     'ob.add':'ضيف التزام','ob.paid':'اتدفع',
-    'bk.total':'فلوسك كلها','bk.free':'لسه مش موزع','bk.over':'الموزع أكتر من فلوسك','bk.parts':'الأجزاء',
+    'bk.total':'فلوسك اللي بتتقسم','bk.free':'لسه مش موزع','bk.over':'الموزع أكتر من فلوسك','bk.parts':'الأجزاء',
     'bk.partsCount':'{n} أجزاء','bk.spent':'مصروف الشهر {x} • الباقي {y}',
     'bk.emptyTitle':'قسّم فلوسك زي ما تحب','bk.emptyBody':'بنزين، أكل وشرب، إيجار… كل جزء بنسبة من فلوسك أو بمبلغ ثابت.',
-    'bk.add':'ضيف جزء','bk.hint':'النسبة بتتحسب من إجمالي فلوسك، فلو الرصيد زاد أو قل الأجزاء بتتظبط لوحدها.',
+    'bk.add':'ضيف جزء','bk.hint':'النسبة بتتحسب من رصيدك من غير الأمانات، فلو الرصيد زاد أو قل الأجزاء بتتظبط لوحدها.',
     'bk.fixedTag':'ثابت',
     'common.save':'حفظ','common.cancel':'إلغاء','common.delete':'حذف','common.sure':'متأكد؟','common.saved':'تم الحفظ','common.deleted':'اتحذف',
     'accf.new':'حساب جديد','accf.edit':'تعديل الحساب','accf.name':'اسم الحساب','accf.namePh':'مثال: حسابي في CIB',
@@ -696,10 +696,10 @@ var I18N = {
     'ob.monthTotal':'This month','ob.paidIn':'Paid in {month}','ob.left':'Left','ob.items':'Items',
     'ob.emptyTitle':'No bills','ob.emptyBody':'Rent, instalments, internet, phone… add them here and they come off what is available.',
     'ob.add':'Add bill','ob.paid':'paid',
-    'bk.total':'All your money','bk.free':'Not split yet','bk.over':'Split is more than your money','bk.parts':'Parts',
+    'bk.total':'Money to split','bk.free':'Not split yet','bk.over':'Split is more than your money','bk.parts':'Parts',
     'bk.partsCount':'{n} parts','bk.spent':'Spent this month {x} • Left {y}',
     'bk.emptyTitle':'Split your money your way','bk.emptyBody':'Fuel, food, rent… each part as a share of your money or a fixed amount.',
-    'bk.add':'Add part','bk.hint':'Shares follow your total, so the parts adjust when the balance moves.',
+    'bk.add':'Add part','bk.hint':'Shares follow your balance (holding money aside), so the parts adjust when it moves.',
     'bk.fixedTag':'Fixed',
     'common.save':'Save','common.cancel':'Cancel','common.delete':'Delete','common.sure':'Are you sure?','common.saved':'Saved','common.deleted':'Deleted',
     'accf.new':'New account','accf.edit':'Edit account','accf.name':'Account name','accf.namePh':'e.g. My CIB account',
@@ -927,7 +927,7 @@ function renderHome(){
 function renderAccounts(){
   var T = totals();
   var h = '<section class="section" style="margin-top:6px"><div class="card">'
-        + '<div class="total-line"><span>'+t('acc.total')+'</span><b><bdi>'+fmt(T.total)+'</bdi> '+cur()+'</b></div>';
+        + '<div class="total-line"><span>'+t('acc.total')+'</span><b><bdi>'+fmt(T.basic)+'</bdi> '+cur()+'</b></div>';
   if(state.accounts.length){
     h += '<ul class="list">';
     state.accounts.forEach(function(a){
@@ -1012,9 +1012,9 @@ function renderBuckets(){
   var T = totals();
   var allocated = 0;
   state.buckets.forEach(function(b){ allocated += bucketAmount(b); });
-  var free = T.total - allocated;
+  var free = T.basic - allocated;
   var h = '<section class="section" style="margin-top:6px"><div class="card">'
-        + '<div class="total-line"><span>'+t('bk.total')+'</span><b><bdi>'+fmt(T.total)+'</bdi> '+cur()+'</b></div>'
+        + '<div class="total-line"><span>'+t('bk.total')+'</span><b><bdi>'+fmt(T.basic)+'</bdi> '+cur()+'</b></div>'
         + '<div class="total-line"><span>'+(free>=0?t('bk.free'):t('bk.over'))+'</span>'
         + '<b style="'+(free<0?'color:var(--neg)':'')+'"><bdi>'+fmt(Math.abs(free))+'</bdi> '+cur()+'</b></div>';
   if(state.buckets.length){

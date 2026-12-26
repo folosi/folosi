@@ -362,6 +362,28 @@ html[data-theme="3"] .inp{border-radius:14px;height:52px}
 html[data-theme="3"] .readout{border-radius:16px}
 html[data-theme="3"] .lang-btn{background:var(--surface);border:1px solid var(--line);color:var(--text)}
 
+.brand-mark{overflow:hidden;padding:0}
+.brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.avatar-lg{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-size:34px;font-weight:600;position:relative;margin:0 auto}
+.avatar-lg img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.avatar-lg .cam{position:absolute;inset-inline-end:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;
+  background:var(--accent);color:#fff;display:grid;place-items:center;border:3px solid var(--surface)}
+.profcard{padding:22px 16px 18px;text-align:center}
+.profhint{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.7}
+.linkbtn{font-size:12.5px;color:var(--neg);margin-top:8px;font-weight:500}
+.pad{padding:4px 16px 16px}
+.biorow{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+.biorow .rmain{flex:1;text-align:start}
+.biorow .rt{font-size:14.5px;font-weight:500}
+.biorow .rs{font-size:12px;color:var(--faint);margin-top:2px;line-height:1.6}
+.sw{width:46px;height:28px;border-radius:14px;background:var(--switch-off);position:relative;flex:0 0 auto;transition:background .18s}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .18s;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sw.on{background:var(--accent)}
+.sw.on:after{inset-inline-start:21px}
+.biobtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:52px;border-radius:16px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15px;margin-bottom:10px;border:1px solid rgba(10,126,164,.18)}
+
 /* ---------- قفل التطبيق ---------- */
 .lockwrap{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
 .lockcard{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.10);text-align:center}
@@ -379,14 +401,14 @@ html[data-locked="1"] .app{filter:blur(6px)}
   <header class="topbar" id="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
+        <button class="brand-mark" id="brandMark" data-act="profile" aria-label="profile">
           <svg width="21" height="21" viewBox="0 0 200 200" fill="none">
             <rect x="44" y="80" width="112" height="70" rx="19" stroke="currentColor" stroke-width="8"/>
             <path d="M44 106h112" stroke="currentColor" stroke-width="8"/>
             <circle cx="127" cy="120" r="11" fill="currentColor"/>
             <circle cx="127" cy="62" r="9" fill="currentColor"/>
           </svg>
-        </div>
+        </button>
         <div class="brand-name" id="brandName">فلوسي</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
@@ -410,6 +432,7 @@ html[data-locked="1"] .app{filter:blur(6px)}
 </section>
 <div class="toast" id="toast"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
+<input type="file" id="photoInput" accept="image/*" hidden>
 <script>
 /* المظهر: ?v=1 (Midnight) أو ?v=2 (Paper) */
 (function(){
@@ -450,6 +473,33 @@ function saveState(){
   catch(e){ toast('مش قادر أحفظ على الجهاز'); }
 }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function profile(){ if(!state.profile) state.profile = {name:'', birth:'', email:'', phone:'', photo:''}; return state.profile; }
+function myName(){
+  var p = profile(), a = authGet();
+  return (p.name || (a && a.name) || '').trim();
+}
+function initials(n){
+  n = (n || '').trim();
+  if(!n) return 'ف';
+  var parts = n.split(/\s+/);
+  return parts.length > 1 ? (parts[0].charAt(0) + parts[1].charAt(0)) : n.charAt(0);
+}
+function ageFrom(birth){
+  if(!birth) return null;
+  var d = new Date(birth); if(isNaN(d.getTime())) return null;
+  var t = new Date(), a = t.getFullYear() - d.getFullYear();
+  var m = t.getMonth() - d.getMonth();
+  if(m < 0 || (m === 0 && t.getDate() < d.getDate())) a--;
+  return (a >= 0 && a < 130) ? a : null;
+}
+function greetKey(){
+  var h = new Date().getHours();
+  if(h >= 5 && h < 12) return 'morning';
+  if(h >= 12 && h < 18) return 'afternoon';
+  if(h >= 18 && h < 22) return 'evening';
+  return 'night';
+}
+function greeting(){ return t('greet.' + greetKey()); }
 function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -630,6 +680,19 @@ var I18N = {
     'bk.emptyTitle':'قسّم فلوسك زي ما تحب','bk.emptyBody':'بنزين، أكل وشرب، إيجار… كل جزء بنسبة من فلوسك أو بمبلغ ثابت.',
     'bk.add':'ضيف جزء','bk.hint':'النسبة بتتحسب من رصيدك من غير الأمانات، فلو الرصيد زاد أو قل الأجزاء بتتظبط لوحدها.',
     'bk.fixedTag':'ثابت',
+    'greet.morning':'صباح الخير','greet.afternoon':'مساء الخير','greet.evening':'مساء الخير','greet.night':'تصبح على خير',
+    'greet.sub':'أهلاً بيك — فلوسك كلها في مكان واحد.',
+    'title.profile':'الملف الشخصي','sub.profile':'صورتك واسمك وبياناتك — انت اللي بتتحكم فيها.',
+    'prof.photoHint':'اضغط على الصورة تغيّرها من موبايلك.',
+    'prof.removePhoto':'شيل الصورة','prof.name':'الاسم','prof.namePh':'اسمك',
+    'prof.birth':'تاريخ الميلاد','prof.age':'{n} سنة','prof.email':'الإيميل','prof.emailPh':'name@example.com',
+    'prof.phone':'رقم التليفون','prof.phonePh':'01xxxxxxxxx',
+    'prof.saved':'بياناتك اتحفظت','prof.sec':'الأمان','prof.bio':'افتح ببصمة','prof.bioOn':'البصمة شغالة — افتح التطبيق ببصمتك من غير باسورد.',
+    'prof.bioOff':'فعّل البصمة عشان تفتح التطبيق من غير ما تكتب الباسورد كل مرة.',
+    'prof.bioNo':'الجهاز أو المتصفح ده مش بيدعم البصمة. الباسورد هو اللي شغال.',
+    'prof.bioDone':'البصمة اتفعّلت','prof.bioFail':'مش قادر أفعّل البصمة — جرب تاني',
+    'prof.back':'رجوع',
+    'bio.btn':'افتح ببصمتك','bio.err':'البصمة مامشتش — اكتب الباسورد','bio.wait':'بصمة…',
     'common.save':'حفظ','common.cancel':'إلغاء','common.delete':'حذف','common.sure':'متأكد؟','common.saved':'تم الحفظ','common.deleted':'اتحذف',
     'accf.new':'حساب جديد','accf.edit':'تعديل الحساب','accf.name':'اسم الحساب','accf.namePh':'مثال: حسابي في CIB',
     'accf.kind':'النوع','accf.last4':'آخر 4 أرقام','accf.optional':'اختياري','accf.bank':'البنك / المحفظة',
@@ -701,6 +764,19 @@ var I18N = {
     'bk.emptyTitle':'Split your money your way','bk.emptyBody':'Fuel, food, rent… each part as a share of your money or a fixed amount.',
     'bk.add':'Add part','bk.hint':'Shares follow your balance (holding money aside), so the parts adjust when it moves.',
     'bk.fixedTag':'Fixed',
+    'greet.morning':'Good morning','greet.afternoon':'Good afternoon','greet.evening':'Good evening','greet.night':'Good night',
+    'greet.sub':'Welcome back — all your money in one place.',
+    'title.profile':'Profile','sub.profile':'Your photo, name and details — all under your control.',
+    'prof.photoHint':'Tap the picture to change it from your phone.',
+    'prof.removePhoto':'Remove photo','prof.name':'Name','prof.namePh':'Your name',
+    'prof.birth':'Date of birth','prof.age':'{n} years old','prof.email':'Email','prof.emailPh':'name@example.com',
+    'prof.phone':'Phone','prof.phonePh':'01xxxxxxxxx',
+    'prof.saved':'Profile saved','prof.sec':'Security','prof.bio':'Unlock with biometrics','prof.bioOn':'Biometrics on — open the app with your fingerprint or face.',
+    'prof.bioOff':'Turn on biometrics to open the app without typing the password every time.',
+    'prof.bioNo':'This device or browser has no biometric support. The password still works.',
+    'prof.bioDone':'Biometrics enabled','prof.bioFail':'Could not enable biometrics — try again',
+    'prof.back':'Back',
+    'bio.btn':'Unlock with biometrics','bio.err':'Biometrics did not work — type your password','bio.wait':'Waiting for biometrics…',
     'common.save':'Save','common.cancel':'Cancel','common.delete':'Delete','common.sure':'Are you sure?','common.saved':'Saved','common.deleted':'Deleted',
     'accf.new':'New account','accf.edit':'Edit account','accf.name':'Account name','accf.namePh':'e.g. My CIB account',
     'accf.kind':'Type','accf.last4':'Last 4 digits','accf.optional':'Optional','accf.bank':'Bank / wallet',
@@ -803,6 +879,39 @@ function accountById(id){ return state.accounts.filter(function(x){return x.id==
 function kindLabel(k){ return t('kind.' + k); }
 function debtLabel(k){ return t('debt.' + k); }
 
+/* ---------------- الملف الشخصي ---------------- */
+function renderProfile(){
+  var p = profile();
+  var age = ageFrom(p.birth);
+  var bio = !!bioGet();
+  var h = '';
+  h += '<button class="linkbtn" style="color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:6px" data-act="tab" data-tab="home">'
+     + '<span style="display:inline-flex;transform:scaleX(-1)">'+ic('chev',16)+'</span>' + t('prof.back') + '</button>';
+  h += '<section class="section" style="margin-top:0"><div class="card profcard">'
+     + '<button class="avatar-lg" data-act="pick-photo">'
+     + (p.photo ? '<img src="'+p.photo+'" alt="">' : '<span>'+esc(initials(p.name || myName()))+'</span>')
+     + '<i class="cam">'+ic('plus',15)+'</i></button>'
+     + '<div class="profhint">'+t('prof.photoHint')+'</div>'
+     + (p.photo ? '<button class="linkbtn" data-act="del-photo">'+t('prof.removePhoto')+'</button>' : '')
+     + '</div></section>';
+  h += '<section class="section"><div class="card"><div class="pad">'
+     + '<div class="field"><label>'+t('prof.name')+'</label><input id="pName" class="inp" value="'+esc(p.name)+'" placeholder="'+t('prof.namePh')+'"></div>'
+     + '<div class="field"><label>'+t('prof.birth')+'</label><input id="pBirth" class="inp" type="date" value="'+esc(p.birth)+'"></div>'
+     + (age !== null ? '<div class="hint" style="margin-top:-6px">'+t('prof.age',{n:age})+'</div>' : '')
+     + '<div class="field"><label>'+t('prof.email')+'</label><input id="pEmail" class="inp" type="email" inputmode="email" dir="ltr" value="'+esc(p.email)+'" placeholder="'+t('prof.emailPh')+'"></div>'
+     + '<div class="field"><label>'+t('prof.phone')+'</label><input id="pPhone" class="inp" type="tel" inputmode="tel" dir="ltr" value="'+esc(p.phone)+'" placeholder="'+t('prof.phonePh')+'"></div>'
+     + '</div></div></section>';
+  h += '<button class="btn primary" data-act="save-profile">'+t('common.save')+'</button>';
+  h += '<section class="section"><div class="section-head"><h2>'+t('prof.sec')+'</h2></div><div class="card">'
+     + '<div class="biorow"><div class="rmain"><div class="rt">'+t('prof.bio')+'</div>'
+     + '<div class="rs">'+(bio ? t('prof.bioOn') : (bioSupported() ? t('prof.bioOff') : t('prof.bioNo')))+'</div></div>'
+     + '<button class="sw'+(bio?' on':'')+'" data-act="toggle-bio" aria-label="biometrics"></button></div>'
+     + '</div></section>';
+  h += '<button class="btn" style="margin-top:10px" data-act="lock-now">'+lt('lock')+'</button>';
+  h += '<button class="btn ghost" style="margin-top:8px" data-act="logout">'+lt('logout')+'</button>';
+  return h;
+}
+
 /* ---------------- التنقل ---------------- */
 var TABS = ['home','accounts','debts','obligations','buckets'];
 var TAB_ICONS = {home:'home', accounts:'wallet', debts:'debts', obligations:'calendar', buckets:'pie'};
@@ -817,11 +926,18 @@ function renderTabs(){
 }
 function render(){
   var tab = state.ui.tab || 'home';
-  document.getElementById('pageTitle').textContent = t('title.' + tab);
-  document.getElementById('pageSub').textContent = t('sub.' + tab);
-  document.title = t('app') + ' — ' + t('title.' + tab);
+  var nm = myName();
+  if(tab === 'home'){
+    document.getElementById('pageTitle').textContent = greeting() + (nm ? '، ' + nm : '');
+    document.getElementById('pageSub').textContent = t('greet.sub');
+  } else {
+    document.getElementById('pageTitle').textContent = t('title.' + tab);
+    document.getElementById('pageSub').textContent = t('sub.' + tab);
+  }
+  document.title = t('app') + ' — ' + (tab === 'home' ? greeting() : t('title.' + tab));
   var v = document.getElementById('view');
-  if(tab === 'accounts') v.innerHTML = renderAccounts();
+  if(tab === 'profile') v.innerHTML = renderProfile();
+  else if(tab === 'accounts') v.innerHTML = renderAccounts();
   else if(tab === 'debts') v.innerHTML = renderDebts();
   else if(tab === 'obligations') v.innerHTML = renderObligations();
   else if(tab === 'buckets') v.innerHTML = renderBuckets();
@@ -829,6 +945,12 @@ function render(){
   renderTabs();
   var bn = document.getElementById('brandName');
   if(bn) bn.textContent = t('app');
+  var bm = document.getElementById('brandMark');
+  if(bm){
+    var ph = profile().photo;
+    bm.innerHTML = ph ? '<img src="'+ph+'" alt="">'
+      : '<svg width="21" height="21" viewBox="0 0 200 200" fill="none"><rect x="44" y="80" width="112" height="70" rx="19" stroke="currentColor" stroke-width="8"/><path d="M44 106h112" stroke="currentColor" stroke-width="8"/><circle cx="127" cy="120" r="11" fill="currentColor"/><circle cx="127" cy="62" r="9" fill="currentColor"/></svg>';
+  }
   var lb = document.getElementById('langBtn');
   if(lb) lb.textContent = (LANG === 'ar') ? 'EN' : 'ع';
   window.scrollTo(0,0);
@@ -1310,6 +1432,29 @@ document.addEventListener('click', function(ev){
       state.ui.tab = el.dataset.tab; saveState(); render(); break;
     case 'close-sheet':
       closeSheet(); break;
+    case 'profile': closeSheet(); state.ui.tab = 'profile'; saveState(); render(); break;
+    case 'save-profile': {
+      var p = profile();
+      p.name = val('pName'); p.birth = val('pBirth'); p.email = val('pEmail'); p.phone = val('pPhone');
+      saveState(); render(); toast(t('prof.saved'));
+      break;
+    }
+    case 'pick-photo': byId('photoInput').click(); break;
+    case 'del-photo': {
+      var pd = profile(); pd.photo = ''; saveState(); render(); toast(t('common.deleted'));
+      break;
+    }
+    case 'toggle-bio': {
+      if(bioGet()){
+        bioDisable(); render(); toast(t('common.saved'));
+      } else if(!bioSupported()){
+        toast(t('prof.bioNo'));
+      } else {
+        bioEnable().then(function(){ render(); toast(t('prof.bioDone')); })
+          .catch(function(){ toast(t('prof.bioFail')); });
+      }
+      break;
+    }
     case 'settings':
       settingsSheet(); break;
     case 'toggle-lang':
@@ -1554,6 +1699,30 @@ window.addEventListener('scroll', function(){
   if(window.scrollY > 6) tb.classList.add('scrolled'); else tb.classList.remove('scrolled');
 });
 
+byId('photoInput').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var S = 320, cv = document.createElement('canvas');
+        cv.width = S; cv.height = S;
+        var ctx = cv.getContext('2d');
+        var scale = Math.max(S / img.width, S / img.height);
+        var w = img.width * scale, hh = img.height * scale;
+        ctx.drawImage(img, (S - w) / 2, (S - hh) / 2, w, hh);
+        profile().photo = cv.toDataURL('image/jpeg', 0.86);
+        saveState(); render(); toast(t('prof.saved'));
+      }catch(err){ toast(t('prof.bioFail')); }
+    };
+    img.onerror = function(){ toast(t('prof.bioFail')); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(f);
+});
 byId('importFile').addEventListener('change', function(e){
   var f = e.target.files && e.target.files[0];
   if(f) importBackup(f);
@@ -1595,6 +1764,60 @@ function derivePw(pw, saltHex){
       return crypto.subtle.deriveBits({name:'PBKDF2', salt:fromHex(saltHex), iterations:150000, hash:'SHA-256'}, key, 256);
     }).then(toHex);
 }
+/* ---------- البصمة / Face ID: مفتاح محلي على الجهاز، مفيش سيرفر ---------- */
+var BIO_KEY = 'folosi.bio';
+function bioGet(){ try{ return JSON.parse(localStorage.getItem(BIO_KEY) || 'null'); }catch(e){ return null; } }
+function bioSupported(){
+  return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create
+            && navigator.credentials.get && window.isSecureContext);
+}
+function bufToB64(buf){
+  var b = new Uint8Array(buf), s = '';
+  for(var i=0;i<b.length;i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64ToBuf(str){
+  var s = String(str).replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length % 4) s += '=';
+  var bin = atob(s), a = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i);
+  return a.buffer;
+}
+function bioEnable(){
+  if(!bioSupported()) return Promise.reject(new Error('unsupported'));
+  var a = authGet() || {};
+  var uidBytes = new Uint8Array(16); crypto.getRandomValues(uidBytes);
+  var nm = myName() || 'folosi';
+  return navigator.credentials.create({publicKey:{
+    challenge: crypto.getRandomValues(new Uint8Array(32)),
+    rp: {id: location.hostname, name: t('app')},
+    user: {id: uidBytes, name: nm, displayName: nm},
+    pubKeyCredParams: [{type:'public-key', alg:-7}, {type:'public-key', alg:-257}],
+    authenticatorSelection: {authenticatorAttachment:'platform', userVerification:'required', residentKey:'preferred'},
+    timeout: 60000,
+    attestation: 'none'
+  }}).then(function(cred){
+    if(!cred || !cred.rawId) throw new Error('no credential');
+    localStorage.setItem(BIO_KEY, JSON.stringify({id: bufToB64(cred.rawId), at: Date.now()}));
+    return true;
+  });
+}
+function bioDisable(){ try{ localStorage.removeItem(BIO_KEY); }catch(e){} }
+function bioUnlock(){
+  var b = bioGet();
+  if(!b || !bioSupported()) return Promise.reject(new Error('unavailable'));
+  return navigator.credentials.get({publicKey:{
+    challenge: crypto.getRandomValues(new Uint8Array(32)),
+    rpId: location.hostname,
+    allowCredentials: [{type:'public-key', id: b64ToBuf(b.id)}],
+    userVerification: 'required',
+    timeout: 60000
+  }}).then(function(assert){
+    if(assert && assert.id === b.id){ startApp(); return true; }
+    throw new Error('mismatch');
+  });
+}
+
 function lockMarkup(mode){
   var a = authGet();
   var isNew = mode === 'create';
@@ -1606,6 +1829,9 @@ function lockMarkup(mode){
     + '<div class="field"><label>'+lt('pw')+'</label><input id="lkPw" class="inp" type="password" autocomplete="'+(isNew?'new-password':'current-password')+'" placeholder="••••••"></div>'
     + (isNew ? '<div class="field"><label>'+lt('pw2')+'</label><input id="lkPw2" class="inp" type="password" autocomplete="new-password" placeholder="••••••"></div>' : '')
     + '<div class="lkerr" id="lkErr"></div>'
+    + (isNew ? '' : '<button class="biobtn" id="lkBio" style="display:none">'
+        + '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 4.2c-2.1 0-4 .9-5.3 2.3"/><path d="M4.6 9.6A8.4 8.4 0 0 0 4 13.2c0 1.6.3 3 .9 4.3"/><path d="M8.4 19.2A8 8 0 0 1 7.4 15c0-2.5 2-4.6 4.6-4.6s4.6 2 4.6 4.6c0 1.4-.2 2.6-.7 3.8"/><path d="M12 7.6v7.4"/><path d="M15.6 6.4A6.6 6.6 0 0 1 18 11.4c0 1.1-.1 2.1-.4 3.1"/></svg>'
+        + lt('bio.btn') + '</button>')
     + '<button class="btn primary" id="lkGo">'+(isNew ? lt('create2') : lt('enter'))+'</button>'
     + '<p class="lkhint">'+(isNew ? lt('pwHint') : lt('forgot'))+'</p>'
     + '</div>';
@@ -1648,7 +1874,21 @@ function showLock(mode){
   }
   go.addEventListener('click', submit);
   [pw, pw2].forEach(function(f){ if(f) f.addEventListener('keydown', function(e){ if(e.key === 'Enter') submit(); }); });
-  setTimeout(function(){ if(pw) pw.focus(); }, 120);
+  var bioBtn = document.getElementById('lkBio');
+  if(bioBtn && bioGet() && bioSupported()){
+    bioBtn.style.display = 'flex';
+    bioBtn.addEventListener('click', function(){
+      bioBtn.disabled = true;
+      bioUnlock().then(function(){ /* startApp hides the lock */ })
+        .catch(function(){ err(lt('bio.err')); bioBtn.disabled = false; });
+    });
+    /* محاولة تلقائية مرة واحدة عند فتح الشاشة */
+    if(!showLock._tried){
+      showLock._tried = true;
+      setTimeout(function(){ if(document.getElementById('lkBio')) document.getElementById('lkBio').click(); }, 450);
+    }
+  }
+  setTimeout(function(){ if(pw && !(bioBtn && bioBtn.style.display !== 'none')) pw.focus(); }, 120);
 }
 function hideLock(){ var el = document.getElementById('lockwrap'); if(el){ el.style.display = 'none'; el.innerHTML = ''; } }
 function startApp(){

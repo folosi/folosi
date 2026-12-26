@@ -655,7 +655,7 @@ var I18N = {
     'title.buckets':'التقسيم','sub.buckets':'فلوسك مقسمة زي ما تحب',
     'home.total':'إجمالي فلوسك','home.available':'المتاح بعد الالتزامات',
     'home.iOwe':'عليّا','home.owedToMe':'ليّا','home.holding':'أمانات',
-    'home.holdingNote':'{x} ج.م منهم محجوزة أمانات — متخصومة من رصيدك.',
+    'home.holdingNote':'{x} ج.م أمانات محجوزة — مش من فلوسك ومش داخلة في الإجمالي.',
     'quick.sms':'رسالة بنك','quick.tx':'حركة جديدة','quick.account':'حساب جديد',
     'home.startTitle':'ابدأ بحساب واحد',
     'home.startBody':'ضيف حسابك (بنك، محفظة، أو كاش) بكتب الرصيد اللي فيه، وبعدها ابعتله رسالة بنك أو سجّل حركة.',
@@ -663,6 +663,8 @@ var I18N = {
     'link.allBuckets':'كل التقسيم','link.all':'الكل','link.allTx':'كل الحركات',
     'home.obLeft':'المتبقي في {month}','home.paidThisMonth':'مدفوع الشهر ده','home.dueOn':'يوم {d} من الشهر',
     'section.recent':'آخر الحركات','home.noTx':'مفيش حركات لسه',
+    'mv.hold':'أمانة — {n}','mv.holdBack':'رجّعت أمانة {n}','mv.tag':'أمانة',
+    'acc.heldOut':'منها {x} ج.م أمانات مش من فلوسك.',
     'home.noTxBody':'الصق رسالة من البنك وهي هتتقرأ لوحدها، أو سجّل حركة بإيدك.',
     'footer':'فلوسي — بياناتك على الموبايل بس، مفيش سيرفر ومفيش نت.',
     'acc.total':'إجمالي الحسابات','kind.bank':'بنك','kind.wallet':'محفظة','kind.cash':'كاش',
@@ -739,7 +741,7 @@ var I18N = {
     'title.buckets':'Buckets','sub.buckets':'Your money split your way',
     'home.total':'Total money','home.available':'Left after bills',
     'home.iOwe':'I owe','home.owedToMe':'Owed to me','home.holding':'Holding',
-    'home.holdingNote':'{x} EGP of it is held for others — already taken out of your balance.',
+    'home.holdingNote':'{x} EGP is held for others — not counted in your money.',
     'quick.sms':'Bank SMS','quick.tx':'New entry','quick.account':'New account',
     'home.startTitle':'Start with one account',
     'home.startBody':'Add an account (bank, wallet or cash) with the balance in it, then paste a bank message or record an entry.',
@@ -747,6 +749,8 @@ var I18N = {
     'link.allBuckets':'See all','link.all':'All','link.allTx':'All entries',
     'home.obLeft':'Left in {month}','home.paidThisMonth':'Paid this month','home.dueOn':'Day {d} of the month',
     'section.recent':'Recent','home.noTx':'No entries yet',
+    'mv.hold':'Holding — {n}','mv.holdBack':'Returned holding — {n}','mv.tag':'Holding',
+    'acc.heldOut':'Includes {x} EGP held for others.',
     'home.noTxBody':'Paste a bank message and it reads itself, or record an entry by hand.',
     'footer':'Folosi — your data stays on the phone. No server, no internet.',
     'acc.total':'Total in accounts','kind.bank':'Bank','kind.wallet':'Wallet','kind.cash':'Cash',
@@ -830,29 +834,32 @@ function setLang(l){
 
 /* ---------------- حسابات مجمعة ---------------- */
 function totals(){
-  var total = 0, iOwe = 0, owedToMe = 0, holding = 0, obTotal = 0, obPaid = 0;
-  state.accounts.forEach(function(a){ total += num(a.balance); });
-  /* الأمانات بتتخصم من الحساب وقت إضافتها، فـ total هنا = الأساسي */
-  var basic = total;
+  var accSum = 0, iOwe = 0, owedToMe = 0, holding = 0, moved = 0, obTotal = 0, obPaid = 0;
+  state.accounts.forEach(function(a){ accSum += num(a.balance); });
+  var basic = accSum;
   state.debts.forEach(function(d){
     if(d.settled) return;
     if(d.dir === 'i_owe') iOwe += num(d.amount);
     else if(d.dir === 'owed_to_me') owedToMe += num(d.amount);
-    else holding += num(d.amount);
+    else { holding += num(d.amount); if(d.moved) moved += num(d.amount); }
   });
   state.obligations.forEach(function(o){
     obTotal += num(o.amount);
     if(paidThisMonth(o)) obPaid += num(o.amount);
   });
   var obRemain = Math.max(0, obTotal - obPaid);
-  return {total: basic + holding, basic: basic, iOwe:iOwe, owedToMe:owedToMe, holding:holding,
+  /* الأمانة مش من فلوسه. لو اتخصمت من حساب فهي متشالة أصلاً من basic،
+     ولو لسه مااتخصمتش (أمانة قديمة أو من غير حساب) بنشيلها من الإجمالي هنا. */
+  var heldOut = Math.max(0, holding - moved);
+  var total = basic - heldOut;
+  return {total: total, basic: basic, iOwe:iOwe, owedToMe:owedToMe, holding:holding, heldOut:heldOut,
           obTotal:obTotal, obPaid:obPaid, obRemain:obRemain,
-          available: basic - iOwe - obRemain};
+          available: total - iOwe - obRemain};
 }
 function paidThisMonth(o){ return Array.isArray(o.paidMonths) && o.paidMonths.indexOf(nowMonth()) >= 0; }
 function bucketAmount(b){
   var t2 = totals();
-  return b.mode === 'percent' ? t2.basic * num(b.value) / 100 : num(b.value);
+  return b.mode === 'percent' ? t2.total * num(b.value) / 100 : num(b.value);
 }
 function bucketSpent(b){
   var mk = nowMonth(), s = 0;
@@ -873,6 +880,38 @@ function releaseHolding(d){
   var a = accountById(d.acct);
   if(a){ a.balance = num(a.balance) + num(d.amount); }
   d.moved = false;
+}
+/* كل الحركات: الحركات العادية + الأمانات (بتنزل من فلوسه وقت الاستلام وترجع وقت التسليم) */
+function movements(){
+  var out = [];
+  state.txs.forEach(function(x){
+    out.push({k:'tx', id:x.id, date:x.date, note:(x.note || (x.dir==='in' ? t('tx.in') : t('tx.out'))),
+              amt:num(x.amount), dir:x.dir, acct:x.accountId, src:x.source});
+  });
+  state.debts.forEach(function(d){
+    if(d.dir !== 'holding') return;
+    if(d.settled){
+      out.push({k:'debt', id:d.id, date:(d.settledAt || d.date), note:t('mv.holdBack', {n:d.name}),
+                amt:num(d.amount), dir:'in', acct:d.acct, src:'holding'});
+    } else {
+      out.push({k:'debt', id:d.id, date:d.date, note:t('mv.hold', {n:d.name}),
+                amt:num(d.amount), dir:'out', acct:d.acct, src:'holding'});
+    }
+  });
+  out.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  return out;
+}
+function mvRow(x){
+  var inc = x.dir === 'in';
+  var act = x.k === 'debt' ? 'edit-debt' : 'edit-tx';
+  var meta = [];
+  if(x.acct) meta.push(accountName(x.acct));
+  meta.push(fmtDate(x.date));
+  if(x.src === 'sms') meta.push(t('quick.sms'));
+  return '<li class="row tap" data-act="'+act+'" data-id="'+x.id+'"><span class="ri '+(inc?'in':'out')+'">'+ic(inc?'arrowIn':'arrowOut',18)+'</span>'
+     + '<div class="rmain"><div class="rt">'+esc(x.note)+'</div>'
+     + '<div class="rs">'+esc(meta.join(' • '))+'</div></div>'
+     + '<span class="ramt '+(inc?'in':'out')+'"><bdi>'+(inc?'+':'−')+fmt(x.amt)+'</bdi></span></li>';
 }
 function accountName(id){ var a = state.accounts.filter(function(x){return x.id===id;})[0]; return a ? a.name : '—'; }
 function accountById(id){ return state.accounts.filter(function(x){return x.id===id;})[0]; }
@@ -1023,19 +1062,13 @@ function renderHome(){
     h += '</div></section>';
   }
 
-  var recent = state.txs.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).slice(0,8);
+  var recent = movements().slice(0,8);
   h += '<section class="section"><div class="section-head"><h2>'+t('section.recent')+'</h2>';
   if(recent.length) h += '<button class="link" data-act="all-tx">'+t('link.allTx')+'</button>';
   h += '</div>';
   if(recent.length){
     h += '<div class="card"><ul class="list">';
-    recent.forEach(function(x){
-      var inc = x.dir === 'in';
-      h += '<li class="row tap" data-act="edit-tx" data-id="'+x.id+'"><span class="ri '+(inc?'in':'out')+'">'+ic(inc?'arrowIn':'arrowOut',18)+'</span>'
-         + '<div class="rmain"><div class="rt">'+esc(x.note || (inc?t('tx.in'):t('tx.out')))+'</div>'
-         + '<div class="rs">'+esc(accountName(x.accountId))+' • '+fmtDate(x.date)+(x.source==='sms'?' • '+t('quick.sms'):'')+'</div></div>'
-         + '<span class="ramt '+(inc?'in':'out')+'"><bdi>'+(inc?'+':'−')+fmt(x.amount)+'</bdi></span></li>';
-    });
+    recent.forEach(function(x){ h += mvRow(x); });
     h += '</ul></div>';
   } else {
     h += '<div class="card"><div class="empty"><b>'+t('home.noTx')+'</b>'+t('home.noTxBody')+'</div></div>';
@@ -1049,7 +1082,8 @@ function renderHome(){
 function renderAccounts(){
   var T = totals();
   var h = '<section class="section" style="margin-top:6px"><div class="card">'
-        + '<div class="total-line"><span>'+t('acc.total')+'</span><b><bdi>'+fmt(T.basic)+'</bdi> '+cur()+'</b></div>';
+        + '<div class="total-line"><span>'+t('acc.total')+'</span><b><bdi>'+fmt(T.basic)+'</bdi> '+cur()+'</b></div>'
+        + (T.heldOut > 0 ? '<div class="hint" style="margin:-6px 18px 10px">'+t('acc.heldOut', {x: fmt(T.heldOut)})+'</div>' : '');
   if(state.accounts.length){
     h += '<ul class="list">';
     state.accounts.forEach(function(a){
@@ -1293,17 +1327,10 @@ function txSheet(id){
   openSheet(x ? t('tx.edit') : t('tx.new'), h);
 }
 function txListSheet(){
-  if(!state.txs.length){ toast(t('tx.empty')); return; }
-  var list = state.txs.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var list = movements();
+  if(!list.length){ toast(t('tx.empty')); return; }
   var h = '<div class="card" style="margin:0 0 4px"><ul class="list">';
-  list.forEach(function(x){
-    var inc = x.dir === 'in';
-    h += '<li class="row tap" data-act="edit-tx" data-id="'+x.id+'">'
-       + '<span class="ri '+(inc?'in':'out')+'">'+ic(inc?'arrowIn':'arrowOut',18)+'</span>'
-       + '<div class="rmain"><div class="rt">'+esc(x.note || (inc?t('tx.in'):t('tx.out')))+'</div>'
-       + '<div class="rs">'+esc(accountName(x.accountId))+' • '+fmtDate(x.date)+(x.source==='sms'?' • '+t('quick.sms'):'')+'</div></div>'
-       + '<span class="ramt '+(inc?'in':'out')+'"><bdi>'+(inc?'+':'−')+fmt(x.amount)+'</bdi></span></li>';
-  });
+  list.forEach(function(x){ h += mvRow(x); });
   h += '</ul></div>';
   openSheet(t('tx.all'), h);
 }

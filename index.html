@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فلوسي</title>
+<meta name="theme-color" content="#F2F2F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فلوسي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="فلوسي — حساباتك وديونك والتزاماتك وتقسيم فلوسك، على موبايلك.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{
+  --font:'Plex Arabic',-apple-system,BlinkMacSystemFont,'SF Arabic',system-ui,sans-serif;
+  --pad:20px;
+  --r-lg:26px; --r-md:18px; --r-sm:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  font-size:15px; line-height:1.62; letter-spacing:0;
+  background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overscroll-behavior-y:contain;
+}
+bdi{unicode-bidi:isolate}
+.num,.hero-amount,.hero-grid b,.ramt,.bucket-amt,.total-line b,.ro b{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+
+/* ============ THEME 1 — Midnight ============ */
+html[data-theme="1"]{
+  --bg:#0A0E13; --surface:#121A22; --surface2:#161F29;
+  --line:#1E2833; --line-soft:#18212B;
+  --text:#F4F6F8; --muted:#8A96A4; --faint:#5E6B79;
+  --accent:#D9B87C; --accent-ink:#12181F; --accent-soft:rgba(217,184,124,.12);
+  --pos:#63C79B; --pos-soft:rgba(99,199,155,.12);
+  --neg:#E98B80; --neg-soft:rgba(233,139,128,.12);
+  --shadow:0 18px 40px -24px rgba(0,0,0,.9);
+  --tabshadow:0 18px 40px -14px rgba(0,0,0,.85);
+  --shadow-sm:0 1px 0 rgba(255,255,255,.03) inset;
+  --seg-bg:#151E27; --seg-on:#202B36;
+  --field:#141D26; --switch-off:#2B3846;
+}
+/* ============ THEME 2 — Paper ============ */
+html[data-theme="2"]{
+  --bg:#F5F3EE; --surface:#FFFFFF; --surface2:#FBFAF7;
+  --line:#E6E1D6; --line-soft:#EFEBE2;
+  --text:#12161A; --muted:#6E7681; --faint:#9AA1AA;
+  --accent:#0E6B4E; --accent-ink:#FFFFFF; --accent-soft:#E7F0EB;
+  --pos:#0E6B4E; --pos-soft:#E7F0EB;
+  --neg:#B3423A; --neg-soft:#FBEDEB;
+  --shadow:0 1px 2px rgba(18,22,26,.04), 0 16px 34px -22px rgba(18,22,26,.30);
+  --tabshadow:0 14px 34px -12px rgba(18,22,26,.28), 0 1px 2px rgba(18,22,26,.06);
+  --shadow-sm:none;
+  --seg-bg:#EDE9E0; --seg-on:#FFFFFF;
+  --field:#FBFAF7; --switch-off:#DDD8CD;
+}
+
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg)}
+
+/* ============ header ============ */
+.topbar{
+  position:sticky;top:0;z-index:30;background:var(--bg);
+  padding:calc(8px + env(safe-area-inset-top,0px)) var(--pad) 6px;
+  border-bottom:1px solid transparent;transition:border-color .25s ease;
+}
+.topbar.scrolled{border-bottom-color:var(--line-soft)}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;
+}
+html[data-theme="1"] .brand-mark{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(217,184,124,.28)}
+.brand-name{font-size:15px;font-weight:600;color:var(--muted)}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface);color:var(--muted);border:1px solid var(--line);
+}
+html[data-theme="1"] .icon-btn{background:transparent;border-color:var(--line)}
+.icon-btn:active{transform:scale(.95)}
+.lang-btn{height:36px;padding:0 12px;border-radius:18px;display:grid;place-items:center;font-size:12.5px;font-weight:600;background:var(--surface);color:var(--muted);border:1px solid var(--line);min-width:44px}
+.lang-btn:active{opacity:.7}
+h1.title{
+  font-size:30px;font-weight:700;line-height:1.24;margin:12px 0 2px;
+  color:var(--text);letter-spacing:0;
+}
+.subtitle{color:var(--muted);font-size:13px;margin:0 0 8px;font-weight:400}
+
+/* ============ layout ============ */
+main{padding:8px var(--pad) 132px}
+.section{margin:26px 0 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.section-head h2{font-size:16px;font-weight:600;margin:0;color:var(--text);letter-spacing:0}
+.link{color:var(--muted);font-size:12.5px;font-weight:500}
+.card{background:var(--surface);border-radius:var(--r-md);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+html[data-theme="1"] .card{box-shadow:none}
+.card.pad{padding:16px}
+
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:22px 22px 18px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-theme="1"] .hero{
+  background:radial-gradient(130% 100% at 88% -20%, #1C2A39 0%, #131D27 48%, #0F1720 100%);
+  border-color:#233240;
+}
+html[data-theme="1"] .hero:after{content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);pointer-events:none}
+html[data-theme="2"] .hero{background:transparent;border:0;box-shadow:none;padding:6px 2px 0;border-radius:0}
+.hero-label{font-size:12.5px;color:var(--muted);font-weight:500}
+.hero-amount{display:flex;align-items:baseline;gap:7px;font-size:42px;font-weight:700;
+  line-height:1.05;margin-top:4px;color:var(--text);letter-spacing:0}
+html[data-theme="2"] .hero-amount{font-size:46px;margin-top:6px}
+.hero-amount .cur{font-size:14px;font-weight:500;color:var(--muted)}
+.hero-avail{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hero-avail b{font-size:19px;font-weight:700;color:var(--accent)}
+.hero-avail b.neg{color:var(--neg)}
+html[data-theme="2"] .hero-avail{border-top:0;padding-top:0;margin-top:4px;justify-content:flex-start;gap:9px;font-size:13.5px}
+html[data-theme="2"] .hero-avail span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--accent);margin-inline-end:7px;vertical-align:middle;position:relative;top:-1px}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+html[data-theme="2"] .hero-grid{
+  margin-top:20px;padding:15px 0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-md);box-shadow:var(--shadow)
+}
+.hero-grid>div{text-align:center;padding:0 6px;border-inline-start:1px solid var(--line)}
+.hero-grid>div:last-child{border-inline-start:0}
+.hero-grid span{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.hero-grid b{display:block;font-size:15.5px;font-weight:600;margin-top:3px;color:var(--text)}
+.hero-note{font-size:11.5px;color:var(--faint);margin:12px 2px 0;text-align:center}
+
+/* ============ quick actions ============ */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 6px 11px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);
+  font-size:12px;font-weight:500;color:var(--text)}
+.quick button:active{opacity:.7}
+.quick .qi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent)}
+html[data-theme="2"] .quick{gap:8px;margin-top:22px}
+html[data-theme="2"] .quick button{background:transparent;border:0;border-radius:0;padding:0;gap:9px;
+  font-size:12px;color:var(--muted)}
+html[data-theme="2"] .quick .qi{width:52px;height:52px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);color:var(--accent)}
+
+/* ============ rows ============ */
+.list{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+.row:last-child{border-bottom:0}
+.row.tap:active{background:var(--surface2)}
+.row .ri{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600}
+.row .rmain{flex:1 1 auto;min-width:0}
+.row .rt{font-size:15px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rs{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ramt{font-size:15px;font-weight:600;white-space:nowrap;color:var(--text)}
+.row .ramt.in{color:var(--pos)}
+.row .ramt.out{color:var(--neg)}
+.row .ramt.mute{color:var(--faint)}
+.chev{color:var(--faint);flex:0 0 auto;display:grid;place-items:center}
+
+/* ============ totals / misc ============ */
+.total-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:14px 16px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--muted)}
+.total-line:last-child{border-bottom:0}
+.total-line b{font-size:17px;font-weight:700;color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:#FBF1DE;color:#8A5B12}
+.pill.good{background:var(--pos-soft);color:var(--pos)}
+.pill.bad{background:var(--neg-soft);color:var(--neg)}
+.empty{padding:30px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+.empty b{display:block;color:var(--text);font-size:15px;font-weight:600;margin-bottom:5px}
+.empty .btn{margin-top:14px}
+.footnote{text-align:center;color:var(--faint);font-size:11px;margin:30px 0 0;line-height:1.7}
+
+/* ============ bars & buckets ============ */
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line-soft);margin:2px 0 14px}
+.bar i{display:block;height:100%}
+.bucket-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.bucket-row:last-child{border-bottom:0}
+.bucket-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.bucket-name{flex:1 1 auto;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bucket-pct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bucket-amt{font-size:14px;font-weight:600;min-width:84px;text-align:end}
+.bucket-spent{font-size:11.5px;color:var(--faint);margin-top:-4px;padding:0 0 10px 0}
+
+/* ============ segmented ============ */
+.seg{display:flex;background:var(--seg-bg);border-radius:11px;padding:3px;gap:2px}
+.seg button{flex:1 1 0;padding:8px 6px;border-radius:8px;font-size:13px;font-weight:500;
+  color:var(--muted);text-align:center;transition:background .18s ease,color .18s ease}
+.seg button.on{background:var(--seg-on);color:var(--text);font-weight:600;
+  box-shadow:0 1px 3px rgba(10,14,20,.16)}
+html[data-theme="1"] .seg button.on{box-shadow:none;border:1px solid #2A3746}
+
+/* ============ switch ============ */
+.switch{position:relative;width:46px;height:28px;border-radius:99px;background:var(--switch-off);
+  flex:0 0 auto;transition:background .2s ease}
+.switch.on{background:var(--accent)}
+.switch i{position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease}
+.switch.on i{transform:translateX(var(--knob, -18px))}
+
+/* ============ tab bar ============ */
+html[dir="rtl"]{--knob:-18px}
+html[dir="ltr"]{--knob:18px}
+html[dir="ltr"] .chev svg{transform:rotate(180deg)}
+.tabbar{
+  position:fixed;z-index:40;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:calc(100% - 28px);max-width:492px;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  padding:6px;box-shadow:var(--tabshadow);
+}
+html[data-theme="1"] .tabbar{background:#121A23;border-color:#243140;
+  box-shadow:0 18px 40px -14px rgba(0,0,0,.85), 0 2px 0 rgba(255,255,255,.04) inset}
+.tabbar-in{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;
+  border-radius:18px;color:var(--faint);font-size:10px;font-weight:500;
+  transition:background .18s ease,color .18s ease}
+.tab svg{padding:0;box-sizing:content-box}
+.tab.on{color:var(--accent);font-weight:600;background:var(--accent-soft)}
+
+/* ============ sheet ============ */
+.backdrop{position:fixed;inset:0;background:rgba(6,9,13,.55);opacity:0;pointer-events:none;
+  transition:opacity .25s ease;z-index:50;backdrop-filter:none}
+html[data-theme="2"] .backdrop{background:rgba(24,28,33,.38)}
+.backdrop.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;right:0;left:0;bottom:0;z-index:60;background:var(--surface);
+  border-radius:24px 24px 0 0;max-width:520px;margin:0 auto;
+  transform:translateY(104%);transition:transform .32s cubic-bezier(.32,.72,0,1);
+  max-height:92vh;display:flex;flex-direction:column;
+  box-shadow:0 -20px 50px -20px rgba(0,0,0,.45)}
+html[data-theme="1"] .sheet{border:1px solid var(--line);border-bottom:0}
+.sheet.on{transform:translateY(0)}
+.sheet-grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:9px auto 0;flex:0 0 auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 4px;flex:0 0 auto}
+.sheet-head h2{font-size:18px;font-weight:600;margin:0;color:var(--text)}
+.sheet-x{width:30px;height:30px;border-radius:50%;background:var(--surface2);color:var(--muted);
+  display:grid;place-items:center;font-size:15px;line-height:1}
+html[data-theme="1"] .sheet-x{background:#1A242E}
+.sheet-body{padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* ============ toast ============ */
+.toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translate(-50%,14px);background:var(--text);color:var(--bg);
+  font-size:13px;font-weight:500;padding:11px 18px;border-radius:13px;opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;z-index:80;max-width:88%;text-align:center;
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ buttons ============ */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;
+  border-radius:14px;font-size:15px;font-weight:600;background:var(--surface2);color:var(--text);
+  border:1px solid var(--line)}
+.btn:active{opacity:.85}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);height:44px;font-size:14px}
+.btn.danger{color:var(--neg);background:var(--neg-soft);border-color:transparent}
+.btn.sm{height:40px;font-size:13.5px;border-radius:11px;width:auto;padding:0 16px}
+.btn-row{display:flex;gap:10px}
+
+/* ============ forms ============ */
+.field{margin:0 0 14px}
+.field>label{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin:0 2px 7px}
+.inp{width:100%;height:50px;border-radius:13px;border:1px solid var(--line);background:var(--field);
+  padding:0 14px;outline:none;font-size:15px;color:var(--text);
+  transition:border-color .18s ease,box-shadow .18s ease}
+textarea.inp{height:auto;padding:13px 14px;line-height:1.65;resize:vertical;min-height:104px}
+select.inp{appearance:none}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.inp::placeholder{color:var(--faint)}
+.hint{font-size:11.5px;color:var(--faint);margin:7px 2px 0;line-height:1.6}
+.hint.warn{color:#A8701A}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin:0 0 16px}
+.ro{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px}
+.ro span{color:var(--muted)}
+.ro b{font-weight:600;color:var(--text)}
+.warnbox{background:#FBF3E2;border:1px solid #F0E0BD;color:#7A5312;border-radius:13px;
+  padding:12px 14px;font-size:12.5px;line-height:1.65;margin:0 0 16px}
+html[data-theme="1"] .warnbox{background:rgba(217,184,124,.10);border-color:rgba(217,184,124,.25);color:#E5C894}
+
+/* semantic row icons */
+.row .ri.in{background:var(--pos-soft);color:var(--pos)}
+.row .ri.out{background:var(--neg-soft);color:var(--neg)}
+
+
+/* ============ THEME 3 — Atelier (ivory + oxblood) ============ */
+html[data-theme="3"]{
+  --bg:#F5F3ED; --surface:#FFFFFF; --surface2:#FBF9F5;
+  --line:#E8E3D8; --line-soft:#F1EDE4;
+  --text:#14161A; --muted:#6A6E75; --faint:#9BA1A8;
+  --accent:#6B1D2A; --accent-ink:#FFFFFF; --accent-soft:#F6EAEB;
+  --pos:#1D6B4C; --pos-soft:#E9F1EC;
+  --neg:#A03A32; --neg-soft:#F8ECEA;
+  --shadow:0 1px 1px rgba(20,22,26,.03), 0 14px 30px -22px rgba(20,22,26,.28), 0 40px 70px -60px rgba(20,22,26,.35);
+  --tabshadow:0 10px 26px -12px rgba(20,22,26,.26), 0 1px 2px rgba(20,22,26,.05);
+  --seg-bg:#EFEAE0; --seg-on:#FFFFFF; --field:#FBF9F5; --switch-off:#DCD6C9;
+}
+html[data-theme="3"] .app{background:linear-gradient(180deg,#FFFDF9 0%,#F5F3ED 340px)}
+html[data-theme="3"] .topbar{background:transparent}
+html[data-theme="3"] .topbar.scrolled{background:rgba(245,243,237,.94);border-bottom-color:var(--line)}
+html[data-theme="3"] .brand-mark{background:#14161A;color:#F5F3ED}
+html[data-theme="3"] h1.title{font-size:27px;font-weight:600;letter-spacing:0;margin-top:14px}
+html[data-theme="3"] .subtitle{font-size:12.5px;color:var(--faint)}
+html[data-theme="3"] .hero{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF7 100%);
+  border:1px solid #EDE7DB;border-radius:30px;padding:24px 24px 20px;
+  box-shadow:0 1px 1px rgba(20,22,26,.03), 0 14px 30px -20px rgba(20,22,26,.22), 0 50px 80px -60px rgba(20,22,26,.4);
+}
+html[data-theme="3"] .hero-label{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+html[data-theme="3"] .hero-label:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+html[data-theme="3"] .hero-amount{font-size:52px;font-weight:600;letter-spacing:-1.2px;margin-top:6px}
+html[data-theme="3"] .hero-amount .cur{font-size:13px;font-weight:500;color:var(--faint)}
+html[data-theme="3"] .hero-avail{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px}
+html[data-theme="3"] .hero-avail b{font-size:20px;font-weight:600;color:var(--accent)}
+html[data-theme="3"] .hero-grid{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+html[data-theme="3"] .hero-grid span{font-size:11px;color:var(--faint)}
+html[data-theme="3"] .hero-grid b{font-size:15px;font-weight:600;margin-top:4px}
+html[data-theme="3"] .quick{gap:0;margin-top:16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:6px}
+html[data-theme="3"] .quick button{border:0;background:transparent;border-radius:15px;padding:11px 6px 10px;gap:6px;
+  font-size:11.5px;color:var(--text);position:relative}
+html[data-theme="3"] .quick button+button:before{content:"";position:absolute;inset-inline-start:0;top:14%;height:72%;width:1px;background:var(--line-soft)}
+html[data-theme="3"] .quick button:active{background:var(--surface2)}
+html[data-theme="3"] .quick .qi{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+html[data-theme="3"] .section{margin:28px 0 0}
+html[data-theme="3"] .section-head h2{font-size:15px;font-weight:600}
+html[data-theme="3"] .card{border-radius:22px;border-color:#EDE7DB;box-shadow:0 1px 1px rgba(20,22,26,.03), 0 12px 26px -22px rgba(20,22,26,.25)}
+html[data-theme="3"] .row{padding:14px 18px}
+html[data-theme="3"] .row .ri{border-radius:50%}
+html[data-theme="3"] .btn{border-radius:16px;height:52px;font-weight:600}
+html[data-theme="3"] .btn.primary{background:#14161A;color:#FFFDF9}
+html[data-theme="3"] .btn.primary:active{background:#000}
+html[data-theme="3"] .btn.danger{background:transparent;border:1px solid var(--neg-soft);color:var(--neg)}
+html[data-theme="3"] .seg{border-radius:13px;padding:4px}
+html[data-theme="3"] .seg button{border-radius:10px;padding:9px 6px}
+html[data-theme="3"] .seg button.on{box-shadow:0 1px 2px rgba(20,22,26,.10), 0 6px 14px -10px rgba(20,22,26,.4)}
+html[data-theme="3"] .tabbar{border-radius:26px;padding:7px;border-color:#EAE5DA}
+html[data-theme="3"] .tab{border-radius:19px;padding:8px 2px 7px}
+html[data-theme="3"] .tab.on{background:#14161A;color:#FFFDF9}
+html[data-theme="3"] .sheet{border-radius:28px 28px 0 0}
+html[data-theme="3"] .sheet-grab{background:#E2DCCF}
+html[data-theme="3"] .inp{border-radius:14px;height:52px}
+html[data-theme="3"] .readout{border-radius:16px}
+html[data-theme="3"] .lang-btn{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-mark">ف</div>
+        <div class="brand-name" id="brandName">فلوسي</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+      <button class="lang-btn" id="langBtn" data-act="toggle-lang">EN</button>
+      <button class="icon-btn" data-act="settings" aria-label="settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+      </button>
+      </div>
+    </div>
+    <h1 class="title" id="pageTitle">الرئيسية</h1>
+    <p class="subtitle" id="pageSub"></p>
+  </header>
+  <main id="view"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div class="backdrop" id="backdrop" data-act="close-sheet"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="sheet-x" data-act="close-sheet" aria-label="إغلاق">✕</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script>
+/* المظهر: ?v=1 (Midnight) أو ?v=2 (Paper) */
+(function(){
+  var t='1';
+  try{
+    var q=new URLSearchParams(location.search).get('v');
+    if(q==='1'||q==='2'||q==='3'){ t=q; localStorage.setItem('folosi.theme',t); }
+    else { t = localStorage.getItem('folosi.theme') || '3'; }
+  }catch(e){}
+  document.documentElement.setAttribute('data-theme', t);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', t==='3' ? '#F5F3ED' : (t==='2' ? '#F5F3EE' : '#0A0E13'));
+})();
+/* =====================================================================
+   فلوسي — تطبيق فلوس شخصي. كل البيانات على الجهاز (localStorage).
+   مفيش أي اتصال بشبكة ولا سيرفر.
+   ===================================================================== */
+var KEY = 'folosi.v1';
+
+function blankState(){
+  return {v:1, accounts:[], debts:[], obligations:[], buckets:[], txs:[], ui:{tab:'home', debtTab:'owed_to_me'}};
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return blankState();
+    var s = JSON.parse(raw);
+    if(!s || typeof s !== 'object') return blankState();
+    s.accounts = s.accounts || []; s.debts = s.debts || [];
+    s.obligations = s.obligations || []; s.buckets = s.buckets || []; s.txs = s.txs || [];
+    s.ui = s.ui || {tab:'home', debtTab:'owed_to_me'};
+    return s;
+  }catch(e){ return blankState(); }
+}
+var state = loadState();
+function saveState(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ toast('مش قادر أحفظ على الجهاز'); }
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+}); }
+var NF = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
+function fmt(n){
+  var v = Math.round(num(n) * 100) / 100;
+  if(Math.abs(v % 1) > 0.0001) return new Intl.NumberFormat('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).format(v);
+  return NF.format(v);
+}
+function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function pad(n){ return (n<10?'0':'') + n; }
+function monthKey(d){ d = d || today(); return String(d).slice(0,7); }
+function nowMonth(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1); }
+var MONTHS = {
+  ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+  en:['January','February','March','April','May','June','July','August','September','October','November','December']
+};
+function fmtDate(d){
+  if(!d) return '';
+  var p = String(d).split('-');
+  if(p.length < 3) return d;
+  var mi = parseInt(p[1],10) - 1;
+  if(LANG === 'en') return p[2] + ' ' + (MONTHS.en[mi] || '').slice(0,3);
+  return p[2] + '/' + p[1];
+}
+function monthName(mk){ var p = String(mk).split('-'); return (MONTHS[LANG] || MONTHS.ar)[parseInt(p[1],10)-1] + ' ' + p[0]; }
+
+/* ---------------- icons ---------------- */
+var ICONS = {
+  home:'<path d="M4 10.7 12 4.2l8 6.5V18.8a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.8z"/><path d="M9.7 20.5v-4.9h4.6v4.9"/>',
+  wallet:'<rect x="3.2" y="6.2" width="17.6" height="12.8" rx="3.4"/><path d="M3.2 10.6h17.6"/><circle cx="16.6" cy="15.1" r="1.25"/>',
+  debts:'<path d="M4 8.6h13.6"/><path d="m14.8 5.6 3 3-3 3"/><path d="M20 15.4H6.4"/><path d="m9.2 12.4-3 3 3 3"/>',
+  calendar:'<rect x="3.4" y="5.4" width="17.2" height="15.2" rx="3.4"/><path d="M3.4 10.2h17.2"/><path d="M8.2 3.4v3.6M15.8 3.4v3.6"/><circle cx="12" cy="15" r="1.35"/>',
+  pie:'<circle cx="12" cy="12" r="8.3"/><path d="M12 12V3.7"/><path d="M12 12l7.2 4.15"/>',
+  gear:'<path d="M4 7.2h8.6M17.2 7.2H20M4 12h3.2M11.8 12H20M4 16.8h9.4M18 16.8h2"/><circle cx="14.9" cy="7.2" r="2.15"/><circle cx="9.4" cy="12" r="2.15"/><circle cx="15.6" cy="16.8" r="2.15"/>',
+  plus:'<path d="M12 5.4v13.2M5.4 12h13.2"/>',
+  msg:'<path d="M20 14.9a3.1 3.1 0 0 1-3.1 3.1H9.5L5.2 21v-2.6A3 3 0 0 1 4 15.9V7.1A3.1 3.1 0 0 1 7.1 4h9.8A3.1 3.1 0 0 1 20 7.1z"/>',
+  arrowIn:'<path d="M12 19.2V5.4"/><path d="m6.6 10.8 5.4-5.4 5.4 5.4"/>',
+  arrowOut:'<path d="M12 4.8v13.8"/><path d="m6.6 13.2 5.4 5.4 5.4-5.4"/>',
+  down:'<path d="M12 4.4v10.2"/><path d="m7.8 10.4 4.2 4.2 4.2-4.2"/><path d="M4.8 19.6h14.4"/>',
+  up:'<path d="M12 19.6V9.4"/><path d="m7.8 13.6 4.2-4.2 4.2 4.2"/><path d="M4.8 4.4h14.4"/>',
+  trash:'<path d="M4.6 7.2h14.8"/><path d="M9.6 7.2V4.9h4.8v2.3"/><path d="M6.9 7.2l.8 12a1.7 1.7 0 0 0 1.7 1.6h5.2a1.7 1.7 0 0 0 1.7-1.6l.8-12"/>',
+  check:'<path d="m5 12.6 4.6 4.6L19 7.6"/>',
+  chev:'<path d="m14.4 6.2-5.8 5.8 5.8 5.8"/>'
+};
+function ic(name, size, sw){
+  return '<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+ (ICONS[name]||'') +'</svg>';
+}
+/* ---------------- قراءة رسالة البنك ---------------- */
+//<PARSER>
+function normSms(s){
+  return String(s || '')
+    .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+    .replace(/\u066B/g, '.').replace(/\u066C/g, '')
+    .replace(/\u00A0/g, ' ')
+    .replace(/[\u200E\u200F\u202A-\u202E]/g, '');
+}
+var SMS_CUR = /(?:EGP|L\.?E\b|ج\.?\s?م|جنيه|جنية|جنيهات)/i;
+var SMS_BAL = /(?:balance|available|رصيد|الرصيد)/i;
+var SMS_AMTKW = /(?:amount|transaction|value|مبلغ|بقيمة|بمبلغ|قيمة|بمقدار)/i;
+var SMS_DEBIT = /(?:debited|debit|withdrawn|withdrawal|deducted|deduction|purchase|paid|payment|spent|pos|atm|cash out|سحب|مسحوب|خصم|مدين|مدفوع|دفع|شراء|سداد|تم خصم)/i;
+var SMS_CREDIT = /(?:credited|credit|deposited|deposit|received|receiving|refund|incoming|salary|إيداع|أيداع|دائن|استلمت|تم استلام|استلام|أضيف|تم إضافة|وارد|راتب|استرداد|حوالة واردة|تحويل وارد)/i;
+var SMS_BANKS = [
+  [/instapay|انستا\s*باي|إنستا\s*باي/i, 'InstaPay'],
+  [/vodafone\s*cash|فودافون\s*كاش/i, 'Vodafone Cash'],
+  [/etisalat\s*cash|اتصالات\s*كاش/i, 'Etisalat Cash'],
+  [/orange\s*cash|أورنج\s*كاش|اورنج\s*كاش/i, 'Orange Cash'],
+  [/\bwe\s*(?:pay|cash)\b/i, 'WE Pay'],
+  [/\bcib\b|commercial international/i, 'CIB'],
+  [/\bnbe\b|national bank of egypt|البنك الأهلي|الاهلي المصري|الأهلي المصري/i, 'NBE'],
+  [/banque\s*misr|\bbm\b|بنك مصر/i, 'Banque Misr'],
+  [/banque\s*du\s*caire|بنك القاهرة/i, 'Banque du Caire'],
+  [/\bqnb\b|qatar national/i, 'QNB'],
+  [/alex\s*bank|بنك الإسكندرية|بنك الاسكندرية/i, 'AlexBank'],
+  [/\baaib\b|arab african/i, 'AAIB'],
+  [/\bhsbc\b/i, 'HSBC'],
+  [/\badib\b|abu dhabi islamic/i, 'ADIB'],
+  [/mashreq|المشرق/i, 'Mashreq'],
+  [/\bfawry\b|فوري/i, 'Fawry'],
+  [/meeza|ميزة/i, 'Meeza'],
+  [/bank of alexandria/i, 'Bank of Alexandria']
+];
+function detectBank(t){
+  for(var i=0;i<SMS_BANKS.length;i++){ if(SMS_BANKS[i][0].test(t)) return SMS_BANKS[i][1]; }
+  return null;
+}
+function detectLast4(t){
+  var pats = [
+    /(?:ending|ends\s*with|ending\s*in)\D{0,14}(\d{4})(?!\d)/i,
+    /(?:تنتهي|ينتهي|المنتهي|المنتهية)\D{0,14}(\d{4})(?!\d)/,
+    /(?:card|بطاقة|كارت|حساب)\D{0,16}(\d{4})(?!\d)/i,
+    /[xX*•]{2,}\s?(\d{4})(?!\d)/
+  ];
+  for(var i=0;i<pats.length;i++){ var m = t.match(pats[i]); if(m) return m[1]; }
+  return null;
+}
+function parseBankSms(raw){
+  var text = String(raw || '');
+  var t = normSms(text);
+  var res = {amount:null, balance:null, direction:null, bank:detectBank(t), last4:detectLast4(t)};
+  var re = /\d{1,3}(?:[,\s]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g;
+  var nums = [], m;
+  while((m = re.exec(t)) !== null){
+    nums.push({v: parseFloat(m[0].replace(/[,\s]/g,'')), start:m.index, end:m.index + m[0].length});
+  }
+  // 1) الرصيد: رقم قبله كلمة رصيد/balance
+  for(var i = nums.length - 1; i >= 0; i--){
+    var pre = t.slice(Math.max(0, nums[i].start - 46), nums[i].start);
+    if(SMS_BAL.test(pre)){ res.balance = nums[i].v; res._balIdx = i; break; }
+  }
+  // 2) المبلغ: رقم جنبه العملة على طول، ومش رقم كارت ولا حساب
+  var IDCTX = /(?:card|account|a\/c|بطاقة|كارت|حساب|ending|منتهي|ينتهي|رقم)\s*[:#]?\s*$/i;
+  var best = -1, fallback = -1;
+  for(var j = 0; j < nums.length; j++){
+    if(j === res._balIdx) continue;
+    var before26 = t.slice(Math.max(0, nums[j].start - 26), nums[j].start);
+    var before6 = t.slice(Math.max(0, nums[j].start - 6), nums[j].start);
+    var after6 = t.slice(nums[j].end, Math.min(t.length, nums[j].end + 6));
+    if(IDCTX.test(before26)) continue;
+    if(SMS_CUR.test(after6) || SMS_CUR.test(before6)){ if(best < 0) best = j; }
+    else if(SMS_AMTKW.test(before26) && fallback < 0){ fallback = j; }
+  }
+  var pick = best >= 0 ? best : fallback;
+  if(pick >= 0) res.amount = nums[pick].v;
+  // 3) الاتجاه
+  var deb = SMS_DEBIT.test(t), cre = SMS_CREDIT.test(t);
+  if(deb && !cre) res.direction = 'out';
+  else if(cre && !deb) res.direction = 'in';
+  else if(!deb && !cre && /تحويل|transfer/i.test(t) && pick >= 0){
+    var tail = t.slice(nums[pick].end, nums[pick].end + 70);
+    if(/(?:من\s*حسابك|from your account)/i.test(tail)) res.direction = 'out';
+    else {
+      var iFrom = tail.search(/من|from/i), iTo = tail.search(/إلى|الى|\bto\b/i);
+      if(iFrom >= 0 && (iTo < 0 || iFrom < iTo)) res.direction = 'in';
+      else if(iTo >= 0) res.direction = 'out';
+    }
+  }
+  delete res._balIdx;
+  return res;
+}
+//</PARSER>
+/* ---------------- اللغة ---------------- */
+var I18N = {
+  ar: {
+    'app':'فلوسي','cur':'ج.م',
+    'tab.home':'الرئيسية','tab.accounts':'الحسابات','tab.debts':'الديون','tab.obligations':'الالتزامات','tab.buckets':'التقسيم',
+    'title.home':'الرئيسية','sub.home':'كل فلوسك في مكان واحد',
+    'title.accounts':'الحسابات','sub.accounts':'بنوك ومحافظ وكاش',
+    'title.debts':'الديون','sub.debts':'ليّا، عليّا، وأمانات',
+    'title.obligations':'الالتزامات','sub.obligations':'اللي بيتكرر كل شهر',
+    'title.buckets':'التقسيم','sub.buckets':'فلوسك مقسمة زي ما تحب',
+    'home.total':'إجمالي فلوسك','home.available':'المتاح بعد الالتزامات',
+    'home.iOwe':'عليّا','home.owedToMe':'ليّا','home.holding':'أمانات',
+    'home.holdingNote':'{x} ج.م منهم معاك لناس تانية.',
+    'quick.sms':'رسالة بنك','quick.tx':'حركة جديدة','quick.account':'حساب جديد',
+    'home.startTitle':'ابدأ بحساب واحد',
+    'home.startBody':'ضيف حسابك (بنك، محفظة، أو كاش) بكتب الرصيد اللي فيه، وبعدها ابعتله رسالة بنك أو سجّل حركة.',
+    'home.startBtn':'ضيف حساب',
+    'link.allBuckets':'كل التقسيم','link.all':'الكل','link.allTx':'كل الحركات',
+    'home.obLeft':'المتبقي في {month}','home.paidThisMonth':'مدفوع الشهر ده','home.dueOn':'يوم {d} من الشهر',
+    'section.recent':'آخر الحركات','home.noTx':'مفيش حركات لسه',
+    'home.noTxBody':'الصق رسالة من البنك وهي هتتقرأ لوحدها، أو سجّل حركة بإيدك.',
+    'footer':'فلوسي — بياناتك على الموبايل بس، مفيش سيرفر ومفيش نت.',
+    'acc.total':'إجمالي الحسابات','kind.bank':'بنك','kind.wallet':'محفظة','kind.cash':'كاش',
+    'acc.emptyTitle':'مفيش حسابات','acc.emptyBody':'ضيف أول حساب: بنك، محفظة زي فودافون كاش، أو كاش في جيبك.',
+    'acc.add':'ضيف حساب','acc.hint':'لو الحساب ده بيبعتلك رسايل، اكتب اسم البنك عشان التطبيق يربط الرسالة بيه لوحده.',
+    'debt.owed_to_me':'ليّا','debt.i_owe':'عليّا','debt.holding':'أمانات',
+    'debtSub.owed_to_me':'ناس واخدة منك فلوس','debtSub.i_owe':'فلوس عليك لناس','debtSub.holding':'فلوس معاك لناس تانية — مش من فلوسك',
+    'debt.emptyTitle':'مفيش حاجة هنا','debt.emptyBody':'سجّل أي فلوس بينك وبين حد، والتطبيق يفضل فاكرها لك.',
+    'debt.add':'ضيف {label}','debt.settled':'اتسددت','debt.markSettled':'علّمها اتسددت','debt.reopen':'رجّعها مفتوحة',
+    'ob.monthTotal':'إجمالي الشهر','ob.paidIn':'اتدفع في {month}','ob.left':'الباقي','ob.items':'بنود الشهر',
+    'ob.emptyTitle':'مفيش التزامات','ob.emptyBody':'إيجار، قسط، نت، موبايل… ضيفهم هنا والمبلغ هيتخصم من المتاح.',
+    'ob.add':'ضيف التزام','ob.paid':'اتدفع',
+    'bk.total':'فلوسك كلها','bk.free':'لسه مش موزع','bk.over':'الموزع أكتر من فلوسك','bk.parts':'الأجزاء',
+    'bk.partsCount':'{n} أجزاء','bk.spent':'مصروف الشهر {x} • الباقي {y}',
+    'bk.emptyTitle':'قسّم فلوسك زي ما تحب','bk.emptyBody':'بنزين، أكل وشرب، إيجار… كل جزء بنسبة من فلوسك أو بمبلغ ثابت.',
+    'bk.add':'ضيف جزء','bk.hint':'النسبة بتتحسب من إجمالي فلوسك، فلو الرصيد زاد أو قل الأجزاء بتتظبط لوحدها.',
+    'bk.fixedTag':'ثابت',
+    'common.save':'حفظ','common.cancel':'إلغاء','common.delete':'حذف','common.sure':'متأكد؟','common.saved':'تم الحفظ','common.deleted':'اتحذف',
+    'accf.new':'حساب جديد','accf.edit':'تعديل الحساب','accf.name':'اسم الحساب','accf.namePh':'مثال: حسابي في CIB',
+    'accf.kind':'النوع','accf.last4':'آخر 4 أرقام','accf.optional':'اختياري','accf.bank':'البنك / المحفظة',
+    'accf.bankPh':'CIB، NBE، InstaPay، فودافون كاش…','accf.balance':'الرصيد الحالي (ج.م)','accf.delete':'حذف الحساب',
+    'accf.delConfirm':'هتحذف الحساب وكل حركاته. مفيش رجوع بعد الحذف.','accf.needName':'اكتب اسم الحساب',
+    'debtf.name':'الاسم','debtf.namePh':'اسم الشخص أو الجهة','debtf.amount':'المبلغ (ج.م)','debtf.date':'التاريخ',
+    'debtf.note':'ملاحظة','debtf.notePh':'اختياري','debtf.needName':'اكتب الاسم','debtf.needAmount':'اكتب المبلغ',
+    'obf.name':'اسم الالتزام','obf.namePh':'إيجار، قسط، نت، موبايل…','obf.amount':'المبلغ (ج.م)','obf.due':'يوم الاستحقاق',
+    'obf.needName':'اكتب اسم الالتزام','obf.needAmount':'اكتب المبلغ',
+    'bkf.name':'اسم الجزء','bkf.namePh':'بنزين، أكل وشرب، إيجار…','bkf.percent':'نسبة %','bkf.fixed':'مبلغ ثابت',
+    'bkf.valuePercent':'النسبة من فلوسك','bkf.valueFixed':'المبلغ (ج.م)','bkf.needName':'اكتب اسم الجزء',
+    'bkf.needValue':'اكتب النسبة أو المبلغ','bkf.over100':'النسبة أكبر من 100%','bkf.delete':'حذف الجزء',
+    'sms.title':'رسالة بنك','sms.paste':'الصق رسالة البنك زي ما هي','sms.read':'اقرأ الرسالة',
+    'sms.bank':'البنك','sms.last4':'آخر 4 أرقام','sms.dir':'النوع','sms.in':'وارد','sms.out':'صادر','sms.unclear':'مش واضح',
+    'sms.amount':'المبلغ (ج.م)','sms.balance':'الرصيد اللي في الرسالة (لو موجود)','sms.balancePh':'سيبه فاضي لو مش موجود',
+    'sms.account':'الحساب','sms.apply':'تأكيد وتحديث الرصيد',
+    'sms.warnNone':'مش لاقي مبلغ ولا رصيد في الرسالة دي. اكتب المبلغ اللي فيها تحت، وأنا مش هخمّن رقم من عندي.',
+    'sms.warnNoAmount':'الرسالة فيها رصيد بس من غير مبلغ. اكتب المبلغ اللي اتحرك تحت.',
+    'sms.warnNoBalance':'مفيش رصيد في الرسالة، فهحسب الرصيد الجديد من المبلغ.',
+    'sms.needAmount':'اكتب المبلغ','sms.needDir':'اختار وارد ولا صادر','sms.needAccount':'اختار حساب',
+    'sms.dirHint':'مش عارف وارد ولا صادر من الرسالة — اختار انت.',
+    'sms.updated':'اتحدث رصيد {name} — بقى {x} ج.م','sms.pasteFirst':'الصق الرسالة الأول',
+    'tx.new':'حركة جديدة','tx.edit':'تعديل الحركة','tx.in':'وارد','tx.out':'صادر','tx.amount':'المبلغ (ج.م)',
+    'tx.from':'من حساب','tx.bucket':'من ميزانية (اختياري)','tx.none':'بدون','tx.date':'التاريخ','tx.note':'البيان',
+    'tx.notePh':'مثال: بنزين','tx.save':'تسجيل الحركة','tx.saveEdit':'حفظ التعديل','tx.delete':'حذف الحركة',
+    'tx.all':'كل الحركات','tx.saved':'اتسجلت الحركة','tx.empty':'مفيش حركات','tx.needAccount':'ضيف حساب الأول',
+    'tx.needAmount':'اكتب المبلغ','tx.needAccount2':'اختار حساب',
+    'set.title':'الإعدادات','set.export':'تصدير نسخة احتياطية','set.exportSub':'ملف فيه كل بياناتك',
+    'set.import':'استيراد نسخة','set.importSub':'يرجّع بياناتك من ملف',
+    'set.privacyTitle':'بياناتك على الموبايل بس',
+    'set.privacyBody':'مفيش حساب ولا سيرفر ولا نت. لو مسحت التطبيق أو بيانات المتصفح، البيانات تروح — خد نسخة احتياطية كل فترة.',
+    'set.reset':'مسح كل البيانات','set.version':'فلوسي • الإصدار 1.0','set.exported':'النسخة جاهزة في التنزيلات',
+    'set.imported':'تم استيراد النسخة','set.badFile':'الملف ده مش نسخة من فلوسي',
+    'set.resetConfirm':'هتمسح كل الحسابات والديون والالتزامات والتقسيم من الجهاز. خد نسخة احتياطية الأول لو محتاجها.',
+    'set.resetYes':'امسح كل حاجة','set.resetDone':'اتمسحت كل البيانات','set.cantSave':'مش قادر أحفظ على الجهاز'
+  },
+  en: {
+    'app':'Folosi','cur':'EGP',
+    'tab.home':'Home','tab.accounts':'Accounts','tab.debts':'Debts','tab.obligations':'Bills','tab.buckets':'Buckets',
+    'title.home':'Home','sub.home':'All your money in one place',
+    'title.accounts':'Accounts','sub.accounts':'Banks, wallets and cash',
+    'title.debts':'Debts','sub.debts':'Owed to me, I owe, held for others',
+    'title.obligations':'Bills','sub.obligations':'What repeats every month',
+    'title.buckets':'Buckets','sub.buckets':'Your money split your way',
+    'home.total':'Total money','home.available':'Left after bills',
+    'home.iOwe':'I owe','home.owedToMe':'Owed to me','home.holding':'Holding',
+    'home.holdingNote':'{x} EGP of that is held for others.',
+    'quick.sms':'Bank SMS','quick.tx':'New entry','quick.account':'New account',
+    'home.startTitle':'Start with one account',
+    'home.startBody':'Add an account (bank, wallet or cash) with the balance in it, then paste a bank message or record an entry.',
+    'home.startBtn':'Add account',
+    'link.allBuckets':'See all','link.all':'All','link.allTx':'All entries',
+    'home.obLeft':'Left in {month}','home.paidThisMonth':'Paid this month','home.dueOn':'Day {d} of the month',
+    'section.recent':'Recent','home.noTx':'No entries yet',
+    'home.noTxBody':'Paste a bank message and it reads itself, or record an entry by hand.',
+    'footer':'Folosi — your data stays on the phone. No server, no internet.',
+    'acc.total':'Total in accounts','kind.bank':'Bank','kind.wallet':'Wallet','kind.cash':'Cash',
+    'acc.emptyTitle':'No accounts','acc.emptyBody':'Add your first: a bank, a wallet like Vodafone Cash, or cash in your pocket.',
+    'acc.add':'Add account','acc.hint':'If this account texts you, add the bank name so its messages link here automatically.',
+    'debt.owed_to_me':'Owed to me','debt.i_owe':'I owe','debt.holding':'Holding',
+    'debtSub.owed_to_me':'People who owe you','debtSub.i_owe':'Money you owe','debtSub.holding':'Money you hold for others — not yours',
+    'debt.emptyTitle':'Nothing here','debt.emptyBody':'Record any money between you and someone; the app remembers it.',
+    'debt.add':'Add {label}','debt.settled':'Settled','debt.markSettled':'Mark as settled','debt.reopen':'Mark as open',
+    'ob.monthTotal':'This month','ob.paidIn':'Paid in {month}','ob.left':'Left','ob.items':'Items',
+    'ob.emptyTitle':'No bills','ob.emptyBody':'Rent, instalments, internet, phone… add them here and they come off what is available.',
+    'ob.add':'Add bill','ob.paid':'paid',
+    'bk.total':'All your money','bk.free':'Not split yet','bk.over':'Split is more than your money','bk.parts':'Parts',
+    'bk.partsCount':'{n} parts','bk.spent':'Spent this month {x} • Left {y}',
+    'bk.emptyTitle':'Split your money your way','bk.emptyBody':'Fuel, food, rent… each part as a share of your money or a fixed amount.',
+    'bk.add':'Add part','bk.hint':'Shares follow your total, so the parts adjust when the balance moves.',
+    'bk.fixedTag':'Fixed',
+    'common.save':'Save','common.cancel':'Cancel','common.delete':'Delete','common.sure':'Are you sure?','common.saved':'Saved','common.deleted':'Deleted',
+    'accf.new':'New account','accf.edit':'Edit account','accf.name':'Account name','accf.namePh':'e.g. My CIB account',
+    'accf.kind':'Type','accf.last4':'Last 4 digits','accf.optional':'Optional','accf.bank':'Bank / wallet',
+    'accf.bankPh':'CIB, NBE, InstaPay, Vodafone Cash…','accf.balance':'Current balance (EGP)','accf.delete':'Delete account',
+    'accf.delConfirm':'This deletes the account and its entries. No undo.','accf.needName':'Enter a name',
+    'debtf.name':'Name','debtf.namePh':'Person or place','debtf.amount':'Amount (EGP)','debtf.date':'Date',
+    'debtf.note':'Note','debtf.notePh':'Optional','debtf.needName':'Enter a name','debtf.needAmount':'Enter an amount',
+    'obf.name':'Bill name','obf.namePh':'Rent, instalment, internet, phone…','obf.amount':'Amount (EGP)','obf.due':'Due day',
+    'obf.needName':'Enter a bill name','obf.needAmount':'Enter an amount',
+    'bkf.name':'Part name','bkf.namePh':'Fuel, food, rent…','bkf.percent':'Percent %','bkf.fixed':'Fixed amount',
+    'bkf.valuePercent':'Share of your money','bkf.valueFixed':'Amount (EGP)','bkf.needName':'Enter a part name',
+    'bkf.needValue':'Enter a share or an amount','bkf.over100':'Share is over 100%','bkf.delete':'Delete part',
+    'sms.title':'Bank message','sms.paste':'Paste the bank message as it is','sms.read':'Read message',
+    'sms.bank':'Bank','sms.last4':'Last 4','sms.dir':'Type','sms.in':'In','sms.out':'Out','sms.unclear':'Unclear',
+    'sms.amount':'Amount (EGP)','sms.balance':'Balance in the message (if any)','sms.balancePh':'Leave empty if none',
+    'sms.account':'Account','sms.apply':'Confirm and update',
+    'sms.warnNone':'I cannot find an amount or a balance in this message. Type the amount below; I will not guess a number.',
+    'sms.warnNoAmount':'The message has a balance but no amount. Type the amount below.',
+    'sms.warnNoBalance':'No balance in the message, so the new balance is worked out from the amount.',
+    'sms.needAmount':'Enter the amount','sms.needDir':'Choose in or out','sms.needAccount':'Choose an account',
+    'sms.dirHint':'Cannot tell in or out from the message — choose.',
+    'sms.updated':'{name} updated — now {x} EGP','sms.pasteFirst':'Paste the message first',
+    'tx.new':'New entry','tx.edit':'Edit entry','tx.in':'In','tx.out':'Out','tx.amount':'Amount (EGP)',
+    'tx.from':'From account','tx.bucket':'From a part (optional)','tx.none':'None','tx.date':'Date','tx.note':'Description',
+    'tx.notePh':'e.g. Fuel','tx.save':'Save entry','tx.saveEdit':'Save changes','tx.delete':'Delete entry',
+    'tx.all':'All entries','tx.saved':'Entry saved','tx.empty':'No entries','tx.needAccount':'Add an account first',
+    'tx.needAmount':'Enter an amount','tx.needAccount2':'Choose an account',
+    'set.title':'Settings','set.export':'Export a backup','set.exportSub':'One file with all your data',
+    'set.import':'Import a backup','set.importSub':'Restores your data from a file',
+    'set.privacyTitle':'Your data stays on the phone',
+    'set.privacyBody':'No account, no server, no internet. If the app or browser data is cleared it is gone — take a backup now and then.',
+    'set.reset':'Erase everything','set.version':'Folosi • v1.0','set.exported':'Backup saved to Downloads',
+    'set.imported':'Backup imported','set.badFile':'That file is not a Folosi backup',
+    'set.resetConfirm':'This erases every account, debt, bill and part from the device. Take a backup first if you need one.',
+    'set.resetYes':'Erase everything','set.resetDone':'Everything erased','set.cantSave':'Could not save on this device'
+  }
+};
+var LANG = 'ar';
+function t(k, v){
+  var s = (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || k;
+  if(v) s = s.replace(/\{(\w+)\}/g, function(m, p){ return (v[p] !== undefined && v[p] !== null) ? v[p] : m; });
+  return s;
+}
+function cur(){ return t('cur'); }
+function setLang(l){
+  LANG = (l === 'en') ? 'en' : 'ar';
+  document.documentElement.setAttribute('lang', LANG);
+  document.documentElement.setAttribute('dir', LANG === 'en' ? 'ltr' : 'rtl');
+  try{ localStorage.setItem('folosi.lang', LANG); }catch(e){}
+}
+
+/* ---------------- حسابات مجمعة ---------------- */
+function totals(){
+  var total = 0, iOwe = 0, owedToMe = 0, holding = 0, obTotal = 0, obPaid = 0;
+  state.accounts.forEach(function(a){ total += num(a.balance); });
+  state.debts.forEach(function(d){
+    if(d.settled) return;
+    if(d.dir === 'i_owe') iOwe += num(d.amount);
+    else if(d.dir === 'owed_to_me') owedToMe += num(d.amount);
+    else holding += num(d.amount);
+  });
+  state.obligations.forEach(function(o){
+    obTotal += num(o.amount);
+    if(paidThisMonth(o)) obPaid += num(o.amount);
+  });
+  var obRemain = Math.max(0, obTotal - obPaid);
+  return {total:total, iOwe:iOwe, owedToMe:owedToMe, holding:holding,
+          obTotal:obTotal, obPaid:obPaid, obRemain:obRemain,
+          available: total - iOwe - obRemain};
+}
+function paidThisMonth(o){ return Array.isArray(o.paidMonths) && o.paidMonths.indexOf(nowMonth()) >= 0; }
+function bucketAmount(b){
+  var t2 = totals();
+  return b.mode === 'percent' ? t2.total * num(b.value) / 100 : num(b.value);
+}
+function bucketSpent(b){
+  var mk = nowMonth(), s = 0;
+  state.txs.forEach(function(x){
+    if(x.bucketId === b.id && x.dir === 'out' && monthKey(x.date) === mk) s += num(x.amount);
+  });
+  return s;
+}
+var COLORS = ['#1F3A5F','#2E6F5E','#9C6B3E','#7A4E6B','#3F6E8C','#8C6A2F','#4A5D3A','#6B4B3E'];
+function accountName(id){ var a = state.accounts.filter(function(x){return x.id===id;})[0]; return a ? a.name : '—'; }
+function accountById(id){ return state.accounts.filter(function(x){return x.id===id;})[0]; }
+function kindLabel(k){ return t('kind.' + k); }
+function debtLabel(k){ return t('debt.' + k); }
+
+/* ---------------- التنقل ---------------- */
+var TABS = ['home','accounts','debts','obligations','buckets'];
+var TAB_ICONS = {home:'home', accounts:'wallet', debts:'debts', obligations:'calendar', buckets:'pie'};
+function renderTabs(){
+  var h = '<div class="tabbar-in">';
+  TABS.forEach(function(id){
+    h += '<button class="tab'+(state.ui.tab===id?' on':'')+'" data-act="tab" data-tab="'+id+'">'
+       + ic(TAB_ICONS[id], 22) + '<span>'+t('tab.'+id)+'</span></button>';
+  });
+  h += '</div>';
+  document.getElementById('tabbar').innerHTML = h;
+}
+function render(){
+  var tab = state.ui.tab || 'home';
+  document.getElementById('pageTitle').textContent = t('title.' + tab);
+  document.getElementById('pageSub').textContent = t('sub.' + tab);
+  document.title = t('app') + ' — ' + t('title.' + tab);
+  var v = document.getElementById('view');
+  if(tab === 'accounts') v.innerHTML = renderAccounts();
+  else if(tab === 'debts') v.innerHTML = renderDebts();
+  else if(tab === 'obligations') v.innerHTML = renderObligations();
+  else if(tab === 'buckets') v.innerHTML = renderBuckets();
+  else v.innerHTML = renderHome();
+  renderTabs();
+  var bn = document.getElementById('brandName');
+  if(bn) bn.textContent = t('app');
+  var lb = document.getElementById('langBtn');
+  if(lb) lb.textContent = (LANG === 'ar') ? 'EN' : 'ع';
+  window.scrollTo(0,0);
+}
+
+/* ---------------- الرئيسية ---------------- */
+function renderHome(){
+  var T = totals();
+  var h = '';
+  h += '<section class="hero">'
+     + '<div class="hero-label">'+t('home.total')+'</div>'
+     + '<div class="hero-amount"><bdi>'+fmt(T.total)+'</bdi><span class="cur">'+cur()+'</span></div>'
+     + '<div class="hero-avail"><span>'+t('home.available')+'</span>'
+     + '<b class="'+(T.available < 0 ? 'neg' : '')+'"><bdi>'+fmt(T.available)+'</bdi> '+cur()+'</b></div>'
+     + '<div class="hero-grid">'
+     + '<div><span>'+t('home.iOwe')+'</span><b><bdi>'+fmt(T.iOwe)+'</bdi></b></div>'
+     + '<div><span>'+t('home.owedToMe')+'</span><b><bdi>'+fmt(T.owedToMe)+'</bdi></b></div>'
+     + '<div><span>'+t('home.holding')+'</span><b><bdi>'+fmt(T.holding)+'</bdi></b></div>'
+     + '</div>'
+     + (T.holding > 0 ? '<div class="hero-note">'+t('home.holdingNote', {x: fmt(T.holding)})+'</div>' : '')
+     + '</section>';
+
+  h += '<div class="quick">'
+     + '<button data-act="open-sms"><span class="qi">'+ic('msg',18)+'</span>'+t('quick.sms')+'</button>'
+     + '<button data-act="open-tx"><span class="qi">'+ic('plus',18)+'</span>'+t('quick.tx')+'</button>'
+     + '<button data-act="open-account"><span class="qi">'+ic('wallet',18)+'</span>'+t('quick.account')+'</button>'
+     + '</div>';
+
+  if(state.accounts.length === 0){
+    h += '<section class="section"><div class="card"><div class="empty">'
+       + '<b>'+t('home.startTitle')+'</b>' + t('home.startBody')
+       + '<button class="btn primary" style="max-width:220px;margin:14px auto 0" data-act="open-account">'+t('home.startBtn')+'</button>'
+       + '</div></div></section>';
+  }
+
+  if(state.buckets.length){
+    var sum = 0;
+    state.buckets.forEach(function(b){ sum += bucketAmount(b); });
+    h += '<section class="section"><div class="section-head"><h2>'+t('tab.buckets')+'</h2>'
+       + '<button class="link" data-act="tab" data-tab="buckets">'+t('link.allBuckets')+'</button></div><div class="card pad">';
+    h += '<div class="bar">';
+    state.buckets.forEach(function(b){
+      var w = sum > 0 ? (bucketAmount(b) / sum * 100) : 0;
+      if(w > 0) h += '<i style="width:'+w.toFixed(2)+'%;background:'+(b.color||COLORS[0])+'"></i>';
+    });
+    h += '</div>';
+    state.buckets.slice(0,4).forEach(function(b){
+      var amt = bucketAmount(b);
+      var pct = b.mode === 'percent' ? (fmt(b.value)+'%') : t('bk.fixedTag');
+      h += '<div class="bucket-row"><span class="bucket-dot" style="background:'+(b.color||COLORS[0])+'"></span>'
+         + '<span class="bucket-name">'+esc(b.name)+'</span>'
+         + '<span class="bucket-pct">'+pct+'</span>'
+         + '<span class="bucket-amt"><bdi>'+fmt(amt)+'</bdi></span></div>';
+    });
+    h += '</div></section>';
+  }
+
+  if(state.obligations.length){
+    h += '<section class="section"><div class="section-head"><h2>'+t('title.obligations')+'</h2>'
+       + '<button class="link" data-act="tab" data-tab="obligations">'+t('link.all')+'</button></div><div class="card">'
+       + '<div class="total-line"><span>'+t('home.obLeft', {month: monthName(nowMonth())})+'</span>'
+       + '<b><bdi>'+fmt(T.obRemain)+'</bdi> '+cur()+'</b></div>';
+    state.obligations.slice().sort(function(a,b){ return num(a.dueDay)-num(b.dueDay); }).slice(0,3).forEach(function(o){
+      var paid = paidThisMonth(o);
+      h += '<div class="row"><span class="ri">'+esc(o.dueDay || '—')+'</span>'
+         + '<div class="rmain"><div class="rt">'+esc(o.name)+'</div>'
+         + '<div class="rs">'+(paid ? t('home.paidThisMonth') : t('home.dueOn', {d: o.dueDay || '—'}))+'</div></div>'
+         + '<span class="ramt '+(paid?'mute':'')+'"><bdi>'+fmt(o.amount)+'</bdi></span></div>';
+    });
+    h += '</div></section>';
+  }
+
+  var recent = state.txs.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).slice(0,8);
+  h += '<section class="section"><div class="section-head"><h2>'+t('section.recent')+'</h2>';
+  if(recent.length) h += '<button class="link" data-act="all-tx">'+t('link.allTx')+'</button>';
+  h += '</div>';
+  if(recent.length){
+    h += '<div class="card"><ul class="list">';
+    recent.forEach(function(x){
+      var inc = x.dir === 'in';
+      h += '<li class="row tap" data-act="edit-tx" data-id="'+x.id+'"><span class="ri '+(inc?'in':'out')+'">'+ic(inc?'arrowIn':'arrowOut',18)+'</span>'
+         + '<div class="rmain"><div class="rt">'+esc(x.note || (inc?t('tx.in'):t('tx.out')))+'</div>'
+         + '<div class="rs">'+esc(accountName(x.accountId))+' • '+fmtDate(x.date)+(x.source==='sms'?' • '+t('quick.sms'):'')+'</div></div>'
+         + '<span class="ramt '+(inc?'in':'out')+'"><bdi>'+(inc?'+':'−')+fmt(x.amount)+'</bdi></span></li>';
+    });
+    h += '</ul></div>';
+  } else {
+    h += '<div class="card"><div class="empty"><b>'+t('home.noTx')+'</b>'+t('home.noTxBody')+'</div></div>';
+  }
+  h += '</section>';
+  h += '<p class="footnote">'+t('footer')+'</p>';
+  return h;
+}
+
+/* ---------------- الحسابات ---------------- */
+function renderAccounts(){
+  var T = totals();
+  var h = '<section class="section" style="margin-top:6px"><div class="card">'
+        + '<div class="total-line"><span>'+t('acc.total')+'</span><b><bdi>'+fmt(T.total)+'</bdi> '+cur()+'</b></div>';
+  if(state.accounts.length){
+    h += '<ul class="list">';
+    state.accounts.forEach(function(a){
+      h += '<li class="row tap" data-act="edit-account" data-id="'+a.id+'">'
+         + '<span class="ri">'+esc((a.bank || a.name || '?').trim().charAt(0))+'</span>'
+         + '<div class="rmain"><div class="rt">'+esc(a.name)+'</div>'
+         + '<div class="rs">'+esc(kindLabel(a.kind) || '')+(a.bank ? ' • '+esc(a.bank) : '')+(a.last4 ? ' • ••'+esc(a.last4) : '')+'</div></div>'
+         + '<span class="ramt"><bdi>'+fmt(a.balance)+'</bdi></span>'
+         + '<span class="chev">'+ic('chev',16)+'</span></li>';
+    });
+    h += '</ul>';
+  } else {
+    h += '<div class="empty"><b>'+t('acc.emptyTitle')+'</b>'+t('acc.emptyBody')+'</div>';
+  }
+  h += '</div></section>';
+  h += '<button class="btn primary" style="margin-top:16px" data-act="open-account">'+t('acc.add')+'</button>';
+  h += '<p class="hint" style="text-align:center">'+t('acc.hint')+'</p>';
+  return h;
+}
+
+/* ---------------- الديون ---------------- */
+function renderDebts(){
+  var tab = state.ui.debtTab || 'owed_to_me';
+  var T = totals();
+  var sum = tab === 'i_owe' ? T.iOwe : (tab === 'owed_to_me' ? T.owedToMe : T.holding);
+  var h = '<section class="section" style="margin-top:6px">';
+  h += '<div class="seg" style="margin-bottom:14px">';
+  ['owed_to_me','i_owe','holding'].forEach(function(k){
+    h += '<button class="'+(tab===k?'on':'')+'" data-act="debt-tab" data-dir="'+k+'">'+debtLabel(k)+'</button>';
+  });
+  h += '</div>';
+  h += '<div class="card"><div class="total-line"><span>'+t('debtSub.'+tab)+'</span><b><bdi>'+fmt(sum)+'</bdi> '+cur()+'</b></div>';
+  var items = state.debts.filter(function(d){ return d.dir === tab; });
+  items.sort(function(a,b){ return (a.settled?1:0) - (b.settled?1:0); });
+  if(items.length){
+    h += '<ul class="list">';
+    items.forEach(function(d){
+      h += '<li class="row tap" data-act="edit-debt" data-id="'+d.id+'">'
+         + '<span class="ri" style="'+(d.settled?'background:var(--surface2);color:var(--faint)':'')+'">'+esc(String(d.name||'?').trim().charAt(0))+'</span>'
+         + '<div class="rmain"><div class="rt">'+esc(d.name)+'</div>'
+         + '<div class="rs">'+(d.settled ? t('debt.settled') : fmtDate(d.date))+(d.note ? ' • '+esc(d.note) : '')+'</div></div>'
+         + '<span class="ramt '+(d.settled?'mute':'')+'"><bdi>'+fmt(d.amount)+'</bdi></span>'
+         + '<span class="chev">'+ic('chev',16)+'</span></li>';
+    });
+    h += '</ul>';
+  } else {
+    h += '<div class="empty"><b>'+t('debt.emptyTitle')+'</b>'+t('debt.emptyBody')+'</div>';
+  }
+  h += '</div></section>';
+  h += '<button class="btn primary" style="margin-top:16px" data-act="open-debt">'+t('debt.add', {label: debtLabel(tab)})+'</button>';
+  return h;
+}
+
+/* ---------------- الالتزامات ---------------- */
+function renderObligations(){
+  var T = totals();
+  var h = '<section class="section" style="margin-top:6px"><div class="card">'
+        + '<div class="total-line"><span>'+t('ob.monthTotal')+'</span><b><bdi>'+fmt(T.obTotal)+'</bdi> '+cur()+'</b></div>'
+        + '<div class="total-line"><span>'+t('ob.paidIn', {month: monthName(nowMonth())})+'</span><b style="color:var(--pos)"><bdi>'+fmt(T.obPaid)+'</bdi> '+cur()+'</b></div>'
+        + '<div class="total-line"><span>'+t('ob.left')+'</span><b><bdi>'+fmt(T.obRemain)+'</bdi> '+cur()+'</b></div>';
+  if(state.obligations.length){
+    h += '</div></section>';
+    h += '<section class="section"><div class="section-head"><h2>'+t('ob.items')+'</h2></div><div class="card"><ul class="list">';
+    state.obligations.slice().sort(function(a,b){ return num(a.dueDay)-num(b.dueDay); }).forEach(function(o){
+      var paid = paidThisMonth(o);
+      h += '<li class="row">'
+         + '<span class="ri">'+esc(o.dueDay || '—')+'</span>'
+         + '<div class="rmain" data-act="edit-obligation" data-id="'+o.id+'"><div class="rt">'+esc(o.name)+'</div>'
+         + '<div class="rs">'+fmt(o.amount)+' '+cur()+' • '+t('home.dueOn', {d: o.dueDay || '—'})+(paid?' • '+t('ob.paid'):'')+'</div></div>'
+         + '<button class="switch'+(paid?' on':'')+'" data-act="toggle-paid" data-id="'+o.id+'" aria-label="'+t('ob.paid')+'"><i></i></button></li>';
+    });
+    h += '</ul></div></section>';
+  } else {
+    h += '<div class="empty"><b>'+t('ob.emptyTitle')+'</b>'+t('ob.emptyBody')+'</div></div></section>';
+  }
+  h += '<button class="btn primary" style="margin-top:16px" data-act="open-obligation">'+t('ob.add')+'</button>';
+  return h;
+}
+
+/* ---------------- التقسيم ---------------- */
+function renderBuckets(){
+  var T = totals();
+  var allocated = 0;
+  state.buckets.forEach(function(b){ allocated += bucketAmount(b); });
+  var free = T.total - allocated;
+  var h = '<section class="section" style="margin-top:6px"><div class="card">'
+        + '<div class="total-line"><span>'+t('bk.total')+'</span><b><bdi>'+fmt(T.total)+'</bdi> '+cur()+'</b></div>'
+        + '<div class="total-line"><span>'+(free>=0?t('bk.free'):t('bk.over'))+'</span>'
+        + '<b style="'+(free<0?'color:var(--neg)':'')+'"><bdi>'+fmt(Math.abs(free))+'</bdi> '+cur()+'</b></div>';
+  if(state.buckets.length){
+    var sum = allocated > 0 ? allocated : 1;
+    h += '<div style="padding:0 16px 14px"><div class="bar">';
+    state.buckets.forEach(function(b){
+      var w = bucketAmount(b) / sum * 100;
+      if(w > 0) h += '<i style="width:'+w.toFixed(2)+'%;background:'+(b.color||COLORS[0])+'"></i>';
+    });
+    h += '</div></div>';
+  }
+  h += '</div></section>';
+  if(state.buckets.length){
+    h += '<section class="section"><div class="section-head"><h2>'+t('bk.parts')+'</h2>'
+       + '<span class="link" style="font-weight:500">'+t('bk.partsCount', {n: state.buckets.length})+'</span></div><div class="card">';
+    state.buckets.forEach(function(b, i){
+      var amt = bucketAmount(b), sp = bucketSpent(b), rest = amt - sp;
+      h += '<div style="padding:13px 16px;border-bottom:'+(i===state.buckets.length-1?'0':'1px solid var(--line-soft)')+'" data-act="edit-bucket" data-id="'+b.id+'" class="tap">'
+         + '<div style="display:flex;align-items:center;gap:10px">'
+         + '<span class="bucket-dot" style="background:'+(b.color||COLORS[0])+'"></span>'
+         + '<span class="bucket-name">'+esc(b.name)+'</span>'
+         + '<span class="bucket-pct">'+(b.mode==='percent' ? fmt(b.value)+'%' : t('bk.fixedTag'))+'</span>'
+         + '<span class="bucket-amt"><bdi>'+fmt(amt)+'</bdi></span></div>'
+         + '<div class="bucket-spent">'+t('bk.spent', {x: fmt(sp), y: fmt(rest)})+'</div>'
+         + '</div>';
+    });
+    h += '</div></section>';
+  } else {
+    h += '<section class="section"><div class="card"><div class="empty"><b>'+t('bk.emptyTitle')+'</b>'+t('bk.emptyBody')+'</div></div></section>';
+  }
+  h += '<button class="btn primary" style="margin-top:16px" data-act="open-bucket">'+t('bk.add')+'</button>';
+  h += '<p class="hint" style="text-align:center">'+t('bk.hint')+'</p>';
+  return h;
+}
+
+/* ---------------- الشيت ---------------- */
+function openSheet(title, html){
+  document.getElementById('sheetTitle').textContent = title;
+  document.getElementById('sheetBody').innerHTML = html;
+  document.getElementById('sheet').classList.add('on');
+  document.getElementById('backdrop').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  var first = document.querySelector('#sheetBody .inp');
+  if(first && window.innerWidth > 700) setTimeout(function(){ first.focus(); }, 320);
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.remove('on');
+  document.getElementById('backdrop').classList.remove('on');
+  document.body.style.overflow = '';
+}
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2600);
+}
+function byId(id){ return document.getElementById(id); }
+function val(id){ var e = byId(id); return e ? String(e.value || '').trim() : ''; }
+
+/* ---------------- نماذج ---------------- */
+function accountSheet(id){
+  var a = id ? accountById(id) : null;
+  var h = '<div class="field"><label>'+t('accf.name')+'</label>'
+        + '<input id="aName" class="inp" placeholder="'+t('accf.namePh')+'" value="'+(a?esc(a.name):'')+'"></div>'
+        + '<div class="row2">'
+        + '<div class="field"><label>'+t('accf.kind')+'</label><select id="aKind" class="inp">'
+        + ['bank','wallet','cash'].map(function(k){ return '<option value="'+k+'"'+((a&&a.kind===k)||(!a&&k==='bank')?' selected':'')+'>'+kindLabel(k)+'</option>'; }).join('')
+        + '</select></div>'
+        + '<div class="field"><label>'+t('accf.last4')+'</label>'
+        + '<input id="aLast4" class="inp" inputmode="numeric" maxlength="4" placeholder="'+t('accf.optional')+'" value="'+(a&&a.last4?esc(a.last4):'')+'"></div>'
+        + '</div>'
+        + '<div class="field"><label>'+t('accf.bank')+'</label>'
+        + '<input id="aBank" class="inp" placeholder="'+t('accf.bankPh')+'" value="'+(a&&a.bank?esc(a.bank):'')+'"></div>'
+        + '<div class="field"><label>'+t('accf.balance')+'</label>'
+        + '<input id="aBal" class="inp" inputmode="decimal" placeholder="0" value="'+(a?esc(String(a.balance)):'')+'"></div>'
+        + '<button class="btn primary" data-act="save-account" data-id="'+(a?a.id:'')+'">'+t('common.save')+'</button>';
+  if(a) h += '<button class="btn danger" style="margin-top:10px" data-act="del-account" data-id="'+a.id+'">'+t('accf.delete')+'</button>';
+  openSheet(a ? t('accf.edit') : t('accf.new'), h);
+}
+function debtSheet(id, dir){
+  var d = id ? state.debts.filter(function(x){return x.id===id;})[0] : null;
+  var curDir = d ? d.dir : (dir || state.ui.debtTab || 'owed_to_me');
+  var h = '<div class="seg" style="margin-bottom:14px">';
+  ['owed_to_me','i_owe','holding'].forEach(function(k){
+    h += '<button class="'+(curDir===k?'on':'')+'" data-act="debt-form-dir" data-dir="'+k+'">'+debtLabel(k)+'</button>';
+  });
+  h += '</div>'
+     + '<div class="field"><label>'+t('debtf.name')+'</label><input id="dName" class="inp" placeholder="'+t('debtf.namePh')+'" value="'+(d?esc(d.name):'')+'"></div>'
+     + '<div class="row2">'
+     + '<div class="field"><label>'+t('debtf.amount')+'</label><input id="dAmt" class="inp" inputmode="decimal" placeholder="0" value="'+(d?esc(String(d.amount)):'')+'"></div>'
+     + '<div class="field"><label>'+t('debtf.date')+'</label><input id="dDate" class="inp" type="date" value="'+(d&&d.date?esc(d.date):today())+'"></div>'
+     + '</div>'
+     + '<div class="field"><label>'+t('debtf.note')+'</label><input id="dNote" class="inp" placeholder="'+t('debtf.notePh')+'" value="'+(d&&d.note?esc(d.note):'')+'"></div>'
+     + '<button class="btn primary" data-act="save-debt" data-id="'+(d?d.id:'')+'" data-dir="'+curDir+'">'+t('common.save')+'</button>';
+  if(d){
+    h += '<div class="btn-row" style="margin-top:10px">'
+       + '<button class="btn" data-act="toggle-settled" data-id="'+d.id+'">'+(d.settled?t('debt.reopen'):t('debt.markSettled'))+'</button>'
+       + '<button class="btn danger" data-act="del-debt" data-id="'+d.id+'">'+t('common.delete')+'</button></div>';
+  }
+  openSheet(d ? t('common.save') : t('debt.add', {label: debtLabel(curDir)}), h);
+}
+function obligationSheet(id){
+  var o = id ? state.obligations.filter(function(x){return x.id===id;})[0] : null;
+  var h = '<div class="field"><label>'+t('obf.name')+'</label><input id="oName" class="inp" placeholder="'+t('obf.namePh')+'" value="'+(o?esc(o.name):'')+'"></div>'
+        + '<div class="row2">'
+        + '<div class="field"><label>'+t('obf.amount')+'</label><input id="oAmt" class="inp" inputmode="decimal" placeholder="0" value="'+(o?esc(String(o.amount)):'')+'"></div>'
+        + '<div class="field"><label>'+t('obf.due')+'</label><input id="oDay" class="inp" inputmode="numeric" maxlength="2" placeholder="1 - 31" value="'+(o?esc(String(o.dueDay||'')):'')+'"></div>'
+        + '</div>'
+        + '<button class="btn primary" data-act="save-obligation" data-id="'+(o?o.id:'')+'">'+t('common.save')+'</button>';
+  if(o) h += '<button class="btn danger" style="margin-top:10px" data-act="del-obligation" data-id="'+o.id+'">'+t('common.delete')+'</button>';
+  openSheet(o ? t('obf.name') : t('ob.add'), h);
+}
+function bucketSheet(id){
+  var b = id ? state.buckets.filter(function(x){return x.id===id;})[0] : null;
+  var mode = b ? b.mode : 'percent';
+  var h = '<div class="field"><label>'+t('bkf.name')+'</label><input id="bName" class="inp" placeholder="'+t('bkf.namePh')+'" value="'+(b?esc(b.name):'')+'"></div>'
+        + '<div class="seg" style="margin-bottom:14px">'
+        + '<button class="'+(mode==='percent'?'on':'')+'" data-act="bucket-mode" data-mode="percent">'+t('bkf.percent')+'</button>'
+        + '<button class="'+(mode==='fixed'?'on':'')+'" data-act="bucket-mode" data-mode="fixed">'+t('bkf.fixed')+'</button>'
+        + '</div>'
+        + '<div class="field"><label id="bValLabel">'+(mode==='percent'?t('bkf.valuePercent'):t('bkf.valueFixed'))+'</label>'
+        + '<input id="bVal" class="inp" inputmode="decimal" placeholder="'+(mode==='percent'?'20':'0')+'" value="'+(b?esc(String(b.value)):'')+'"></div>'
+        + '<button class="btn primary" data-act="save-bucket" data-id="'+(b?b.id:'')+'" data-mode="'+mode+'">'+t('common.save')+'</button>';
+  if(b) h += '<button class="btn danger" style="margin-top:10px" data-act="del-bucket" data-id="'+b.id+'">'+t('bkf.delete')+'</button>';
+  openSheet(b ? t('bkf.name') : t('bk.add'), h);
+}
+function txSheet(id){
+  if(state.accounts.length === 0){ toast(t('tx.needAccount')); accountSheet(''); return; }
+  var x = id ? state.txs.filter(function(t2){return t2.id===id;})[0] : null;
+  var dir = x ? x.dir : 'out';
+  var opts = state.accounts.map(function(a){
+    return '<option value="'+a.id+'"'+((x && x.accountId===a.id) || (!x && state.accounts[0].id===a.id) ? ' selected':'')+'>'+esc(a.name)+' — '+fmt(a.balance)+'</option>';
+  }).join('');
+  var bopts = '<option value="">'+t('tx.none')+'</option>' + state.buckets.map(function(b){
+    return '<option value="'+b.id+'"'+(x && x.bucketId===b.id ? ' selected':'')+'>'+esc(b.name)+'</option>';
+  }).join('');
+  var h = '<div class="seg" style="margin-bottom:14px" id="txDir">'
+        + '<button class="'+(dir==='out'?'on':'')+'" data-act="tx-dir" data-dir="out">'+t('tx.out')+'</button>'
+        + '<button class="'+(dir==='in'?'on':'')+'" data-act="tx-dir" data-dir="in">'+t('tx.in')+'</button>'
+        + '</div>'
+        + '<div class="field"><label>'+t('tx.amount')+'</label><input id="tAmt" class="inp" inputmode="decimal" placeholder="0" value="'+(x?esc(String(x.amount)):'')+'"></div>'
+        + '<div class="field"><label>'+t('tx.from')+'</label><select id="tAcc" class="inp">'+opts+'</select></div>'
+        + (state.buckets.length ? '<div class="field"><label>'+t('tx.bucket')+'</label><select id="tBucket" class="inp">'+bopts+'</select></div>' : '')
+        + '<div class="row2">'
+        + '<div class="field"><label>'+t('tx.date')+'</label><input id="tDate" class="inp" type="date" value="'+(x && x.date ? esc(x.date) : today())+'"></div>'
+        + '<div class="field"><label>'+t('tx.note')+'</label><input id="tNote" class="inp" placeholder="'+t('tx.notePh')+'" value="'+(x && x.note ? esc(x.note) : '')+'"></div>'
+        + '</div>'
+        + '<button class="btn primary" data-act="save-tx" data-id="'+(x?x.id:'')+'">'+(x?t('tx.saveEdit'):t('tx.save'))+'</button>';
+  if(x) h += '<button class="btn danger" style="margin-top:10px" data-act="del-tx" data-id="'+x.id+'">'+t('tx.delete')+'</button>';
+  openSheet(x ? t('tx.edit') : t('tx.new'), h);
+}
+function txListSheet(){
+  if(!state.txs.length){ toast(t('tx.empty')); return; }
+  var list = state.txs.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  var h = '<div class="card" style="margin:0 0 4px"><ul class="list">';
+  list.forEach(function(x){
+    var inc = x.dir === 'in';
+    h += '<li class="row tap" data-act="edit-tx" data-id="'+x.id+'">'
+       + '<span class="ri '+(inc?'in':'out')+'">'+ic(inc?'arrowIn':'arrowOut',18)+'</span>'
+       + '<div class="rmain"><div class="rt">'+esc(x.note || (inc?t('tx.in'):t('tx.out')))+'</div>'
+       + '<div class="rs">'+esc(accountName(x.accountId))+' • '+fmtDate(x.date)+(x.source==='sms'?' • '+t('quick.sms'):'')+'</div></div>'
+       + '<span class="ramt '+(inc?'in':'out')+'"><bdi>'+(inc?'+':'−')+fmt(x.amount)+'</bdi></span></li>';
+  });
+  h += '</ul></div>';
+  openSheet(t('tx.all'), h);
+}
+
+/* ---------------- رسالة البنك ---------------- */
+var smsParsed = null, smsRawText = '';
+function smsSheet(){
+  if(state.accounts.length === 0){ toast(t('tx.needAccount')); accountSheet(''); return; }
+  smsParsed = null; smsRawText = '';
+  var h = '<div class="field"><label>'+t('sms.paste')+'</label>'
+        + '<textarea id="smsText" class="inp" dir="auto" placeholder="CIB: Your account ending 1234 has been debited with EGP 250.00. Available balance: EGP 5,430.20"></textarea></div>'
+        + '<button class="btn primary" data-act="parse-sms">'+t('sms.read')+'</button>'
+        + '<div id="smsResult" style="margin-top:14px"></div>';
+  openSheet(t('sms.title'), h);
+}
+function smsResultHtml(p){
+  var accOpts = state.accounts.map(function(a){
+    var match = (p.bank && a.bank && a.bank.toLowerCase() === String(p.bank).toLowerCase()) || (p.last4 && a.last4 === p.last4);
+    return '<option value="'+a.id+'"'+(match?' selected':'')+'>'+esc(a.name)+(a.bank?' — '+esc(a.bank):'')+'</option>';
+  }).join('');
+  var h = '';
+  if(p.amount == null && p.balance == null){
+    h += '<div class="warnbox">'+t('sms.warnNone')+'</div>';
+  } else if(p.amount == null){
+    h += '<div class="warnbox">'+t('sms.warnNoAmount')+'</div>';
+  } else if(p.balance == null){
+    h += '<div class="warnbox">'+t('sms.warnNoBalance')+'</div>';
+  }
+  h += '<div class="readout">'
+     + '<div class="ro"><span>'+t('sms.bank')+'</span><b>'+(p.bank ? esc(p.bank) : t('sms.unclear'))+'</b></div>'
+     + '<div class="ro"><span>'+t('sms.last4')+'</span><b>'+(p.last4 ? '••'+esc(p.last4) : '—')+'</b></div>'
+     + '<div class="ro"><span>'+t('sms.dir')+'</span><b>'+(p.direction === 'in' ? t('sms.in') : p.direction === 'out' ? t('sms.out') : t('sms.unclear'))+'</b></div>'
+     + '</div>'
+     + '<div class="field"><label>'+t('sms.amount')+'</label><input id="smsAmt" class="inp" inputmode="decimal" value="'+(p.amount != null ? esc(String(p.amount)) : '')+'" placeholder="0"></div>'
+     + '<div class="field"><label>'+t('sms.balance')+'</label><input id="smsBal" class="inp" inputmode="decimal" value="'+(p.balance != null ? esc(String(p.balance)) : '')+'" placeholder="'+t('sms.balancePh')+'"></div>'
+     + '<div class="field"><label>'+t('sms.dir')+'</label><div class="seg" id="smsDir">'
+     + '<button class="'+(p.direction==='out'?'on':'')+'" data-act="sms-dir" data-dir="out">'+t('sms.out')+'</button>'
+     + '<button class="'+(p.direction==='in'?'on':'')+'" data-act="sms-dir" data-dir="in">'+t('sms.in')+'</button>'
+     + '</div>'+(p.direction ? '' : '<p class="hint">'+t('sms.dirHint')+'</p>')+'</div>'
+     + '<div class="field"><label>'+t('sms.account')+'</label><select id="smsAcc" class="inp">'+accOpts+'</select></div>'
+     + '<button class="btn primary" data-act="apply-sms">'+t('sms.apply')+'</button>';
+  return h;
+}
+function applySms(){
+  var amt = num(val('smsAmt'));
+  var balRaw = val('smsBal');
+  var dirEl = document.querySelector('#smsDir .on');
+  var dir = dirEl ? dirEl.dataset.dir : null;
+  var acc = accountById(val('smsAcc'));
+  if(!acc){ toast(t('sms.needAccount')); return; }
+  if(!(amt > 0)){ toast(t('sms.needAmount')); return; }
+  if(!dir){ toast(t('sms.needDir')); return; }
+  var newBal = balRaw !== '' ? num(balRaw) : num(acc.balance) + (dir === 'in' ? amt : -amt);
+  acc.balance = Math.round(newBal * 100) / 100;
+  state.txs.push({
+    id:uid(), accountId:acc.id, amount:amt, dir:dir,
+    note: (smsParsed && smsParsed.bank ? smsParsed.bank : t('sms.title')),
+    date: today(), source:'sms', raw: String(smsRawText).slice(0, 240)
+  });
+  saveState(); closeSheet(); render();
+  toast(t('sms.updated', {name: acc.name, x: fmt(acc.balance)}));
+}
+
+/* ---------------- الإعدادات والنسخة ---------------- */
+function settingsSheet(){
+  var h = '<div class="card" style="margin-bottom:14px"><ul class="list">'
+        + '<li class="row tap" data-act="export"><span class="ri">'+ic('down',18)+'</span>'
+        + '<div class="rmain"><div class="rt">'+t('set.export')+'</div><div class="rs">'+t('set.exportSub')+'</div></div>'
+        + '<span class="chev">'+ic('chev',16)+'</span></li>'
+        + '<li class="row tap" data-act="import"><span class="ri">'+ic('up',18)+'</span>'
+        + '<div class="rmain"><div class="rt">'+t('set.import')+'</div><div class="rs">'+t('set.importSub')+'</div></div>'
+        + '<span class="chev">'+ic('chev',16)+'</span></li>'
+        + '</ul></div>'
+        + '<div class="card" style="margin-bottom:14px"><div class="empty" style="padding:16px;text-align:start">'
+        + '<b style="font-size:14.5px">'+t('set.privacyTitle')+'</b>'+t('set.privacyBody')+'</div></div>'
+        + '<button class="btn danger" data-act="reset">'+t('set.reset')+'</button>'
+        + '<p class="hint" style="text-align:center;margin-top:14px">'+t('set.version')+'</p>';
+  openSheet(t('set.title'), h);
+}
+function exportBackup(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'folosi-backup-' + today() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast(t('set.exported'));
+}
+function importBackup(file){
+  var fr = new FileReader();
+  fr.onload = function(){
+    try{
+      var s = JSON.parse(String(fr.result));
+      if(!s || typeof s !== 'object' || !Array.isArray(s.accounts)) throw new Error('bad');
+      s.debts = s.debts || []; s.obligations = s.obligations || []; s.buckets = s.buckets || []; s.txs = s.txs || [];
+      s.ui = s.ui || {tab:'home', debtTab:'owed_to_me'};
+      state = s; saveState(); closeSheet(); render();
+      toast(t('set.imported'));
+    }catch(e){ toast(t('set.badFile')); }
+  };
+  fr.readAsText(file);
+}
+function askConfirm(text, yesLabel, fn){
+  openSheet(t('common.sure'),
+    '<p style="font-size:14.5px;color:var(--muted);margin:4px 0 18px;line-height:1.7">'+esc(text)+'</p>'
+    + '<button class="btn danger" id="confirmYes">'+esc(yesLabel)+'</button>'
+    + '<button class="btn ghost" data-act="close-sheet" style="margin-top:8px">'+t('common.cancel')+'</button>');
+  byId('confirmYes').onclick = function(){ fn(); };
+}
+
+/* ---------------- الأحداث ---------------- */
+var debtFormDir = null, bucketFormMode = null;
+
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest('[data-act]');
+  if(!el) return;
+  var act = el.dataset.act, id = el.dataset.id;
+
+  switch(act){
+    case 'tab':
+      state.ui.tab = el.dataset.tab; saveState(); render(); break;
+    case 'close-sheet':
+      closeSheet(); break;
+    case 'settings':
+      settingsSheet(); break;
+    case 'toggle-lang':
+      setLang(LANG === 'ar' ? 'en' : 'ar'); render(); break;
+
+    case 'open-account': accountSheet(''); break;
+    case 'edit-account': accountSheet(id); break;
+    case 'save-account': {
+      var name = val('aName');
+      if(!name){ toast(t('accf.needName')); return; }
+      var bal = val('aBal') === '' ? 0 : num(val('aBal'));
+      if(id){
+        var a = accountById(id);
+        if(a){ a.name = name; a.kind = val('aKind'); a.bank = val('aBank'); a.last4 = val('aLast4'); a.balance = bal; }
+      } else {
+        state.accounts.push({id:uid(), name:name, kind:val('aKind'), bank:val('aBank'), last4:val('aLast4'), balance:bal});
+      }
+      saveState(); closeSheet(); render(); toast(t('common.saved'));
+      break;
+    }
+    case 'del-account': {
+      askConfirm(t('accf.delConfirm'), t('accf.delete'), function(){
+        state.accounts = state.accounts.filter(function(x){ return x.id !== id; });
+        state.txs = state.txs.filter(function(x){ return x.accountId !== id; });
+        saveState(); closeSheet(); render(); toast(t('common.deleted'));
+      });
+      break;
+    }
+
+    case 'debt-tab':
+      state.ui.debtTab = el.dataset.dir; saveState(); render(); break;
+    case 'open-debt': debtFormDir = state.ui.debtTab; debtSheet('', state.ui.debtTab); break;
+    case 'edit-debt': {
+      var d = state.debts.filter(function(x){return x.id===id;})[0];
+      debtFormDir = d ? d.dir : 'owed_to_me'; debtSheet(id); break;
+    }
+    case 'debt-form-dir': {
+      debtFormDir = el.dataset.dir;
+      var seg = el.parentNode.querySelectorAll('button');
+      for(var i=0;i<seg.length;i++) seg[i].classList.remove('on');
+      el.classList.add('on');
+      break;
+    }
+    case 'save-debt': {
+      var dn = val('dName');
+      if(!dn){ toast(t('debtf.needName')); return; }
+      var da = num(val('dAmt'));
+      if(!(da > 0)){ toast(t('debtf.needAmount')); return; }
+      var dir = debtFormDir || el.dataset.dir || 'owed_to_me';
+      if(id){
+        var dd = state.debts.filter(function(x){return x.id===id;})[0];
+        if(dd){ dd.name = dn; dd.amount = da; dd.dir = dir; dd.date = val('dDate') || today(); dd.note = val('dNote'); }
+      } else {
+        state.debts.push({id:uid(), name:dn, amount:da, dir:dir, date:val('dDate') || today(), note:val('dNote'), settled:false});
+      }
+      saveState(); closeSheet(); render(); toast(t('common.saved'));
+      break;
+    }
+    case 'toggle-settled': {
+      var ds = state.debts.filter(function(x){return x.id===id;})[0];
+      if(ds){ ds.settled = !ds.settled; ds.settledAt = ds.settled ? today() : null; }
+      saveState(); closeSheet(); render(); toast(ds && ds.settled ? t('debt.settled') : t('debt.reopen'));
+      break;
+    }
+    case 'del-debt': {
+      askConfirm(t('common.sure'), t('common.delete'), function(){
+        state.debts = state.debts.filter(function(x){ return x.id !== id; });
+        saveState(); closeSheet(); render(); toast(t('common.deleted'));
+      });
+      break;
+    }
+
+    case 'open-obligation': obligationSheet(''); break;
+    case 'edit-obligation': obligationSheet(id); break;
+    case 'save-obligation': {
+      var on = val('oName');
+      if(!on){ toast(t('obf.needName')); return; }
+      var oa = num(val('oAmt'));
+      if(!(oa > 0)){ toast(t('obf.needAmount')); return; }
+      var day = Math.min(31, Math.max(1, parseInt(val('oDay') || '1', 10) || 1));
+      if(id){
+        var oo = state.obligations.filter(function(x){return x.id===id;})[0];
+        if(oo){ oo.name = on; oo.amount = oa; oo.dueDay = day; }
+      } else {
+        state.obligations.push({id:uid(), name:on, amount:oa, dueDay:day, paidMonths:[]});
+      }
+      saveState(); closeSheet(); render(); toast(t('common.saved'));
+      break;
+    }
+    case 'toggle-paid': {
+      var ob = state.obligations.filter(function(x){return x.id===id;})[0];
+      if(ob){
+        ob.paidMonths = ob.paidMonths || [];
+        var mk = nowMonth(), ix = ob.paidMonths.indexOf(mk);
+        if(ix >= 0) ob.paidMonths.splice(ix,1); else ob.paidMonths.push(mk);
+      }
+      saveState(); render();
+      break;
+    }
+    case 'del-obligation': {
+      askConfirm(t('common.sure'), t('common.delete'), function(){
+        state.obligations = state.obligations.filter(function(x){ return x.id !== id; });
+        saveState(); closeSheet(); render(); toast(t('common.deleted'));
+      });
+      break;
+    }
+
+    case 'open-bucket': bucketFormMode = 'percent'; bucketSheet(''); break;
+    case 'edit-bucket': {
+      var bb = state.buckets.filter(function(x){return x.id===id;})[0];
+      bucketFormMode = bb ? bb.mode : 'percent'; bucketSheet(id); break;
+    }
+    case 'bucket-mode': {
+      bucketFormMode = el.dataset.mode;
+      var bs = el.parentNode.querySelectorAll('button');
+      for(var k=0;k<bs.length;k++) bs[k].classList.remove('on');
+      el.classList.add('on');
+      var lab = byId('bValLabel'), inp = byId('bVal');
+      if(lab) lab.textContent = bucketFormMode === 'percent' ? t('bkf.valuePercent') : t('bkf.valueFixed');
+      if(inp) inp.placeholder = bucketFormMode === 'percent' ? '20' : '0';
+      break;
+    }
+    case 'save-bucket': {
+      var bn = val('bName');
+      if(!bn){ toast(t('bkf.needName')); return; }
+      var bv = num(val('bVal'));
+      if(!(bv > 0)){ toast(t('bkf.needValue')); return; }
+      var mode = bucketFormMode || el.dataset.mode || 'percent';
+      if(mode === 'percent' && bv > 100){ toast(t('bkf.over100')); return; }
+      if(id){
+        var bu = state.buckets.filter(function(x){return x.id===id;})[0];
+        if(bu){ bu.name = bn; bu.value = bv; bu.mode = mode; }
+      } else {
+        state.buckets.push({id:uid(), name:bn, value:bv, mode:mode, color:COLORS[state.buckets.length % COLORS.length]});
+      }
+      saveState(); closeSheet(); render(); toast(t('common.saved'));
+      break;
+    }
+    case 'del-bucket': {
+      askConfirm(t('common.sure'), t('common.delete'), function(){
+        state.buckets = state.buckets.filter(function(x){ return x.id !== id; });
+        saveState(); closeSheet(); render(); toast(t('common.deleted'));
+      });
+      break;
+    }
+
+    case 'open-sms': smsSheet(); break;
+    case 'parse-sms': {
+      smsRawText = val('smsText');
+      if(!smsRawText){ toast(t('sms.pasteFirst')); return; }
+      smsParsed = parseBankSms(smsRawText);
+      byId('smsResult').innerHTML = smsResultHtml(smsParsed);
+      break;
+    }
+    case 'sms-dir': {
+      var sd = el.parentNode.querySelectorAll('button');
+      for(var q=0;q<sd.length;q++) sd[q].classList.remove('on');
+      el.classList.add('on');
+      break;
+    }
+    case 'apply-sms': applySms(); break;
+
+    case 'open-tx': txSheet(''); break;
+    case 'edit-tx': txSheet(id); break;
+    case 'all-tx': txListSheet(); break;
+    case 'tx-dir': {
+      var td = el.parentNode.querySelectorAll('button');
+      for(var z=0;z<td.length;z++) td[z].classList.remove('on');
+      el.classList.add('on');
+      break;
+    }
+    case 'save-tx': {
+      var ta = num(val('tAmt'));
+      if(!(ta > 0)){ toast(t('tx.needAmount')); return; }
+      var acc = accountById(val('tAcc'));
+      if(!acc){ toast(t('tx.needAccount2')); return; }
+      var dirEl = document.querySelector('#txDir .on');
+      var tdir = dirEl ? dirEl.dataset.dir : 'out';
+      var bucketId = byId('tBucket') ? val('tBucket') : '';
+      var old = id ? state.txs.filter(function(x){return x.id===id;})[0] : null;
+      if(old){
+        var oa2 = accountById(old.accountId);
+        if(oa2) oa2.balance = Math.round((num(oa2.balance) - (old.dir === 'in' ? num(old.amount) : -num(old.amount))) * 100) / 100;
+      }
+      acc.balance = Math.round((num(acc.balance) + (tdir === 'in' ? ta : -ta)) * 100) / 100;
+      if(old){
+        old.accountId = acc.id; old.amount = ta; old.dir = tdir;
+        old.note = val('tNote'); old.date = val('tDate') || today(); old.bucketId = bucketId || null;
+      } else {
+        state.txs.push({id:uid(), accountId:acc.id, amount:ta, dir:tdir, note:val('tNote'), date:val('tDate') || today(), source:'manual', bucketId:bucketId || null});
+      }
+      saveState(); closeSheet(); render(); toast(t('tx.saved'));
+      break;
+    }
+    case 'del-tx': {
+      askConfirm(t('common.sure'), t('common.delete'), function(){
+        var x = state.txs.filter(function(y){ return y.id === id; })[0];
+        if(x){
+          var oa3 = accountById(x.accountId);
+          if(oa3) oa3.balance = Math.round((num(oa3.balance) - (x.dir === 'in' ? num(x.amount) : -num(x.amount))) * 100) / 100;
+        }
+        state.txs = state.txs.filter(function(y){ return y.id !== id; });
+        saveState(); closeSheet(); render(); toast(t('common.deleted'));
+      });
+      break;
+    }
+
+    case 'export': exportBackup(); break;
+    case 'import': byId('importFile').click(); break;
+    case 'reset': {
+      askConfirm(t('set.resetConfirm'), t('set.resetYes'), function(){
+        state = blankState(); saveState(); closeSheet(); render(); toast(t('set.resetDone'));
+      });
+      break;
+    }
+  }
+});
+
+window.addEventListener('scroll', function(){
+  var tb = document.getElementById('topbar');
+  if(window.scrollY > 6) tb.classList.add('scrolled'); else tb.classList.remove('scrolled');
+});
+
+byId('importFile').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if(f) importBackup(f);
+  e.target.value = '';
+});
+
+/* ---------------- البداية ---------------- */
+(function(){
+  try{ var l = localStorage.getItem('folosi.lang'); if(l === 'en' || l === 'ar') LANG = l; }catch(e){}
+  setLang(LANG);
+})();
+render();
+
+</script>
+</body>
+</html>

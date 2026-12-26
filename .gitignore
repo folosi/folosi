@@ -1,0 +1,5 @@
+.git/
+deploy.sh
+device-login.sh
+.device.json
+*.log

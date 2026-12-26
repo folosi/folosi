@@ -1,5 +1,5 @@
 /* فلوسي — service worker: كل حاجة cached، والتطبيق يفتح من غير نت */
-const CACHE = 'folosi-v5';
+const CACHE = 'folosi-v6';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png',

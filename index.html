@@ -1742,14 +1742,16 @@ var LT = {
        enter:'دخول', create2:'إنشاء الأكونت', wrong:'الباسورد غلط', short:'الباسورد قصير',
        mismatch:'التأكيد مش مطابق', need:'اكتب الباسورد', noCrypto:'المتصفح ده مش بيدعم التشفير',
        logout:'تسجيل الخروج', lock:'اقفل التطبيق', logoutQ:'هتخرج من الأكونت. بياناتك هتفضل محفوظة على الجهاز، وتقدر تدخل تاني بنفس الباسورد.',
-       forgot:'نسيت الباسورد؟ البيانات كلها على الجهاز ومفيش سيرفر يرجّعه. الحل الوحيد إنك تمسح الأكونت وتبدأ من جديد — أو ترجّع نسخة احتياطية.' },
+       forgot:'نسيت الباسورد؟ البيانات كلها على الجهاز ومفيش سيرفر يرجّعه. الحل الوحيد إنك تمسح الأكونت وتبدأ من جديد — أو ترجّع نسخة احتياطية.',
+       'bio.btn':'افتح ببصمتك','bio.err':'البصمة مامشتش — اكتب الباسورد','bio.wait':'بصمة…' },
   en: {create:'Create your account', createSub:'A password that locks the app on this device only. No server, no internet.',
        name:'Your name (optional)', namePh:'e.g. Abdelrahman', pw:'Password', pw2:'Confirm password',
        pwHint:'At least 6 characters', unlock:'Welcome back', unlockSub:'Enter your password to open Folosi',
        enter:'Unlock', create2:'Create account', wrong:'Wrong password', short:'Password is too short',
        mismatch:'Passwords do not match', need:'Enter your password', noCrypto:'This browser has no crypto support',
        logout:'Log out', lock:'Lock app', logoutQ:'You will log out. Your data stays on this device and you can sign in again with the same password.',
-       forgot:'Forgot it? Everything is on this device and there is no server to reset it. The only way back is to erase the account and start over, or restore a backup.' }
+       forgot:'Forgot it? Everything is on this device and there is no server to reset it. The only way back is to erase the account and start over, or restore a backup.',
+       'bio.btn':'Unlock with biometrics','bio.err':'Biometrics did not work — type your password','bio.wait':'Waiting for biometrics…' }
 };
 function lt(k){ var d = LT[LANG] || LT.ar; return d[k] || k; }
 function authGet(){ try{ return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); }catch(e){ return null; } }

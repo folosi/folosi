@@ -36,9 +36,9 @@
   --r:26px;
   --rs:18px;
   --gut:26px;
-  --tab:60px;
-  --hero:37.1vh;
-  --spine:42px;
+  --tab:99px;
+  --hero:43.8vh;
+  --spine:43px;
   --top:env(safe-area-inset-top,0px);
   --foot:calc(var(--tab) + env(safe-area-inset-bottom,0px));
   /* --- الخط والمقاسات --- */
@@ -49,7 +49,7 @@
   --fs-sub:15px;
   --fs-label:12.5px;
   --fs-greet:18px;
-  --fs-bal:min(25vw,108px);
+  --fs-bal:min(29.5vw,128px);
   --ease:cubic-bezier(.22,.8,.3,1);
 }
 [data-theme="dark"]{
@@ -121,19 +121,24 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 #tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:20;
   height:var(--foot);padding:6px 6px env(safe-area-inset-bottom,0px);
-  background:var(--bg);display:flex;align-items:flex-start;
+  background:var(--bg);display:flex;align-items:center;
   border-top:1px solid var(--line);
 }
 #tabs button{
-  flex:1;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  color:var(--soft);font-size:var(--fs-label);font-weight:700;
+  position:relative;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding-top:6px;
+  color:var(--soft);font-size:15px;font-weight:500;
   transition:transform .28s var(--ease),color .2s;
+}
+#tabs button[aria-current="page"]{font-weight:700}
+#tabs button[aria-current="page"]::before{
+  content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:36px;height:3px;border-radius:2px;background:var(--card,var(--ink));
 }
 #tabs button span{line-height:1.35}
 #tabs button:active{transform:scale(.94)}
 #tabs button[aria-current="page"]{color:var(--ink)}
 #tabs .plus{
-  flex:none;width:76px;height:50px;border-radius:25px;
+  flex:none;width:78px;height:78px;border-radius:50%;
   background:var(--card,var(--ink));color:#fff;gap:0;
   box-shadow:0 8px 20px -12px rgba(0,0,0,.5);
 }
@@ -158,10 +163,10 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 }
 .hero .top{
   position:absolute;top:0;left:0;right:0;z-index:3;
-  padding:calc(var(--top) + 10px) var(--gut) 12px calc(var(--spine) + 16px);
+  padding:calc(var(--top) + 22px) var(--gut) 12px calc(var(--spine) + 16px);
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.hero h1{font-size:17px;font-weight:400;line-height:1.28;color:inherit;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hero h1{font-size:15.5px;font-weight:400;line-height:1.28;color:inherit;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hero .acts{display:flex;gap:2px;flex:none}
 .hero .acts button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:inherit;opacity:1;border-radius:50%}
 .hero .acts button:active{transform:scale(.92)}
@@ -184,7 +189,7 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 
 /* الشريط الجانبي: مبدّل المحافظ */
 .hero .spine{
-  position:absolute;top:0;bottom:0;left:0;width:var(--spine);z-index:4;
+  position:absolute;top:env(safe-area-inset-top,59px);bottom:0;left:0;width:var(--spine);z-index:4;
   background:var(--sp1,#000);color:var(--sp1-ink,#fff);
   display:flex;align-items:center;justify-content:center;
   border:0;
@@ -218,7 +223,8 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 
 /* ---------- الحركات ---------- */
 .feed{padding:0 0 26px}
-.feed .head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--gut);margin:18px 0 6px}
+.feed .head{display:flex;align-items:baseline;justify-content:flex-start;padding:0 var(--gut);margin:18px 0 0}
+.feed .head h2{display:none}
 .feed .head h2{font-size:var(--fs-h2);font-weight:700}
 .feed .head button{font-size:14px;font-weight:600;color:var(--soft)}
 .empty{padding:18px var(--gut);font-size:var(--fs-body);line-height:1.6;color:var(--soft);text-align:center}
@@ -278,14 +284,14 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 .look{flex:1;min-width:0;text-align:center}
 .look .frame{background:var(--bg);border:1px solid var(--line);border-radius:var(--rs);padding:10px 10px 12px;transition:border-color .2s,box-shadow .2s}
 .look.on .frame{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
-.look .mini{height:96px;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.look .mini{height:110px;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
 .look .mini b{font-size:17px;font-weight:600;color:var(--mini-ink,#fff);padding:0 8px;white-space:nowrap;letter-spacing:-.02em;max-width:100%;overflow:hidden}
 .look .ph{margin-top:9px}
 .look .ph i{display:block;height:6px;border-radius:3px;background:var(--fill);margin:5px auto 0}
 .look .ph i:nth-child(1){width:88%}
 .look .ph i:nth-child(2){width:62%}
 .look .cap{margin-top:8px;font-size:14.5px;font-weight:600}
-.seg{display:flex;gap:4px;background:var(--fill);border-radius:var(--rs);padding:4px;margin:16px var(--gut) 0}
+.seg{display:flex;gap:4px;background:var(--fill);border-radius:var(--rs);padding:5px;height:52px;margin:16px var(--gut) 0}
 .seg button{flex:1;height:44px;border-radius:14px;font-size:15.5px;font-weight:600;color:var(--soft)}
 .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .listcard{margin:22px 0 0;border-top:1px solid var(--line)}
@@ -981,7 +987,7 @@ function svg(n, size, sw){
    كل بنك: c1 لونه الأساسي، c2 الغامق، paper ورق البنكنوت، accent لمسة ذهبية.
    ضيف بنك جديد بسطر واحد هنا. */
 var SKINS = [
-  {id:'cash',    re:/كاش|cash|نقد|جيب/i,                        name:'كاش',          c1:'#0a4c5e', c2:'#073844', paper:'#e9f1f3', accent:'#c4763f', cash:true},
+  {id:'cash',    re:/كاش|cash|نقد|جيب/i,                        name:'كاش',          c1:'#1c4f8c', c2:'#123a68', paper:'#eef2f8', accent:'#c4763f', cash:true},
   {id:'ahli',    re:/أهلي|اهلي|nbe|national bank|الأهلي/i,       name:'البنك الأهلي', c1:'#0f6b4a', c2:'#0a3f2c', paper:'#eaf3ee', accent:'#d8b25e'},
   {id:'misr',    re:/بنك مصر|banque misr|misr/i,                 name:'بنك مصر',      c1:'#7a1b34', c2:'#54101f', paper:'#f8eef0', accent:'#d8b25e'},
   {id:'cib',     re:/cib|commercial international/i,             name:'CIB',          c1:'#12356f', c2:'#0a2049', paper:'#eef1f8', accent:'#c8102e'},
@@ -1107,8 +1113,8 @@ function renderTabs(){
   ];
   document.getElementById('tabs').style.setProperty('--card', sk.c1);
   document.getElementById('tabs').innerHTML = items.map(function(it){
-    if(it.k === 'add') return '<button class="plus" data-act="add" aria-label="'+t2('add.tx','سجّل معاملة')+'">'+svg('plus',28,2.2)+'</button>';
-    return '<button data-act="tab" data-tab="'+it.k+'"'+(t===it.k?' aria-current="page"':'')+'>'+svg(it.i,25,it.k==='more'?3.2:1.75)+'<span>'+it.l+'</span></button>';
+    if(it.k === 'add') return '<button class="plus" data-act="add" aria-label="'+t2('add.tx','سجّل معاملة')+'">'+svg('plus',30,2.2)+'</button>';
+    return '<button data-act="tab" data-tab="'+it.k+'"'+(t===it.k?' aria-current="page"':'')+'>'+svg(it.i,26,it.k==='more'?3.2:2)+'<span>'+it.l+'</span></button>';
   }).join('');
 }
 /* نصوص الشاشات الجديدة (عربي/إنجليزي) */
@@ -1234,7 +1240,7 @@ function renderHome(){
                             : t2('feed.none','لسه ما صرفتش منها حاجة');
   var bal = hiddenBal() ? '••••' : fmt(w.balance);
   var digits = String(bal).replace(/[^0-9]/g,'').length;
-  var fit = digits <= 4 ? 1 : digits === 5 ? .86 : digits === 6 ? .74 : digits === 7 ? .64 : .56;
+  var fit = digits <= 5 ? 1 : digits === 6 ? .88 : digits === 7 ? .76 : .66;
   var wIcon = (w.kind === 'cash' && !w.bank) ? 'cash' : (w.kind === 'bank' ? 'bank' : 'cash');
 
   var html = '<div class="hero" data-skin="'+kind+'" style="'+style+'">'

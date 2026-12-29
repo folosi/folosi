@@ -1757,9 +1757,9 @@ function csvCell(v){
 }
 function exportExcel(){
   var rows = [['النوع','المبلغ','المحفظة','التصنيف','التاريخ','ملاحظة']];
-  movements().slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); }).forEach(function(x){
-    var bk = ''; state.buckets.forEach(function(b){ if(b.id === x.bucketId) bk = b.name; });
-    rows.push([x.dir === 'in' ? 'داخل' : 'خارج', x.amt, accountName(x.acct), bk, x.date, x.note || '']);
+  state.txs.slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); }).forEach(function(x){
+    var bk = ''; state.buckets.forEach(function(b){ if(b.id === (x.bucketId || x.bucket)) bk = b.name; });
+    rows.push([x.dir === 'in' ? 'داخل' : 'خارج', num(x.amount), accountName(x.accountId), bk, x.date, x.note || '']);
   });
   rows.push([]);
   rows.push(['المحفظة','الرصيد','البنك']);

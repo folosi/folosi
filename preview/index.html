@@ -565,9 +565,11 @@ html[data-theme="dark"] .cdots i.on{background:#cfd6d8}
 .bcard .bc-bal{position:absolute;left:6%;top:67%;width:56%;box-sizing:border-box;
   padding:.34em .6em .4em;
   font-size:calc((100vw - 52px) * .055);line-height:1.05;color:#fff;text-align:start;
-  text-shadow:0 1px 2px rgba(0,0,0,.65), 0 0 12px rgba(0,0,0,.45)}
-.bcard .bc-bal::before{content:'';position:absolute;left:-8%;right:-10%;top:-26%;bottom:-28%;z-index:0;
-  border-radius:50%;background:rgba(5,7,9,.40);filter:blur(11px)}
+  text-shadow:0 1px 2px rgba(0,0,0,.7), 0 0 10px rgba(0,0,0,.45);z-index:1}
+/* تظليل سفلي كامل العرض، واحد على كل الوشوش */
+.bcard::after{content:'';position:absolute;left:0;right:0;bottom:0;height:44%;z-index:0;pointer-events:none;
+  background:linear-gradient(to top, rgba(0,0,0,.30) 0%, rgba(0,0,0,.20) 45%, rgba(0,0,0,.07) 75%, rgba(0,0,0,0) 100%)}
+.bcard .bc-num,.bcard .bc-vt,.bcard .bc-holder,.bcard .bc-mark,.bcard .bc-scheme,.bcard .bc-type,.bcard .bc-chip,.bcard .bc-wave{position:absolute;z-index:1}
 .bcard .bc-bal .bb-v{display:flex;align-items:baseline;gap:.16em}
 .bcard .bc-bal .bb-v bdi{font-family:var(--num);font-size:calc(1em * var(--fit,1));font-weight:600;
   letter-spacing:-.012em;font-variant-numeric:tabular-nums;line-height:1.04}
@@ -1650,7 +1652,7 @@ function cardMarkup(a, active){
 function balBlock(a){
   var bal = hiddenBal() ? '••••' : fmt(a.balance);
   var digits = String(bal).replace(/[^0-9]/g,'').length;
-  var fit = digits <= 4 ? 1 : digits === 5 ? .92 : digits === 6 ? .82 : digits === 7 ? .72 : .64;
+  var fit = digits <= 4 ? 1 : digits === 5 ? .95 : digits === 6 ? .88 : digits === 7 ? .8 : .72;
   var monthTx = state.txs.filter(function(x){ return x.accountId === a.id && monthKey(x.date) === nowMonth(); });
   var spent = 0;
   monthTx.forEach(function(x){ if(x.dir === 'out') spent += num(x.amount); });

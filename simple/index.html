@@ -46,8 +46,17 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .top-actions{display:flex;align-items:center;gap:8px}
 
 /* floating top card */
-.topwrap{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:var(--paper);pointer-events:none}
-.topcard{pointer-events:auto;background:var(--paper);border:0;border-radius:var(--r-card);box-shadow:none;padding:9px 10px 12px}
+.clog{padding:15px 0;border-bottom:1px solid var(--line)}
+.clog:last-child{border-bottom:0;padding-bottom:4px}
+.clogh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.clogh .v{font-size:11px;font-weight:800;color:var(--paper);background:var(--navy);border-radius:99px;padding:2.5px 10px;direction:ltr}
+.clogh .d{font-size:11.5px;color:var(--muted)}
+.clogh .nw{font-size:10.5px;font-weight:800;color:var(--navy);background:var(--gold);border-radius:99px;padding:2.5px 8px}
+.clogl{margin:0;padding-inline-start:17px;color:var(--ink);font-size:13.5px;line-height:1.95}
+.clogl li{margin-bottom:3px}
+.clogl li::marker{color:var(--gold)}
+.topwrap{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:transparent;pointer-events:none}
+.topcard{pointer-events:auto;background:var(--paper);border:0;border-radius:var(--r-top,28px);box-shadow:none;padding:9px 10px 12px;max-width:406px;margin:0 auto}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tacts{display:flex;align-items:center;gap:0}
 .tsep{width:1px;height:19px;background:var(--line);flex:0 0 auto;margin:0 1px}
@@ -246,7 +255,7 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------- splash ---------- */
-.splash{--sp:12000ms;position:fixed;inset:0;z-index:200;display:block;min-height:100vh;min-height:100dvh;background:var(--navy);overflow:hidden;opacity:1;
+.splash{--sp:2800ms;position:fixed;inset:0;z-index:200;display:block;min-height:100vh;min-height:100dvh;background:var(--navy);overflow:hidden;opacity:1;
   transition:opacity .5s ease;-webkit-tap-highlight-color:transparent}
 .splash.out{opacity:0}
 .splash .sp-bg{position:absolute;inset:0;pointer-events:none}
@@ -389,6 +398,29 @@ input,select,textarea{font-size:16px}
 /* ============================================================
    فلوسي — simple build
    ============================================================ */
+const APP_VERSION = '2.1.0';
+/* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
+const CHANGELOG = [
+  {v: '2.1.0', d: '2026-12-31', items: [
+    'الشريط العلوي بقى عايم لوحده بحواف من كل ناحية زي الشريط اللي تحت، من غير حدود ولا ظل.',
+    'السبلاش بقى أسرع: ٥ ثواني من أول الحركة لحد ما الصفحة الرئيسية تفتح.',
+    'شيلنا الأزرار المكررة من الشريط العلوي، وكل حاجة بقت في مكان واحد.',
+    'صور الكروت بقت أوضح على شاشات الريتينا، بنسختين 2x و3x.',
+    'مراجعة كاملة: إصلاحات في محافظ الكريدت وحذف المحافظ، نسخة احتياطية واسترجاع، تقوية كلمة السر، وقراءة رسائل البنك الإنجليزي.',
+    'التطبيق بقى يفتح من غير نت بعد أول مرة.'
+  ]},
+  {v: '2.0.0', d: '2026-12-30', items: [
+    'سبلاش جديد باللوجو والاسم.',
+    'شريط علوي بسطرين: اسمك، وسطر تسأل منه أو تسجل عملية.',
+    'واجهة أنضف: خطوط وظلال أخف.'
+  ]}
+];
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arDate(iso) {
+  const p = String(iso || '').split('-');
+  if (p.length < 3) return esc(iso || '');
+  return Number(p[2]) + ' ' + (AR_MONTHS[Number(p[1]) - 1] || '') + ' ' + p[0];
+}
 const KEY_OLD = 'folosi_simple_v1';
 const USERS_KEY = 'folosi_users_v2';
 const DATA_KEY = id => 'folosi_data_v2:' + id;
@@ -965,6 +997,7 @@ function paintBar() {
   root.setProperty('--fabIco', (H * 0.42).toFixed(1) + 'px');
   root.setProperty('--hlIn', (H * 0.10).toFixed(1) + 'px');
   root.setProperty('--hlR', (H * 0.20).toFixed(1) + 'px');
+  root.setProperty('--r-top', (H / 2).toFixed(1) + 'px');
   bar.style.height = H + 'px';
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svg.innerHTML = '<path d="' + barPathD(W, H) + '"/>';
@@ -1721,6 +1754,7 @@ function viewMore() {
     calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     tag:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h6l8 8-6.5 6.5-8-8z"/><circle cx="8.6" cy="8.6" r="1.2"/>',
     mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/>',
+    spark:'<path d="M12 3.6l1.9 4.9 4.9 1.9-4.9 1.9L12 17.2l-1.9-4.9L5.2 10.4l4.9-1.9z"/><path d="M18.6 16.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
     gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.9l1.9 1.1M17.2 15l1.9 1.1M4.9 16.1l1.9-1.1M17.2 9l1.9-1.1"/>'
   };
   const mrow = (id, ico, title, sub) => `<button onclick="sub('${id}')">
@@ -1732,6 +1766,7 @@ function viewMore() {
     ${mrow('obligations', 'calendar', 'الالتزامات الشهرية', unpaid ? unpaid + ' التزام لسه ما اتسددش' : 'إيجار، أقساط، فواتير')}
     ${mrow('categories', 'tag', 'الفئات', data.categories.length + ' فئة بتاعتك')}
     ${mrow('sms', 'mail', 'رسالة بنك', 'الصق الرسالة وحدّث رصيد المحفظة')}
+    ${mrow('changelog', 'spark', 'الجديد', `الإصدار ${APP_VERSION} · آخر التغييرات`)}
     ${mrow('settings', 'gear', 'الإعدادات', 'الاسم، كلمة السر، البيانات')}
   </div>
   <div class="note mt16"><b>بياناتك:</b> كل حاجة محفوظة على المتصفح والجهاز ده بس، ومفيش سيرفر بيشوف فلوسك.</div>`;
@@ -1744,6 +1779,7 @@ function viewSub() {
   if (state.sub === 'obligations') return back + viewObligations();
   if (state.sub === 'categories') return back + viewCategories();
   if (state.sub === 'settings') return back + viewSettings();
+  if (state.sub === 'changelog') return back + viewChangelog();
   if (state.sub === 'sms') return back + '<div class="greet"><h1>رسالة بنك</h1></div>';
   return back;
 }
@@ -1874,6 +1910,16 @@ function payObligation(id) {
 }
 
 /* ---------------- categories ---------------- */
+function viewChangelog() {
+  return `<section class="greet"><h1>الجديد</h1><p>الإصدار ${esc(APP_VERSION)} · كل اللي اتغير في التطبيق.</p></section>
+  <div class="panel">
+    ${CHANGELOG.map((e, i) => `<div class="clog">
+      <div class="clogh"><span class="v">${esc(e.v)}</span><span class="d">${arDate(e.d)}</span>${i === 0 ? '<span class="nw">جديد</span>' : ''}</div>
+      <ul class="clogl">${e.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    </div>`).join('')}
+  </div>
+  <div class="note mt12">الإصدار الحالي ${esc(APP_VERSION)}. لو حابب تعرف أي حاجة اتغيرت، ارجع للصفحة دي.</div>`;
+}
 function viewCategories() {
   return `<section class="greet"><h1>الفئات</h1><p>الفئات اللي بتقسم بيها مصاريفك.</p></section>
   <div class="panel">
@@ -1937,6 +1983,11 @@ function viewSettings() {
     <div class="actions"><button class="btn line" onclick="exportData()">تنزيل نسخة</button><button class="btn line" onclick="importData()">استرجاع نسخة</button></div>
   </div>
   <div class="actions"><button class="btn line" onclick="signOut()">خروج</button></div>
+  <div class="sec"><h2>عن التطبيق</h2></div>
+  <div class="panel">
+    <div class="kv"><span>الإصدار</span><b>${esc(APP_VERSION)}</b></div>
+    <button class="btn line mt12" onclick="sub('changelog')">الجديد في التطبيق</button>
+  </div>
   <div class="note mt16">مفيش استرجاع لكلمة السر. لو نسيتها، الطريقة الوحيدة هي مسح البيانات.</div>`;
 }
 function saveName() {
@@ -2136,8 +2187,8 @@ function applySms() {
 }
 
 /* ---------------- splash ---------------- */
-const SEQ_MS = 12000;      /* the sequence itself */
-const HOLD_MS = 5000;      /* still, fully drawn, before the handover */
+const SEQ_MS = 2800;       /* the sequence itself */
+const HOLD_MS = 1900;      /* still, fully drawn, before the handover */
 const SPLASH_MS = SEQ_MS + HOLD_MS;
 let splashActive = false; const splashQueue = [];
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

@@ -561,18 +561,19 @@ html[data-theme="dark"] .cdots i.on{background:#cfd6d8}
   -webkit-mask-image:radial-gradient(circle,#000 60%,transparent 62%);mask-image:radial-gradient(circle,#000 60%,transparent 62%);opacity:.75}
 .look .mini b{position:relative;z-index:2;font-family:var(--serif);font-size:18px;color:inherit;text-shadow:none}
 
-/* رصيد على وش الكارت */
-.bcard .bc-bal{position:absolute;left:16px;bottom:36px;display:block;font-size:20px;line-height:1.06;
-  color:var(--bink,currentColor);max-width:74%;text-align:start}
-.bcard .bc-bal .bb-n{display:block;font-size:.34em;font-weight:600;opacity:.82;letter-spacing:.01em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bcard .bc-bal .bb-v{display:flex;align-items:baseline;gap:.16em;margin-top:.05em}
+/* رصيد على وش الكارت: مكان واحد وتغليف واحد على كل الوشوش */
+.bcard .bc-bal{position:absolute;left:6%;top:67%;width:56%;box-sizing:border-box;
+  padding:.34em .6em .4em;
+  font-size:calc((100vw - 52px) * .055);line-height:1.05;color:#fff;text-align:start;
+  text-shadow:0 1px 2px rgba(0,0,0,.65), 0 0 12px rgba(0,0,0,.45)}
+.bcard .bc-bal::before{content:'';position:absolute;left:-8%;right:-10%;top:-26%;bottom:-28%;z-index:0;
+  border-radius:50%;background:rgba(5,7,9,.40);filter:blur(11px)}
+.bcard .bc-bal .bb-v{display:flex;align-items:baseline;gap:.16em}
 .bcard .bc-bal .bb-v bdi{font-family:var(--num);font-size:calc(1em * var(--fit,1));font-weight:600;
   letter-spacing:-.012em;font-variant-numeric:tabular-nums;line-height:1.04}
-.bcard .bc-bal .bb-v i{font-style:normal;font-size:.30em;opacity:.84}
-.bcard .bc-bal .bb-f{display:block;font-size:.38em;opacity:.76;margin-top:.07em;
+.bcard .bc-bal .bb-v i{font-style:normal;font-size:.30em;opacity:.9}
+.bcard .bc-bal .bb-f{display:block;font-size:.30em;opacity:.88;margin-top:.1em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bcard.photo .bc-bal{position:absolute;bottom:auto;left:auto}
 
 /* ---------- الشيت السفلي ---------- */
 #scrim{position:fixed;inset:0;z-index:40;background:rgba(10,14,16,.42);opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s}
@@ -1364,23 +1365,23 @@ var WAVE = '<svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true" f
   + '<path d="M5.4 8.2a7.6 7.6 0 0 1 0 5.6"/><path d="M9.2 5.6a11.6 11.6 0 0 1 0 10.8"/><path d="M13 3.2a15.6 15.6 0 0 1 0 15.6"/></svg>';
 var CARD_FACES = [
   {id:'cash-card', name:'كاش', img:'assets/faces/face-cash-egp200.png',
-   ov:{ink:'#f4e8d2', vt:{x:22,y:86.5,l:1.5,d:3.2}, hold:{x:42,y:88,s:2.4}, bal:{x:8,y:60,s:7.2,ink:'#f6ecd8'}}},
+   ov:{ink:'#f4e8d2', vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'nbe-green', name:'الأهلي الأخضر', img:'assets/faces/face-nbe-green.png',
-   ov:{ink:'#eef3ef', num:{x:9.4,y:53.0,s:5.8}, vt:{x:8,y:87,l:1.5,d:3.2}, hold:{x:32,y:88.5,s:2.4}, bal:{x:8,y:64,s:6.6,ink:'#eaf1ec'}}},
+   ov:{ink:'#eef3ef', num:{x:9.4,y:53.0,s:5.8}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'bm-yellow', name:'مصر الأصفر', img:'assets/faces/face-bm-yellow.png',
-   ov:{ink:'#1b1b1b', num:{x:9.2,y:49.8,s:5.9}, vt:{x:4,y:87,l:1.5,d:3.2}, hold:{x:28,y:88.5,s:2.4}, bal:{x:4,y:61,s:6.8,ink:'#141414'}}},
+   ov:{ink:'#1b1b1b', num:{x:9.2,y:49.8,s:5.9}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'bm-blue', name:'مصر الأزرق', img:'assets/faces/face-bm-blue.png',
-   ov:{ink:'#e2e9f4', num:{x:7.4,y:57.0,s:5.7}, vt:{x:6,y:91,l:1.4,d:3.0}, hold:{x:30,y:92,s:2.3}, bal:{x:6,y:70,s:6.0,ink:'#eaf0fa'}}},
+   ov:{ink:'#e2e9f4', num:{x:7.4,y:57.0,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'bm-titanium', name:'مصر التيتانيوم', img:'assets/faces/face-bm-titanium.png',
-   ov:{ink:'#2b3034', num:{x:6.0,y:56.0,s:5.7}, vt:{x:6,y:88,l:1.5,d:3.2}, hold:{x:30,y:89,s:2.4}, bal:{x:6,y:66,s:6.2,ink:'#23282c'}}},
+   ov:{ink:'#2b3034', num:{x:6.0,y:56.0,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'bm-gold', name:'مصر الذهبي', img:'assets/faces/face-bm-gold.png',
-   ov:{ink:'#f0ead3', num:{x:6.4,y:52.6,s:5.7}, vt:{x:6,y:88,l:1.5,d:3.2}, hold:{x:30,y:89,s:2.4}, bal:{x:6,y:63,s:6.4,ink:'#f6efda'}}},
+   ov:{ink:'#f0ead3', num:{x:6.4,y:52.6,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'united-silver', name:'المتحد الفضي', img:'assets/faces/face-united-silver.png',
-   ov:{ink:'#f6f8fa', num:{x:7.4,y:53.4,s:5.7}, vt:{x:6,y:88,l:1.5,d:3.2}, hold:{x:30,y:89,s:2.4}, bal:{x:6,y:64,s:6.4,ink:'#1d2126'}}},
+   ov:{ink:'#f6f8fa', num:{x:7.4,y:53.4,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'vodafone', name:'فودافون كاش', img:'assets/faces/face-vodafone.png',
-   ov:{ink:'#ffffff', num:{x:8,y:50,s:5.8}, vt:{x:8,y:86.5,l:1.5,d:3.2}, hold:{x:32,y:88,s:2.4}, bal:{x:8,y:62,s:7.0,ink:'#ffffff'}}},
+   ov:{ink:'#ffffff', num:{x:8,y:50,s:5.8}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'instapay', name:'إنستاباي', img:'assets/faces/face-instapay.png',
-   ov:{ink:'#ffffff', num:{x:8,y:50,s:5.8}, vt:{x:8,y:86.5,l:1.5,d:3.2}, hold:{x:32,y:88,s:2.4}, bal:{x:8,y:62,s:7.0,ink:'#ffffff'}}},
+   ov:{ink:'#ffffff', num:{x:8,y:50,s:5.8}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'qnb-premium', name:'QNB بريميوم', bg:'linear-gradient(150deg,#3d0f27,#5b1a3a 45%,#2a0a1b)', ink:'#ffffff', accent:'#c9a227', emb:'#c9a227', pattern:'premium', markSide:'left', mark:MK.qnb, scheme:'visa', typeLabel:''}
 ];
 var PROVIDERS = [['bank','بنك / كارت'],['vodafone','فودافون كاش'],['instapay','إنستاباي'],['cash','كاش']];
@@ -1618,13 +1619,12 @@ function cardMarkup(a, active){
     var ov = face.ov, last4 = String(a.last4||'').replace(/\D/g,'').slice(-4);
     var numTxt = '••••&nbsp; ••••&nbsp; ••••&nbsp; ' + (last4 ? esc(last4) : '••••');
     var cw = 'calc((100vw - 52px))';
-    var b = ov.bal || {x:6,y:64,s:6.4,ink:ov.ink};
     return '<article class="bcard photo'+(active?' on':'')+'" data-id="'+a.id+'" data-face="'+face.id+'"'
       + ' style="background-image:url('+face.img+');color:'+ov.ink+'" data-act="card-tap" data-wallet="'+a.id+'">'
       + (ov.num ? '<div class="bc-num" style="left:'+ov.num.x+'%;top:'+ov.num.y+'%;font-size:calc('+cw+' * '+(ov.num.s/100)+')">'+numTxt+'</div>' : '')
       + '<div class="bc-vt" style="left:'+ov.vt.x+'%;top:'+ov.vt.y+'%;font-size:calc('+cw+' * '+(ov.vt.l/100)+')"><span>VALID THRU</span><b style="font-size:calc('+cw+' * '+(ov.vt.d/100)+')">••/••</b></div>'
       + '<div class="bc-holder" style="left:'+ov.hold.x+'%;top:'+ov.hold.y+'%;font-size:calc('+cw+' * '+(ov.hold.s/100)+')">'+esc(String(myName()||'').trim().toUpperCase())+'</div>'
-      + '<div class="bc-bal" style="left:'+b.x+'%;top:'+b.y+'%;font-size:calc('+cw+' * '+(b.s/100)+');--bink:'+b.ink+'">'+balBlock(a)+'</div>'
+      + '<div class="bc-bal">'+balBlock(a)+'</div>'
       + '</article>';
   }
   var sch = SCH[a.scheme] || SCH[face.scheme] || '';
@@ -1656,8 +1656,7 @@ function balBlock(a){
   monthTx.forEach(function(x){ if(x.dir === 'out') spent += num(x.amount); });
   var foot = monthTx.length ? t2('feed.spent','صرفت منها الشهر ده {x}').replace('{x}', money(spent) + ' ' + t2('cur','جنيه'))
                             : t2('feed.none','لسه مفيش حركة');
-  return '<span class="bb-n">'+esc(a.name)+'</span>'
-    + '<span class="bb-v" style="--fit:'+fit+'"><bdi>'+bal+'</bdi><i>'+t2('cur','جنيه')+'</i></span>'
+  return '<span class="bb-v" style="--fit:'+fit+'"><bdi>'+bal+'</bdi><i>'+t2('cur','جنيه')+'</i></span>'
     + '<span class="bb-f">'+esc(foot)+'</span>';
 }
 function renderHome(){

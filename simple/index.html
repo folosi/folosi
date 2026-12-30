@@ -171,6 +171,20 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 #sheet.vs1{background:#f8f0df;box-shadow:0 -16px 36px rgba(16,27,44,.16)}
 #sheet.vs2{background:#182642;color:#f3ecdd;box-shadow:0 -16px 36px rgba(16,27,44,.34)}
 #sheet.vs3{background:#ffffff;box-shadow:0 -16px 36px rgba(16,27,44,.16)}
+.pk{padding:2px 0 4px}
+.pkh{font-size:13px;font-weight:800;color:#1b2534;margin:2px 2px 10px}
+.pkg{font-size:11.5px;font-weight:700;color:#8b929c;margin:9px 2px 5px}
+.pki{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:15px;background:#f7f6f2;margin-bottom:5px;text-align:right;border:0}
+.pki.on{background:#efe3c9;box-shadow:inset 0 0 0 1.5px #c9a45c}
+.pkn{font-size:13.5px;font-weight:800;color:#1b2534;flex:0 0 auto}
+.pks{font-size:11px;color:#8b929c;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkb{font-size:12.5px;font-weight:700;color:#1b2534;flex:0 0 auto;direction:ltr}
+.pkc{width:100%;padding:13px;border-radius:999px;background:transparent;color:#8b929c;font-size:13px;font-weight:700;margin-top:6px}
+.vs2 .pkh,.vs2 .pkn,.vs2 .pkb{color:#f3ecdd}
+.vs2 .pkg,.vs2 .pks{color:#8f9aad}
+.vs2 .pki{background:rgba(255,255,255,.07)}
+.vs2 .pki.on{background:rgba(201,164,92,.18);box-shadow:inset 0 0 0 1.5px #c9a45c}
+.vs2 .pkc{color:#8f9aad}
 .vx{padding:6px 2px 22px}
 .vh{font-size:12.5px;color:#8b929c;font-weight:600;margin:2px 2px 10px}
 .vin input{width:100%;padding:15px 16px;border-radius:18px;border:0;outline:none;font-size:16px;font-weight:600}
@@ -605,6 +619,7 @@ const SERVICES = {
   instapay: {name: 'انستاباي',    short: 'انستاباي', c1: '#5b2d8e', c2: '#3a1a60', g: 'I'}
 };
 const SCHEMES = {visa:'Visa', mastercard:'Mastercard', meeza:'Meeza', none:'بدون'};
+const SCHEMEWORDS = {visa:['فيزا','فيزا كارد','visa'], mastercard:['ماستر','ماستركارد','ماستر كارد','mastercard'], meeza:['ميزة','ميزه','ميزا','meeza']};
 const KINDS = {debit:'Debit', credit:'Credit'};
 let _uidSeq = 0;
 const uid = () => Date.now().toString(36).slice(-5) + (_uidSeq++).toString(36) + Math.random().toString(36).slice(2, 7);
@@ -1448,6 +1463,22 @@ function qaParse(text) {
   if (_cn) { const _c = catByName(_cn); if (_c) cat = _c.id; else catName = _cn; }
   let wi = -1, w2i = -1;
   data.wallets.forEach((w, i) => { const n = normAr(w.name); if (n && t.indexOf(n) >= 0) { if (wi < 0) wi = i; else if (w2i < 0) w2i = i; } });
+  if (wi < 0 && type !== 'transfer') {
+    let sg = '';
+    Object.keys(SCHEMEWORDS).forEach(k => SCHEMEWORDS[k].forEach(wd => { const nd = normAr(wd); if (nd && t.indexOf(nd) >= 0) sg = k; }));
+    if (sg) { const ix = data.wallets.findIndex(x => x.scheme === sg); if (ix >= 0) wi = ix; }
+  }
+  if (wi < 0 && type !== 'transfer') {
+    let sv = '';
+    Object.keys(SERVICES).forEach(k => { const nd = normAr(SERVICES[k].short); if (nd && t.indexOf(nd) >= 0) sv = k; });
+    if (sv) { const ix = data.wallets.findIndex(x => x.bank === sv); if (ix >= 0) wi = ix; }
+  }
+  if (wi < 0 && type !== 'transfer') {
+    let bk = '';
+    Object.keys(BANKS).forEach(k => { const nd = normAr(BANKS[k].short); if (nd && t.indexOf(nd) >= 0) bk = k; });
+    if (bk) { const ix = data.wallets.findIndex(x => x.bank === bk); if (ix >= 0) wi = ix; }
+  }
+  if (wi < 0 && type !== 'transfer' && /(^|\s)(كاش|cash)(\s|$)/.test(t)) { const ix = data.wallets.findIndex(x => walletGroup(x) === 'cash'); if (ix >= 0) wi = ix; }
   if (type === 'transfer') {
     const mm = t.match(/(?:^|\s)(?:الي|ل|علي|في)\s*([^\s]+)/);
     let dest = -1;
@@ -1457,7 +1488,7 @@ function qaParse(text) {
       if (wi === dest || wi < 0) { for (let i = 0; i < data.wallets.length; i++) { if (i !== dest) { wi = i; break; } } }
     }
   }
-  return {type: type, amt: amt, cat: cat, catName: catName, wi: wi < 0 ? QA.wi : wi, w2i: w2i};
+  return {type: type, amt: amt, cat: cat, catName: catName, matched: wi >= 0, wi: wi < 0 ? QA.wi : wi, w2i: w2i};
 }
 function qaChipType() { QA.type = QA.type === 'expense' ? 'income' : QA.type === 'income' ? 'transfer' : 'expense'; qaFastRender(); }
 function qaChipAmt() { QA.pad = !QA.pad; qaFastRender(); }
@@ -1470,12 +1501,51 @@ function qaChipCat() {
 }
 function qaChipW() { QA.wi = (QA.wi + 1) % Math.max(data.wallets.length, 1); qaFastRender(); }
 var FAST_SKIN = 3;   /* 1 cream · 2 navy · 3 light + card */
+function walletGroup(w) {
+  if (!w) return 'cash';
+  if (w.scheme && w.scheme !== 'none') return 'card';
+  if (w.type === 'wallet' || (w.bank && SERVICES[w.bank])) return 'wallet';
+  if (w.bank) return 'bank';
+  return 'cash';
+}
+function accountLabel(w) {
+  if (!w) return '';
+  return walletGroup(w) === 'card' ? (w.name + (w.last4 ? ' \u2066••' + w.last4 + '\u2069' : '')) : w.name;
+}
+function accountSub(w) {
+  if (!w) return '';
+  const g = walletGroup(w);
+  if (g === 'card') return (SCHEMES[w.scheme] || '') + (w.type === 'credit' ? ' · ائتمان' : ' · خصم') + (w.bank && BANKS[w.bank] ? ' · ' + BANKS[w.bank].short : '');
+  if (g === 'wallet') return (SERVICES[w.bank] ? SERVICES[w.bank].name : 'محفظة موبايل');
+  if (g === 'bank') return (BANKS[w.bank] ? BANKS[w.bank].name : 'حساب بنكي');
+  return 'كاش في اليد';
+}
+const ACCT_GROUPS = [['cash','كاش'],['wallet','محافظ موبايل'],['bank','حسابات بنكية'],['card','كروت']];
+function qaPickerHtml() {
+  let h = '<div class="pk"><div class="pkh">اختار الحساب اللي دفعت منه</div>';
+  ACCT_GROUPS.forEach(function (grp) {
+    const items = data.wallets.map(function (w, i) { return {w: w, i: i}; }).filter(function (x) { return walletGroup(x.w) === grp[0]; });
+    if (!items.length) return;
+    h += '<div class="pkg">' + grp[1] + '</div>';
+    items.forEach(function (x) {
+      h += '<button class="pki ' + (QA.wi === x.i ? 'on' : '') + '" onclick="qaPickW(' + x.i + ')">' +
+        '<span class="pkn">' + esc(accountLabel(x.w)) + '</span>' +
+        '<span class="pks">' + esc(accountSub(x.w)) + '</span>' +
+        '<span class="pkb">' + money(x.w.balance) + '</span></button>';
+    });
+  });
+  h += '<button class="pkc" onclick="qaPickClose()">رجوع</button></div>';
+  return h;
+}
+function qaPickOpen() { QA.pick = true; qaFastRender(); }
+function qaPickW(i) { QA.wi = i; QA.pick = false; qaFastRender(); }
+function qaPickClose() { QA.pick = false; qaFastRender(); }
 function qaFactsHtml() {
   const c = QA.cat ? catById(QA.cat) : null;
   const cn = c ? c.name : (QA.catName || '');
   const w = data.wallets[QA.wi] || data.wallets[0];
   const t = QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف';
-  return `<button onclick="qaChipType()">${t}</button><button onclick="qaChipCat()">${esc(cn || 'اختار تصنيف')}</button><button onclick="qaChipW()">${esc(w ? w.name : '—')}</button>`;
+  return `<button onclick="qaChipType()">${t}</button><button onclick="qaChipCat()">${esc(cn || 'اختار تصنيف')}</button><button onclick="qaPickOpen()">${esc(w ? accountLabel(w) : 'اختار حساب')}</button>`;
 }
 function qaCardHtml(ok) {
   const c = QA.cat ? catById(QA.cat) : null;
@@ -1498,14 +1568,15 @@ function qaFastRender() {
   const ok = Number(QA.amount) > 0;
   openSheet(`<div class="vx">
   ${FAST_SKIN === 3 ? `<div class="vcard" id="vsCard">${qaCardHtml(ok)}</div><div class="vh">الجملة اللي كتبتها</div>` : '<div class="vh">إضافة</div>'}
-  <div class="vin"><input id="qaFast" autocomplete="off" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastType(this.value)"></div>
+  ${QA.pick ? '' : `<div class="vin"><input id="qaFast" autocomplete="off" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastType(this.value)"></div>`}
   <div class="vf" id="vsFacts">${qaFactsHtml()}</div>
-  ${FAST_SKIN === 3 ? '' : `<div class="vamtwrap"><div class="vamt" id="vsAmt" onclick="qaChipAmt()">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div><div class="vtap">دوس على المبلغ لو عايز تعدّله</div></div>`}
+  ${QA.pick ? qaPickerHtml() : `${FAST_SKIN === 3 ? '' : `<div class="vamtwrap"><div class="vamt" id="vsAmt" onclick="qaChipAmt()">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div><div class="vtap">دوس على المبلغ لو عايز تعدّله</div></div>`}
   ${QA.pad ? qaPad() : ''}
   <button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button>
-  <div class="vb" onclick="closeSheet();openSheetSMS()">الصق رسالة بنك</div>
+  <div class="vb" onclick="closeSheet();openSheetSMS()">الصق رسالة بنك</div>`}
   </div>`);
-  const sh = document.getElementById('sheet'); if (sh) sh.className = 'sheet vs' + FAST_SKIN;
+  const sh = document.getElementById('sheet');
+  if (sh) { sh.className = 'sheet vs' + FAST_SKIN; if (QA.pick) setTimeout(() => { try { sh.scrollTop = sh.scrollHeight; } catch (e) {} }, 0); }
 }
 function qaFastType(v) {
   QA.name = v;
@@ -1519,7 +1590,7 @@ function qaFastType(v) {
   const b = document.getElementById('vsBtn'); if (b) b.disabled = !ok;
 }
 function qaFastSave() { const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt); if (!(Number(QA.amount) > 0)) { toast('اكتب المبلغ'); return; } qaSave(); }
-function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; qaFastRender(); }
+function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; QA.pick = false; qaFastRender(); }
 function quickAdd4() {
   const w = data.wallets[QA.wi] || data.wallets[0];
   const c = QA.cat ? catById(QA.cat) : null;
@@ -1607,7 +1678,8 @@ function chatReply(raw) {
   if (/مدخرات|دهب/.test(t)) return `مدخراتك <b>${money(assetsTotal())}</b> ج.م، وصافي ثروتك <b>${money(netWorth())}</b> ج.م.`;
   const p = qaParse(raw);
   if (p.amt > 0) {
-    const w = data.wallets[p.wi] || data.wallets[0];
+    const cashIx = data.wallets.findIndex(x => walletGroup(x) === 'cash');
+    const w = data.wallets[p.matched ? p.wi : (cashIx >= 0 ? cashIx : 0)] || data.wallets[0];
     if (!w) return 'محتاج تضيف محفظة الأول.';
     if (p.type === 'transfer') {
       const w2 = data.wallets.filter((x, i) => i !== p.wi)[p.w2i] || data.wallets.filter((x, i) => i !== p.wi)[0];
@@ -1652,7 +1724,7 @@ function quickAddOld() {
   </div>
   <button class="btn line" style="margin-top:10px" onclick="closeSheet();openSheetSMS()">الصق رسالة بنك</button>`);
 }
-const QA = {type: 'expense', amount: '', name: '', cat: '', catName: '', auto: '', wi: 0, ti: 1};
+const QA = {type: 'expense', amount: '', name: '', cat: '', catName: '', auto: '', wi: 0, ti: 1, pick: false};
 function qaOpen() {
   QA.type = 'expense'; QA.amount = ''; QA.name = ''; QA.cat = ''; QA.wi = 0; QA.ti = 1;
   qaRender();

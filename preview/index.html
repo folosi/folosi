@@ -1590,7 +1590,7 @@ function cardMarkup(a, active){
   var side = face.markSide === 'right' ? 'r' : 'l';
   var other = side === 'l' ? 'r' : 'l';
   return '<article class="bcard'+(active?' on':'')+'" data-id="'+a.id+'" data-pattern="'+face.pattern+'"'
-    + ' style="background:'+face.bg+';color:'+face.ink+';--acc:'+face.accent+';--emb:'+(face.emb||face.accent)+'" data-act="card-tap" data-wallet="'+a.id+'">'
+    + ' style="background:'+face.bg+';color:'+face.ink+';--acc:'+face.accent+';--emb:'+(face.emb||face.accent)+(face.mink?';--mink:'+face.mink:'')+'" data-act="card-tap" data-wallet="'+a.id+'">'
     + '<div class="bc-orn"></div>'
     + (face.mono ? '<div class="bc-mono">'+face.mono+'</div>' : '')
     + (face.mark ? '<div class="bc-mark '+side+'">'+face.mark+'</div>' : '')
@@ -1790,6 +1790,11 @@ function monthLabel(m){
 }
 
 /* ---------------- المزيد ---------------- */
+function monthRowSub(){
+  var nm = String(myName() || '').trim();
+  var m = t2('more.monthStarts','الشهر يبدأ يوم') + ' ' + (profile().monthStart||1);
+  return nm ? nm + '، ' + m : m;
+}
 function renderMore(){
   var el = document.getElementById('v-more');
   var w = activeWallet(), sk = w ? skinFor(w) : SKINS[SKINS.length-1];
@@ -1809,7 +1814,7 @@ function renderMore(){
   h += '<div class="mrows" style="margin-top:18px">'
     + row('wallets','cash',t2('more.wallets','المحافظ'), state.accounts.length + ' ' + t2('more.walletsUnit','محافظ'))
     + row('categories','tag',t2('more.cats','التصنيفات'), t2('more.catsSub','اللي بتصرف عليه'))
-    + row('profile','pencil',t2('more.me','اسمك وبداية الشهر'), esc(myName()||'—') + '، ' + t2('more.monthStarts','الشهر يبدأ يوم') + ' ' + (profile().monthStart||1))
+    + row('profile','pencil',t2('more.me','اسمك وبداية الشهر'), monthRowSub())
     + '</div>';
   h += '<div class="msection">'+t2('more.data','بياناتك')+'</div>'
     + '<p style="padding:0 var(--gut);font-size:15px;line-height:1.6;color:var(--soft);text-align:right;margin:0 0 14px">'

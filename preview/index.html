@@ -442,7 +442,7 @@ html[data-theme="dark"] .cdots i.on{background:#cfd6d8}
 .msection{font-size:16px;font-weight:600;color:var(--soft);text-align:right;padding:20px var(--gut) 8px}
 .mfoot{text-align:center;font-size:13px;color:var(--soft);padding:22px 0 8px}
 .mfoot a{color:var(--soft);text-decoration:underline}
-.mseg{display:flex;margin:2px var(--gut) 20px;border-radius:12px;overflow:hidden;background:var(--fill);height:52px;align-items:stretch;padding:4px;gap:2px;border:1px solid var(--line)}
+.mseg{display:flex;margin:2px var(--gut) 20px;border-radius:12px;overflow:hidden;background:var(--fill);height:52px;align-items:stretch;padding:5px;gap:2px;box-sizing:border-box;border:1px solid var(--line)}
 .mseg button{flex:1;font-size:15px;font-weight:600;color:var(--soft);position:relative}
 .mseg button{border-radius:9px;transition:background .15s}
 .mseg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}
@@ -1394,7 +1394,8 @@ function arDigits(s){
 function cardMarkup(a, active){
   var face = faceFor(a), sk = skinFor(a), kind = cardSkin();
   var bg, ink, accent, pattern;
-  if(kind === 'note'){ bg = sk.paper; ink = sk.c2; accent = sk.c1; pattern = 'note'; }
+  if(kind === 'note'){ var nf = (CARD_FACES.filter(function(f){return f.id==='note';})[0]||{});
+    bg = nf.bg || '#f7efe9'; ink = nf.ink || '#1d3f6b'; accent = nf.accent || '#8c2f3f'; pattern = 'note'; }
   else if(kind === 'wine'){ bg = sk.c2; ink = '#ffffff'; accent = sk.accent; pattern = 'wine'; }
   else { bg = face.bg; ink = face.ink; accent = face.accent; pattern = face.pattern; }
   var bal = hiddenBal() ? '••••' : fmt(a.balance);
@@ -1603,8 +1604,9 @@ function renderMore(){
   [['wine','النبيتي'],['tint','لون المحفظة'],['note','البنكنوت']].forEach(function(o){
     var k = o[0];
     var face = faceFor(w);
-    var bg = k === 'tint' ? sk.c1 : k === 'note' ? sk.paper : sk.c2;
-    var ink = k === 'tint' ? inkFor(sk.c1) : k === 'note' ? sk.c2 : '#fff';
+    var nf2 = (CARD_FACES.filter(function(f){return f.id==='note';})[0]||{});
+    var bg = k === 'tint' ? sk.c1 : k === 'note' ? (nf2.bg||sk.paper) : sk.c2;
+    var ink = k === 'tint' ? inkFor(sk.c1) : k === 'note' ? (nf2.ink||sk.c2) : '#fff';
     h += '<div class="look '+(kind===k?'on':'')+'" data-act="skin" data-skin="'+k+'">'
       + '<div class="frame"><div class="mini" style="background:'+bg+';color:'+ink+'">'
       + (k==='wine' ? '<span style="position:absolute;inset:auto 8px 8px 8px;height:22px;display:flex;align-items:flex-end;gap:3px">'+[8,16,10,20,12,17,9].map(function(x){return '<i style="flex:1;height:'+x+'px;background:rgba(255,255,255,.25);border-radius:2px"></i>';}).join('')+'</span>' : '')

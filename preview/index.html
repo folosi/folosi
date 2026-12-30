@@ -143,7 +143,7 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 
 /* ================= سبلاش فلوسي (تصميم خاص، مش نسخة من الريفرنس) ================= */
 #splash{position:fixed;inset:0;z-index:200;background:#0b1416;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:0;transition:opacity .45s ease,visibility .45s}
+  align-items:center;justify-content:center;gap:0;transition:opacity .22s ease,visibility .22s}
 #splash.off{opacity:0;visibility:hidden}
 #splash .sp-inner{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-6vh)}
 #splash .sp-word{font-family:'Amiri',Georgia,serif;font-size:52px;font-weight:700;color:#f6f8f8;line-height:1;letter-spacing:-.01em}
@@ -2595,8 +2595,8 @@ boot();
 (function(){
   var sp = document.getElementById('splash');
   if(!sp) return;
-  setTimeout(function(){ sp.classList.add('off'); }, 900);
-  setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 1500);
+  setTimeout(function(){ sp.classList.add('off'); }, 800);
+  setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 1080);
 })();
 
 </script>

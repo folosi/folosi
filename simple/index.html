@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{margin:0;padding:0;background:var(--navy);}
-body{margin:0;padding:0;background:var(--paper);min-height:100vh;min-height:100dvh;}
+body{margin:0;padding:0;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 55% at 50% -8%,#fdf9f0 0%,rgba(253,249,240,0) 62%),radial-gradient(90% 40% at 50% 108%,#fbf6ec 0%,rgba(251,246,236,0) 60%),var(--paper);background-attachment:fixed,fixed,scroll;}
 html.splashing,html.splashing body{overflow:hidden;overscroll-behavior:none;background:var(--navy)}
 /* no visible scrollbars anywhere; scrolling still works */
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}
@@ -55,8 +55,110 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .clogl{margin:0;padding-inline-start:17px;color:var(--ink);font-size:13.5px;line-height:1.95}
 .clogl li{margin-bottom:3px}
 .clogl li::marker{color:var(--gold)}
+.qa2{display:flex;flex-direction:column;gap:8px}
+.qrow{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;border-radius:var(--r-inner);background:var(--surface);text-align:right}
+.qrow .qi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;background:var(--paper)}
+.qrow.inc .qi{background:var(--gold);color:var(--navy)}
+.qrow .qi svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qrow .qt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.qrow .qt b{font-size:14px;font-weight:800;color:var(--ink)}
+.qrow .qt small{font-size:11px;color:var(--muted)}
+.qrow .qchev{color:var(--muted);font-size:16px;line-height:1}
+.qrow.sm{padding:8px 11px;background:none}
+.qrow.sm .qt b{font-size:13px;font-weight:700;color:var(--muted)}
+.qcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qcard{padding:13px 12px;border-radius:var(--r-card);background:var(--surface);display:flex;flex-direction:column;gap:9px;align-items:flex-start;text-align:right}
+.qcard .qi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.qcard .qi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qcard.exp .qi{background:var(--navy);color:var(--paper)}
+.qcard.inc .qi{background:var(--gold);color:var(--navy)}
+.qcard b{font-size:14.5px;font-weight:800;color:var(--ink)}
+.qcard small{font-size:11px;color:var(--muted);margin-top:-6px}
+.qcats{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.qcats button{font-size:12px;padding:6px 12px;border-radius:var(--r-full);background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.qsep{height:1px;background:var(--line);margin:12px 0}
+.qseg{display:flex;background:var(--surface);border-radius:var(--r-full);padding:4px;margin-top:10px}
+.qseg button{flex:1;padding:9px 4px;border-radius:var(--r-full);font-size:13px;font-weight:700;color:var(--muted);background:none}
+.qseg button.on{background:var(--paper);color:var(--ink);font-weight:800;box-shadow:none}
+.qamt{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:16px 2px 10px}
+.qamt .lbl{font-size:11.5px;color:var(--muted)}
+.qamt .val{font-size:34px;font-weight:800;color:var(--ink);line-height:1;direction:ltr}
+.qamt .val i{font-size:14px;font-weight:700;color:var(--muted);font-style:normal;margin-inline-start:5px}
+.qwl{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding-bottom:8px}
+.qwl b{color:var(--ink);font-weight:700}
+.qname{width:100%;padding:11px 13px;border-radius:var(--r-inner);background:var(--surface);font-size:14px;border:0;outline:none;color:var(--ink)}
+.qcats{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.qcats::-webkit-scrollbar{display:none}
+.qcats button{flex:0 0 auto;font-size:12px;padding:7px 13px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);border:0}
+.qcats button.on{background:var(--navy);color:var(--paper);font-weight:700}
+.qkey{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+.qkey button{padding:13px 0;border-radius:var(--r-inner);background:var(--surface);font-size:19px;font-weight:700;color:var(--ink);direction:ltr}
+.qkey button:active{background:var(--line)}
+.qawrap{padding:0}
+#sheet.s1{background:#faf7f1}
+#sheet.s2{background:var(--navy)}
+.qawrap.s1{background:#faf7f1}
+.qawrap.s1 .qseg{background:#f1ece2}
+.qawrap.s1 .qseg button.on{background:#fff}
+.qawrap.s1 .qname{background:#f1ece2}
+.qawrap.s1 .qcats button{background:#f1ece2}
+.qawrap.s1 .qkey{gap:0;background:transparent;border-radius:var(--r-inner);overflow:hidden}
+.qawrap.s1 .qkey button{background:transparent;border-radius:0;border-top:1px solid #e7e0d3;border-inline-end:1px solid #e7e0d3;color:var(--navy);font-size:21px}
+.qawrap.s1 .qkey button:nth-child(3n){border-inline-end:0}
+.qawrap.s1 .qkey button:nth-child(-n+3){border-top:0}
+.qawrap.s1 .btn.gold{background:var(--gold);color:var(--navy)}
+.qawrap.s2{background:var(--navy)}
+.qawrap.s2 .qseg{background:rgba(255,255,255,.08)}
+.qawrap.s2 .qseg button{color:rgba(255,255,255,.55)}
+.qawrap.s2 .qseg button.on{background:rgba(255,255,255,.14);color:var(--paper)}
+.qawrap.s2 .qamt .lbl,.qawrap.s2 .qwl,.qawrap.s2 .qwl b{color:rgba(255,255,255,.62)}
+.qawrap.s2 .qamt .val{color:var(--paper)}
+.qawrap.s2 .qamt .val i{color:var(--gold)}
+.qawrap.s2 .qname{background:rgba(255,255,255,.08);color:var(--paper)}
+.qawrap.s2 .qname::placeholder{color:rgba(255,255,255,.4)}
+.qawrap.s2 .qcats button{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+.qawrap.s2 .qcats button.on{background:var(--gold);color:var(--navy);font-weight:800}
+.qawrap.s2 .qkey button{background:rgba(255,255,255,.07);color:var(--paper)}
+.qawrap.s2 .qkey button:active{background:rgba(255,255,255,.16)}
+.qawrap.s2 .btn.gold{background:var(--gold);color:var(--navy)}
+.qawrap.s2 .qrow.sm .qt b{color:rgba(255,255,255,.6)}
+.qawrap.s2 .qrow.sm .qi{background:rgba(255,255,255,.08);color:var(--paper)}
+.qawrap.s2 .qrow.sm .qchev{color:rgba(255,255,255,.4)}
+.qawrap.s3 .qprev{border-radius:var(--r-card);background:linear-gradient(135deg,var(--navy) 0%,#1c2f4a 62%,#3a2f1c 100%);padding:14px 15px 12px;margin-bottom:12px;position:relative;overflow:hidden}
+.qawrap.s3 .qprev .pwl{font-size:11px;color:rgba(255,255,255,.6)}
+.qawrap.s3 .qprev .pv{font-size:33px;font-weight:800;color:var(--paper);direction:ltr;line-height:1.15}
+.qawrap.s3 .qprev .pv i{font-size:13px;font-weight:700;color:var(--gold);font-style:normal;margin-inline-start:5px}
+.qawrap.s3 .qprev .pl{font-size:11px;color:var(--gold);letter-spacing:0}
+.qawrap.s3 .qprev .pchip{position:absolute;top:12px;left:14px;font-size:10.5px;font-weight:800;color:var(--navy);background:var(--gold);border-radius:99px;padding:2px 9px}
+.c1amt{font-size:44px;font-weight:800;color:var(--ink);direction:ltr;text-align:center;padding:18px 0 6px}
+.c1amt i{font-size:15px;color:var(--muted);font-style:normal;margin-inline-start:4px}
+.c1t{display:flex;gap:7px;justify-content:center;padding-bottom:10px}
+.c1t button{font-size:12px;padding:6px 14px;border-radius:var(--r-full);background:var(--surface);color:var(--muted)}
+.c1t button.on{background:var(--navy);color:var(--paper);font-weight:800}
+.catrow{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.catrow::-webkit-scrollbar{display:none}
+.catrow button{flex:0 0 auto;font-size:11.5px;padding:6px 12px;border-radius:var(--r-full);background:var(--surface);color:var(--ink)}
+.catrow button.on{background:var(--gold);color:var(--navy);font-weight:800}
+.pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.pad button{padding:14px 0;border-radius:var(--r-inner);background:var(--surface);font-size:20px;font-weight:700;color:var(--ink);direction:ltr}
+.rcpt{background:#fff;border-radius:6px 6px 0 0;padding:14px 14px 18px;position:relative;margin:6px 6px 0}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 6px 0,transparent 5px,#fff 5px) repeat-x;background-size:12px 8px}
+.rcpt .rr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.rcpt .rr b{font-weight:800}
+.rcpt .rh{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--muted);padding-bottom:8px}
+.stamp{width:78px;height:78px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;display:grid;place-items:center;margin:14px auto 0;transform:rotate(-7deg)}
+.tfast{width:100%;padding:14px;border-radius:var(--r-card);background:var(--surface);font-size:16px;border:0;outline:none;color:var(--ink)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchips span{font-size:11.5px;padding:5px 11px;border-radius:var(--r-full);background:var(--paper);color:var(--ink)}
+.tchips span b{color:var(--navy);font-weight:800}
+.stack{position:relative;height:172px;margin-top:6px}
+.stack .sc{position:absolute;inset:0;border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);transition:transform .2s ease}
+.stack .sc.on{background:var(--navy);color:var(--paper)}
+.stack .sc .nm{font-size:12px;opacity:.7}
+.stack .sc .am{font-size:34px;font-weight:800;direction:ltr}
+.stack .sc .am i{font-size:13px;font-style:normal;opacity:.7;margin-inline-start:4px}
 .topwrap{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:transparent;pointer-events:none}
-.topcard{pointer-events:auto;background:var(--paper);border:0;border-radius:var(--r-top,28px);box-shadow:none;padding:9px 10px 12px;max-width:406px;margin:0 auto}
+.topcard{pointer-events:auto;background:var(--paper);border:0;border-radius:var(--r-top,28px);box-shadow:0 8px 22px -10px rgba(16,27,44,.13),0 2px 7px -3px rgba(16,27,44,.06);padding:9px 10px 12px;max-width:406px;margin:0 auto}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tacts{display:flex;align-items:center;gap:0}
 .tsep{width:1px;height:19px;background:var(--line);flex:0 0 auto;margin:0 1px}
@@ -105,7 +207,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);flex:1}
 
 /* ---------- tabbar ---------- */
-.tabbar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);margin:0 auto;max-width:406px;background:transparent;z-index:30;height:var(--tabbar)}
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);margin:0 auto;max-width:406px;background:transparent;filter:drop-shadow(0 7px 16px rgba(16,27,44,.13));z-index:30;height:var(--tabbar)}
 .tabbar .row{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;align-items:center;height:100%;padding:0 5px}
 .tab{position:relative;z-index:0;display:grid;grid-template-rows:var(--iconS) var(--lblLH);row-gap:var(--gapY);justify-items:center;align-content:start;height:100%;min-width:0;padding:var(--padT) 0 0;border-radius:var(--r-full);color:var(--muted);background:none;transition:color .18s ease}
 .tab svg{width:var(--iconS);height:var(--iconS);display:block;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
@@ -129,7 +231,8 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .empty b{display:block;color:var(--muted);font-size:13.5px;margin-bottom:2px}
 
 /* ---------- hero ---------- */
-.hero{background:var(--navy);border-radius:var(--r-card);padding:20px 20px 18px;color:var(--paper);position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.hero{background:var(--navy);border-radius:var(--r-card);padding:20px 20px 18px;color:var(--paper);position:relative;overflow:hidden;box-shadow:0 18px 40px -22px rgba(16,27,44,.38),0 6px 16px -10px rgba(16,27,44,.14);}
+.hero{margin-top:2px}
 .hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.07);border-radius:var(--r-full);left:-90px;top:-140px;pointer-events:none}
 .hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;gap:8px}
 .eyebrow{font-size:12.5px;color:rgba(255,255,255,.7);}
@@ -1159,6 +1262,150 @@ function viewWallets() {
 }
 
 /* ---------------- quick entry, voice, quick add ---------------- */
+const QI = {
+  exp: '<path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>',
+  inc: '<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>',
+  bank: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/>'
+};
+function quickExpense(catId) {
+  closeSheet();
+  openTransaction('expense');
+  if (catId) setTimeout(() => { const el = document.getElementById('txCat'); if (el) el.value = catId; }, 40);
+}
+function quickAddA() {
+  openSheet(`<h3>إضافة سريعة</h3>
+  <div class="qa2" style="margin-top:12px">
+    <button class="qrow exp" onclick="closeSheet();openTransaction('expense')">
+      <span class="qi"><svg viewBox="0 0 24 24">${QI.exp}</svg></span>
+      <span class="qt"><b>مصروف</b><small>دفعت حاجة</small></span>
+      <span class="qchev">‹</span></button>
+    <button class="qrow inc" onclick="closeSheet();openTransaction('income')">
+      <span class="qi"><svg viewBox="0 0 24 24">${QI.inc}</svg></span>
+      <span class="qt"><b>دخل</b><small>قبضت فلوس</small></span>
+      <span class="qchev">‹</span></button>
+  </div>
+  <div class="qsep"></div>
+  <button class="qrow sm" onclick="closeSheet();openSheetSMS()">
+    <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
+    <span class="qt"><b>الصق رسالة بنك</b></span>
+    <span class="qchev">‹</span></button>`);
+}
+function quickAddB() {
+  const used = {};
+  data.transactions.forEach(t => { if (t.type === 'expense' && t.category) used[t.category] = (used[t.category] || 0) + 1; });
+  const top = Object.keys(used).sort((a, b) => used[b] - used[a]).slice(0, 4).map(id => catById(id)).filter(Boolean);
+  openSheet(`<h3>إضافة سريعة</h3>
+  <div class="qcards" style="margin-top:12px">
+    <button class="qcard exp" onclick="closeSheet();openTransaction('expense')">
+      <span class="qi"><svg viewBox="0 0 24 24">${QI.exp}</svg></span>
+      <b>مصروف</b><small>دفعت حاجة</small></button>
+    <button class="qcard inc" onclick="closeSheet();openTransaction('income')">
+      <span class="qi"><svg viewBox="0 0 24 24">${QI.inc}</svg></span>
+      <b>دخل</b><small>قبضت فلوس</small></button>
+  </div>
+  ${top.length ? `<div class="subtle" style="margin-top:14px;font-size:11.5px">آخر الفئات اللي بتستخدمها</div>
+  <div class="qcats">${top.map(c => `<button onclick="quickExpense('${c.id}')">${esc(c.name)}</button>`).join('')}</div>` : ''}
+  <div class="qsep"></div>
+  <button class="qrow sm" onclick="closeSheet();openSheetSMS()">
+    <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
+    <span class="qt"><b>الصق رسالة بنك</b></span>
+    <span class="qchev">‹</span></button>`);
+}
+
+function qaPad() {
+  return `<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button onclick="qaKey('${n}')">${n}</button>`).join('')}<button onclick="qaKey('.')">.</button><button onclick="qaKey('0')">0</button><button onclick="qaDel()">⌫</button></div>`;
+}
+function qaCats(cls) {
+  return `<div class="${cls}">${data.categories.slice(0, 9).map(c => `<button class="${QA.cat === c.id ? 'on' : ''}" onclick="qaCat('${c.id}')">${esc(c.name)}</button>`).join('')}</div>`;
+}
+function qaBankRow() {
+  return `<button class="qrow sm" style="margin-top:8px" onclick="closeSheet();openSheetSMS()">
+    <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
+    <span class="qt"><b>الصق رسالة بنك</b></span><span class="qchev">‹</span></button>`;
+}
+function quickAdd1() {
+  const amt = QA.amount ? money(Number(QA.amount) || 0) : '0';
+  openSheet(`<div class="c1amt">${amt}<i>ج.م</i></div>
+  <div class="c1t">
+    <button class="${QA.type === 'expense' ? 'on' : ''}" onclick="qaType1('expense')">مصروف</button>
+    <button class="${QA.type === 'income' ? 'on' : ''}" onclick="qaType1('income')">دخل</button>
+    <button class="${QA.type === 'transfer' ? 'on' : ''}" onclick="qaType1('transfer')">تحويل</button>
+  </div>
+  ${QA.type === 'transfer' ? '' : qaCats('catrow')}
+  ${qaPad()}
+  <button class="btn gold mt12" style="width:100%" onclick="qaSave()">سجّل</button>
+  ${qaBankRow()}`);
+}
+function qaType1(t) { QA.type = t; quickAdd1(); }
+function quickAdd2() {
+  const w = data.wallets[QA.wi] || data.wallets[0];
+  const c = QA.cat ? catById(QA.cat) : null;
+  const amt = QA.amount ? money(Number(QA.amount) || 0) + ' ج.م' : '—';
+  openSheet(`<div class="rcpt">
+    <div class="rh">فلوسي · ${QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف'}</div>
+    <div class="rr"><span>المبلغ</span><b>${amt}</b></div>
+    <div class="rr"><span>الاسم</span><b>${esc(QA.name || '—')}</b></div>
+    <div class="rr"><span>التصنيف</span><b>${esc(c ? c.name : '—')}</b></div>
+    <div class="rr" style="border-bottom:0"><span>المحفظة</span><b>${esc(w ? w.name : '—')}</b></div>
+    <button class="stamp" onclick="qaSave()">سجّل</button>
+  </div>
+  <div class="c1t" style="margin-top:14px">
+    <button class="${QA.type === 'expense' ? 'on' : ''}" onclick="qaType1('expense')">مصروف</button>
+    <button class="${QA.type === 'income' ? 'on' : ''}" onclick="qaType1('income')">دخل</button>
+    <button class="${QA.type === 'transfer' ? 'on' : ''}" onclick="qaType1('transfer')">تحويل</button>
+  </div>
+  ${qaCats('catrow')}
+  ${qaPad()}
+  ${qaBankRow()}`);
+}
+function qaParse(text) {
+  const t = normAr(text);
+  const m = t.match(/(\d+(?:[.,]\d{1,2})?)/);
+  const amt = m ? parseFloat(m[1].replace(',', '.')) : 0;
+  let cat = QA.cat;
+  data.categories.forEach(c => { const n = normAr(c.name); if (n && t.indexOf(n) >= 0) cat = c.id; });
+  let wi = QA.wi;
+  data.wallets.forEach((w, i) => { const n = normAr(w.name); if (n && t.indexOf(n) >= 0) wi = i; });
+  const inc = /(قبضت|استلمت|دخل|مرتب|راتب|وارد|جالي)/.test(t);
+  return {amt: amt, cat: cat, wi: wi, type: inc ? 'income' : QA.type};
+}
+function quickAdd3() {
+  const p = qaParse(QA.name || '');
+  const c = p.cat ? catById(p.cat) : null;
+  const w = data.wallets[p.wi];
+  openSheet(`<input class="tfast" id="qaFast" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastIn(this.value)">
+  <div class="tchips">
+    <span>النوع <b>${p.type === 'income' ? 'دخل' : 'مصروف'}</b></span>
+    <span>المبلغ <b>${p.amt ? money(p.amt) : '—'}</b></span>
+    <span>التصنيف <b>${esc(c ? c.name : '—')}</b></span>
+    <span>المحفظة <b>${esc(w ? w.name : '—')}</b></span>
+  </div>
+  <button class="btn gold mt12" style="width:100%" onclick="qaFastSave()">سجّل</button>
+  <button class="btn line mt8" style="width:100%" onclick="qaFastPad()">أكتب المبلغ لوحده</button>
+  <div id="qaPadBox"></div>
+  ${qaBankRow()}`);
+}
+function qaFastIn(v) { QA.name = v; const p = qaParse(v); QA.cat = p.cat; QA.wi = p.wi; QA.type = p.type; QA.amount = p.amt ? String(p.amt) : ''; }
+function qaFastSave() { qaFastIn(QA.name || ''); if (!QA.amount) { toast('اكتب المبلغ'); return; } qaSave(); }
+function qaFastPad() { const b = document.getElementById('qaPadBox'); if (b) b.innerHTML = qaPad(); }
+function quickAdd4() {
+  const w = data.wallets[QA.wi] || data.wallets[0];
+  const c = QA.cat ? catById(QA.cat) : null;
+  const amt = QA.amount ? money(Number(QA.amount) || 0) : '0';
+  openSheet(`<div class="stack">
+    <button class="sc ${QA.type === 'expense' ? 'on' : ''}" style="transform:translateY(0) scale(1)" onclick="qaType1('expense');quickAdd4()">
+      <span class="nm">مصروف</span><span class="am">${amt}<i>ج.م</i></span><span class="nm">${esc(c ? c.name : 'اختار تصنيف')} · ${esc(w ? w.name : '')}</span></button>
+    <button class="sc ${QA.type === 'income' ? 'on' : ''}" style="transform:translateY(14px) scale(.94)" onclick="qaType1('income');quickAdd4()">
+      <span class="nm">دخل</span><span class="am">${amt}<i>ج.م</i></span><span class="nm">${esc(w ? w.name : '')}</span></button>
+    <button class="sc ${QA.type === 'transfer' ? 'on' : ''}" style="transform:translateY(28px) scale(.88)" onclick="qaType1('transfer');quickAdd4()">
+      <span class="nm">تحويل</span><span class="am">${amt}<i>ج.م</i></span><span class="nm">بين المحافظ</span></button>
+  </div>
+  ${qaCats('catrow')}
+  ${qaPad()}
+  <button class="btn gold mt12" style="width:100%" onclick="qaSave()">سجّل</button>
+  ${qaBankRow()}`);
+}
+function quickAddC() { qaOpen(); }
 function quickAdd() {
   openSheet(`<h3>إضافة سريعة</h3><p class="shsub">اختار نوع العملية، والباقي ثانية واحدة.</p>
   <div class="quick2">
@@ -1166,6 +1413,73 @@ function quickAdd() {
     <button class="qbtn inc" onclick="closeSheet();openTransaction('income')"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M18 13l-6 6-6-6"/></svg>دخل</button>
   </div>
   <button class="btn line" style="margin-top:10px" onclick="closeSheet();openSheetSMS()">الصق رسالة بنك</button>`);
+}
+const QA = {type: 'expense', amount: '', name: '', cat: '', wi: 0, ti: 1};
+function qaOpen() {
+  QA.type = 'expense'; QA.amount = ''; QA.name = ''; QA.cat = ''; QA.wi = 0; QA.ti = 1;
+  qaRender();
+}
+function qaRender() {
+  const w = data.wallets[QA.wi] || data.wallets[0];
+  const w2 = data.wallets.filter((x, i) => i !== QA.wi)[QA.ti] || data.wallets.filter((x, i) => i !== QA.wi)[0];
+  const cats = data.categories.slice(0, 8);
+  const amt = QA.amount ? money(Number(QA.amount) || 0) : '0';
+  const isT = QA.type === 'transfer';
+  const SK = window.__qaSkin || 1;
+  openSheet(`<div class="qawrap s${SK}">${SK === 3 ? `<div class="qprev"><span class="pchip">${isT ? 'تحويل' : QA.type === 'income' ? 'دخل' : 'مصروف'}</span><div class="pwl">${esc(w ? w.name : '')}</div><div class="pv">${amt}<i>ج.م</i></div><div class="pl">${isT ? 'إلى ' + esc(w2 ? w2.name : '') : 'المبلغ اللي هيتسجل'}</div></div>` : ''}<div class="qseg">
+    <button class="${QA.type === 'expense' ? 'on' : ''}" onclick="qaType('expense')">مصروف</button>
+    <button class="${QA.type === 'income' ? 'on' : ''}" onclick="qaType('income')">دخل</button>
+    <button class="${isT ? 'on' : ''}" onclick="qaType('transfer')">تحويل</button>
+  </div>
+  ${SK === 3 ? '' : `<div class="qamt"><span class="lbl">${isT ? 'المبلغ' : QA.type === 'income' ? 'دخل' : 'مصروف'}</span><span class="val">${amt}<i>ج.م</i></span></div>`}
+  <div class="qwl"><span>من</span><b>${esc(w ? w.name : '—')}</b><button class="chip" style="font-size:11px;padding:2px 8px" onclick="qaNextWallet()">تبديل</button>${isT ? `<span>إلى</span><b>${esc(w2 ? w2.name : '—')}</b>` : ''}</div>
+  <input class="qname" id="qaName" maxlength="40" placeholder="الاسم (اختياري)" value="${esc(QA.name)}" oninput="QA.name=this.value">
+  ${isT ? '' : `<div class="qcats">${cats.map(c => `<button class="${QA.cat === c.id ? 'on' : ''}" onclick="qaCat('${c.id}')">${esc(c.name)}</button>`).join('')}</div>`}
+  <div class="qkey">
+    ${[1,2,3,4,5,6,7,8,9].map(n => `<button onclick="qaKey('${n}')">${n}</button>`).join('')}
+    <button onclick="qaKey('.')">.</button><button onclick="qaKey('0')">0</button><button onclick="qaDel()">⌫</button>
+  </div>
+  <button class="btn gold mt12" style="width:100%" onclick="qaSave()">سجّل</button>
+  <button class="qrow sm" style="margin-top:8px" onclick="closeSheet();openSheetSMS()">
+    <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
+    <span class="qt"><b>الصق رسالة بنك</b></span><span class="qchev">‹</span></button></div>`);
+  const sh = document.getElementById('sheet');
+  if (sh) { sh.classList.remove('s1', 's2', 's3'); sh.classList.add('s' + SK); }
+}
+function qaType(t) { QA.type = t; qaRender(); }
+function qaCat(id) { QA.cat = (QA.cat === id ? '' : id); qaRender(); }
+function qaNextWallet() { if (data.wallets.length < 2) { toast('محتاج محفظتين'); return; } QA.wi = (QA.wi + 1) % data.wallets.length; if (QA.wi === QA.ti) QA.ti = (QA.ti + 1) % data.wallets.length; qaRender(); }
+function qaKey(k) {
+  if (k === '.') { if (QA.amount.indexOf('.') >= 0) return; if (!QA.amount) QA.amount = '0'; }
+  if (QA.amount.length > 9) return;
+  if (k === '.' && QA.amount.indexOf('.') >= 0) return;
+  if (QA.amount.indexOf('.') >= 0 && QA.amount.split('.')[1].length >= 2) return;
+  QA.amount += k;
+  qaRefresh();
+}
+function qaDel() { QA.amount = QA.amount.slice(0, -1); qaRefresh(); }
+function qaRefresh() {
+  const html = (QA.amount ? money(Number(QA.amount) || 0) : '0') + '<i>ج.م</i>';
+  const el = document.querySelector('.qamt .val') || document.querySelector('.qprev .pv');
+  if (el) el.innerHTML = html;
+}
+function qaSave() {
+  const amount = Number(QA.amount);
+  const w = data.wallets[QA.wi] || data.wallets[0];
+  if (!w) { toast('ضيف محفظة الأول'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ'); return; }
+  if (QA.type === 'transfer') {
+    const w2 = data.wallets.filter((x, i) => i !== QA.wi)[QA.ti] || data.wallets.filter((x, i) => i !== QA.wi)[0];
+    if (!w2) { toast('محتاج محفظتين'); return; }
+    if (w.balance < amount && w.type !== 'credit') { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
+    w.balance -= amount; w2.balance += amount;
+    addTx({type: 'transfer', amount: amount, walletId: w.id, note: 'تحويل إلى ' + w2.name, category: ''});
+  } else {
+    if (QA.type === 'expense' && w.balance < amount && w.type !== 'credit') { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
+    w.balance += QA.type === 'income' ? amount : -amount;
+    addTx({type: QA.type, amount: amount, walletId: w.id, note: QA.name || (QA.type === 'income' ? 'دخل' : 'مصروف'), category: QA.type === 'expense' ? QA.cat : ''});
+  }
+  save(); closeSheet(); render(); toast('تم التسجيل');
 }
 function openAccount() { sub('settings'); }
 /* The ask line: a question gets answered from the data on this device, a bank

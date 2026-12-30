@@ -577,6 +577,11 @@ html[data-theme="dark"] .cdots i.on{background:#cfd6d8}
 .bcard .bc-bal .bb-f{display:block;font-size:.30em;opacity:.88;margin-top:.1em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* شرائح اختيار البنك في شيت المحفظة */
+.bankrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.bankrow .bchip{padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card2,#fff);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1}
+.bankrow .bchip.on{border-color:var(--ink);background:var(--fill)}
+
 /* ---------- الشيت السفلي ---------- */
 #scrim{position:fixed;inset:0;z-index:40;background:rgba(10,14,16,.42);opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s}
 #scrim.on{opacity:1;visibility:visible}
@@ -1268,9 +1273,10 @@ var SKINS = [
   {id:'ahli',    re:/أهلي|اهلي|nbe|national bank|الأهلي/i,       name:'البنك الأهلي', c1:'#0f6b4a', c2:'#0a3f2c', paper:'#eaf3ee', accent:'#d8b25e'},
   {id:'misr',    re:/بنك مصر|banque misr|misr/i,                 name:'بنك مصر',      c1:'#7a1b34', c2:'#54101f', paper:'#f8eef0', accent:'#d8b25e'},
   {id:'cib',     re:/cib|commercial international/i,             name:'CIB',          c1:'#12356f', c2:'#0a2049', paper:'#eef1f8', accent:'#c8102e'},
-  {id:'qnb',     re:/qnb|qatar/i,                                name:'QNB',          c1:'#5b1a3a', c2:'#3d0f27', paper:'#f7eef2', accent:'#c9a227'},
+  {id:'qnb',     re:/qnb|qatar|الأهلي|اهلي/i,                    name:'QNB الأهلي',   c1:'#1e1440', c2:'#0f1d44', paper:'#f2f0fa', accent:'#c8202f'},
   {id:'alex',    re:/إسكندرية|اسكندرية|alex/i,                    name:'بنك الإسكندرية',c1:'#0b5a7a', c2:'#073b52', paper:'#edf4f7', accent:'#e0b03a'},
-  {id:'caire',   re:/القاهرة|du caire/i,                          name:'بنك القاهرة',  c1:'#1c3f6e', c2:'#12294a', paper:'#eef2f8', accent:'#c9a227'},
+  {id:'caire',   re:/القاهرة|du caire/i,                          name:'بنك القاهرة',  c1:'#e8620c', c2:'#a8440a', paper:'#fdf0e7', accent:'#ffffff'},
+  {id:'arab',    re:/العربي|arab bank|شاب|shabab/i,                name:'البنك العربي', c1:'#0d5c4a', c2:'#083d31', paper:'#ecf4f1', accent:'#00a3e0'},
   {id:'aaib',    re:/aaib|arab african/i,                        name:'AAIB',         c1:'#1f5b3a', c2:'#143c26', paper:'#edf4ef', accent:'#c9a227'},
   {id:'hsbc',    re:/hsbc/i,                                     name:'HSBC',         c1:'#8c1420', c2:'#5f0d16', paper:'#f9eeee', accent:'#ffffff'},
   {id:'adib',    re:/adib|abu dhabi/i,                           name:'ADIB',         c1:'#0d5c4a', c2:'#083d31', paper:'#ecf4f1', accent:'#d8b25e'},
@@ -1377,7 +1383,15 @@ var CARD_FACES = [
   {id:'bm-titanium', name:'مصر التيتانيوم', img:'assets/faces/face-bm-titanium.png',
    ov:{ink:'#2b3034', num:{x:6.0,y:56.0,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'bm-gold', name:'مصر الذهبي', img:'assets/faces/face-bm-gold.png',
-   ov:{ink:'#f0ead3', num:{x:6.4,y:52.6,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
+   ov:{ink:'#fff6df', num:{x:7,y:55,s:5.2}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
+  {id:'nbe-gold', name:'الأهلي جولد كريديت', img:'assets/faces/face-nbe-gold.png',
+   ov:{ink:'#fdf3d6', num:{x:8,y:56,s:5.2}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}, bal:{x:4.5,y:66,w:26}}},
+  {id:'qnb-prepaid', name:'QNB الأهلي بريبيد', img:'assets/faces/face-qnb-prepaid.png',
+   ov:{ink:'#ffffff', num:{x:8,y:56,s:5.2}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
+  {id:'bdc-orange', name:'بنك القاهرة', img:'assets/faces/face-bdc-orange.png',
+   ov:{ink:'#ffffff', num:{x:7,y:52,s:5.4}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
+  {id:'arab-shabab', name:'البنك العربي شاب', img:'assets/faces/face-arab-shabab.png',
+   ov:{ink:'#ffffff', num:{x:7,y:60.5,s:4.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'united-silver', name:'المتحد الفضي', img:'assets/faces/face-united-silver.png',
    ov:{ink:'#f6f8fa', num:{x:7.4,y:53.4,s:5.7}, vt:{x:6,y:88.5,l:1.5,d:3.2}, hold:{x:28,y:89.3,s:2.3}}},
   {id:'vodafone', name:'فودافون كاش', img:'assets/faces/face-vodafone.png',
@@ -1392,8 +1406,10 @@ function cardFaceById(id){
   for(var i=0;i<CARD_FACES.length;i++) if(CARD_FACES[i].id===id) return CARD_FACES[i];
   return CARD_FACES[0];
 }
-var FACE_BY_BANK = {cash:'cash-card', ahli:'nbe-green', misr:'bm-yellow', qnb:'qnb-premium'};
-var FACE_HINTS = [['تيتانيوم|titanium','bm-titanium'],['جولد|gold|ذهب','bm-gold'],
+var FACE_BY_BANK = {cash:'cash-card', ahli:'nbe-green', misr:'bm-yellow', qnb:'qnb-prepaid'};
+var FACE_HINTS = [['qnb|qatar|قطر','qnb-prepaid'],['تيتانيوم|titanium','bm-titanium'],['جولد كريديت|gold credit|جولد كردت','nbe-gold'],
+  ['قاهرة|caire|bdc','bdc-orange'],['عربي|arab bank|شباب|shabab','arab-shabab'],
+  ['جولد|gold|ذهب','bm-gold'],
   ['ماستر|master','bm-blue'],['أزرق|ازرق|blue','bm-blue'],['أصفر|اصفر|yellow|ميزة|meeza','bm-yellow'],
   ['متحد|united','united-silver'],['أهلي|اهلي|nbe','nbe-green'],['qnb|qatar','qnb-premium'],
   ['فودافون|فودا|vodafone','vodafone'],['انستاباي|إنستاباي|instapay','instapay']];
@@ -1402,6 +1418,7 @@ function faceFor(acc){
   if(acc && acc.cardStyle) return cardFaceById(acc.cardStyle);
   var txt = ((acc && (acc.bank||'')) + ' ' + (acc && (acc.name||''))).toLowerCase();
   var sch = acc && acc.scheme;
+  if(acc && acc.ct === 'credit' && /أهلي|اهلي|nbe|national bank/.test(txt)) return cardFaceById('nbe-gold');
   for(var i=0;i<FACE_HINTS.length;i++){ if(new RegExp(FACE_HINTS[i][0]).test(txt)) return cardFaceById(FACE_HINTS[i][1]); }
   if(sch && /مصر|misr/.test(txt)){
     if(sch === 'meeza') return cardFaceById('bm-yellow');
@@ -1626,7 +1643,7 @@ function cardMarkup(a, active){
       + (ov.num ? '<div class="bc-num" style="left:'+ov.num.x+'%;top:'+ov.num.y+'%;font-size:calc('+cw+' * '+(ov.num.s/100)+')">'+numTxt+'</div>' : '')
       + '<div class="bc-vt" style="left:'+ov.vt.x+'%;top:'+ov.vt.y+'%;font-size:calc('+cw+' * '+(ov.vt.l/100)+')"><span>VALID THRU</span><b style="font-size:calc('+cw+' * '+(ov.vt.d/100)+')">••/••</b></div>'
       + '<div class="bc-holder" style="left:'+ov.hold.x+'%;top:'+ov.hold.y+'%;font-size:calc('+cw+' * '+(ov.hold.s/100)+')">'+esc(String(myName()||'').trim().toUpperCase())+'</div>'
-      + '<div class="bc-bal">'+balBlock(a)+'</div>'
+      + '<div class="bc-bal"'+(ov.bal?' style="left:'+ov.bal.x+'%;top:'+ov.bal.y+'%;width:'+ov.bal.w+'%"':'')+'>'+balBlock(a)+'</div>'
       + '</article>';
   }
   var sch = SCH[a.scheme] || SCH[face.scheme] || '';
@@ -2039,7 +2056,13 @@ function accountSheet(id){
     + '<button class="x" data-act="close">'+svg('x',22,2)+'</button></div><div class="sbody">'
     + '<div class="field"><label>'+t2('acc.name','اسم المحفظة')+'</label><input id="aName" class="inp" placeholder="'+t2('acc.namePh','مثال: بنك مصر')+'" value="'+(a?esc(a.name):'')+'"></div>'
     + '<div class="field' + (aProvSel === 'bank' ? '' : ' hide') + '" data-cardfield="1"><label>'+t2('acc.bank','البنك / المحفظة')+'</label><input id="aBank" class="inp" placeholder="'+t2('acc.bankPh','CIB، الأهلي، فودافون كاش…')+'" value="'+(a?esc(a.bank||''):'')+'">'
-    + '<p class="hint">اكتب اسم البنك وهياخد شكل كارت البنك ده لوحده.</p></div>'
+    + '<div class="bankrow">'
+    + [['البنك الأهلي','visa','debit'],['QNB الأهلي','meeza','debit'],['بنك مصر','meeza','debit'],
+       ['بنك القاهرة','mc','debit'],['البنك العربي','visa','credit'],['CIB','visa','credit'],
+       ['بنك الإسكندرية','visa','debit'],['البنك المتحد','visa','credit'],['مصرف أبو ظبي','mc','credit']]
+      .map(function(b){ return '<button class="bchip' + ((a && (a.bank||'') === b[0]) ? ' on' : '') + '" data-act="pick-bank" data-id="' + b[0] + '" data-scheme="' + b[1] + '" data-ct="' + b[2] + '">' + b[0] + '</button>'; }).join('')
+    + '</div>'
+    + '<p class="hint">اكتب اسم البنك أو اختار من اللي فوق، وهياخد وش كارت البنك ده لوحده.</p></div>'
     + '<div class="field"><label>المزوّد</label><div class="pgrid">'
     + PROVIDERS.map(function(p){
         var f = cardFaceById(PROV_FACE[p[0]] || 'nbe-green');
@@ -2626,6 +2649,18 @@ document.addEventListener('click', function(ev){
       aProvSel = id;
       document.querySelectorAll('[data-act="set-provider"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-id') === id); });
       document.querySelectorAll('[data-cardfield]').forEach(function(f){ f.classList.toggle('hide', id !== 'bank'); });
+      break;
+    }
+    case 'pick-bank': {
+      var el = document.getElementById('aBank'); if(el) el.value = id;
+      var btn = null;
+      document.querySelectorAll('[data-act="pick-bank"]').forEach(function(b){ var on = b.getAttribute('data-id') === id; b.classList.toggle('on', on); if(on) btn = b; });
+      if(btn){
+        aSchemeSel = btn.getAttribute('data-scheme'); aTypeSel = btn.getAttribute('data-ct');
+        document.querySelectorAll('[data-act="set-scheme"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-id') === aSchemeSel); });
+        document.querySelectorAll('[data-act="set-cardtype"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-id') === aTypeSel); });
+        var nmEl = document.getElementById('aName'); if(nmEl && !nmEl.value) nmEl.value = id;
+      }
       break;
     }
     case 'set-cardtype':

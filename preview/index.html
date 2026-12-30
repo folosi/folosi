@@ -109,7 +109,7 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
   max-width:560px;margin-inline:auto;
   background:var(--bg);overflow:hidden auto;
   overscroll-behavior-y:contain;scrollbar-width:none;
-  padding-bottom:26px;
+  padding-bottom:calc(46px + env(safe-area-inset-bottom,0px));
   -webkit-overflow-scrolling:touch;
 }
 .screen::-webkit-scrollbar{display:none}
@@ -178,6 +178,18 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
   background:conic-gradient(from 0deg,#2a6b78 0 1.6deg,#0d3238 1.6deg 3.2deg)}
 #tabs .plus::after{content:'';position:absolute;inset:6px;border-radius:50%;background:#123f49}
 #tabs .plus svg{position:relative;z-index:2;color:#fff}
+
+/* ---------- شاشة الدخول ---------- */
+#login{position:fixed;inset:0;z-index:180;background:var(--bg);display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 20px) 26px calc(env(safe-area-inset-bottom,0px) + 20px)}
+#login[hidden]{display:none}
+#login .lg-in{width:100%;max-width:420px;text-align:center}
+#login .lg-mark{font-family:var(--serif);font-size:46px;font-weight:700;color:var(--ink);line-height:1.1}
+#login .lg-rule{width:44px;height:2px;border-radius:2px;background:var(--brand);margin:14px auto 0;opacity:.85}
+#login .lg-sub{font-size:14.5px;color:var(--soft);margin-top:12px}
+#login .lg-form{margin-top:30px;text-align:start}
+#login .lg-form .field label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:7px}
+#login .lg-note{font-size:12.5px;color:var(--soft);text-align:center;margin-top:14px}
 
 /* ---------- كارت المحفظة (الهيرو) ---------- */
 .hero{
@@ -337,32 +349,38 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
 .htop{position:relative;height:34px;margin:8px var(--gut) 0;display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .htop .hicon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);border-radius:50%}
 .htop .hicon.off{opacity:.55}
-.greet{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.32;text-align:center;
-  color:var(--ink);padding:0 26px;margin-top:6px}
-.greet b{font-weight:700;font-size:26px}
-.hdate{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+.greet{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.32;text-align:start;
+  color:var(--ink);padding:0 var(--gut);margin-top:4px}
+.greet b{font-weight:700;font-size:25px}
+.hdate{font-size:14px;color:var(--soft);text-align:start;margin-top:7px;padding:0 var(--gut)}
 .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
   padding:19px 26px 0;scroll-padding-inline-start:26px}
 .cards::-webkit-scrollbar{display:none}
 .bcard{position:relative;flex:0 0 calc(100vw - 52px);height:var(--card-h);border-radius:8px;
   scroll-snap-align:center;overflow:hidden;box-shadow:0 6px 18px -12px rgba(0,0,0,.35);
   isolation:isolate;padding:14px 16px;display:block}
-.bcard .bc-name{position:absolute;top:12px;right:16px;display:flex;align-items:center;gap:7px;font-size:16px;font-weight:600}
-.bcard .bc-name span{order:2}
-.bcard .bc-name svg{order:1;opacity:.9}
-.bcard .bc-mask{position:absolute;top:46px;right:16px;font-size:12px;letter-spacing:2px;opacity:.55}
-.bcard .bc-bal{position:absolute;right:16px;bottom:50px;font-family:var(--num);font-weight:400;
-  line-height:.92;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.bcard .bc-foot{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.2}
-.bcard .bc-foot b{font-weight:700}
-.bcard .bc-foot span{opacity:.85}
-.bcard .bc-mark{position:absolute;left:16px;top:14px;font-size:15px;font-weight:700;letter-spacing:.04em;opacity:.95}
-.bcard .bc-scheme{position:absolute;left:16px;bottom:13px;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.9}
-.bcard .bc-chip{position:absolute;left:16px;bottom:44px;width:32px;height:24px;border-radius:5px;
-  background:linear-gradient(135deg,#e9d9a8,#c9a94f);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.bcard .bc-mark{position:absolute;top:10px;display:flex;align-items:center;opacity:.96;color:var(--mink,currentColor)}
+.bcard .bc-mark.l{left:16px}
+.bcard .bc-mark.r{right:16px}
+.bcard .bc-mark svg{display:block;overflow:visible;direction:ltr}
+.bcard .bc-scheme svg{direction:ltr}
+.bcard .bc-type{position:absolute;top:13px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;opacity:.8}
+.bcard .bc-type.l{left:16px}
+.bcard .bc-type.r{right:16px}
+.bcard .bc-mono{position:absolute;right:16px;top:0;font-family:'Abril Fatface',Georgia,serif;font-size:38px;line-height:1.1;opacity:.32;color:var(--mink,currentColor)}
+.bcard .bc-chip{position:absolute;left:16px;top:58px;width:34px;height:26px;border-radius:5px;
+  background:linear-gradient(135deg,#efe3b4,#c9a94f);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .bcard .bc-chip::after{content:'';position:absolute;inset:5px 6px;border-radius:2px;
   background:linear-gradient(90deg,transparent 0 45%,rgba(0,0,0,.18) 45% 55%,transparent 55%),
              linear-gradient(0deg,transparent 0 45%,rgba(0,0,0,.18) 45% 55%,transparent 55%)}
+.bcard .bc-wave{position:absolute;left:58px;top:61px;opacity:.85}
+.bcard .bc-num{position:absolute;left:16px;top:97px;font-size:14px;letter-spacing:1.6px;opacity:.92;font-variant-numeric:tabular-nums}
+.bcard .bc-vt{position:absolute;left:16px;bottom:13px;line-height:1.1}
+.bcard .bc-vt span{display:block;font-size:6.4px;letter-spacing:.14em;opacity:.72}
+.bcard .bc-vt b{display:block;font-size:11px;letter-spacing:.1em;font-weight:600;margin-top:2px}
+.bcard .bc-holder{position:absolute;left:80px;bottom:17px;font-size:10px;letter-spacing:1.1px;opacity:.9;
+  text-transform:uppercase;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bcard .bc-scheme{position:absolute;right:16px;bottom:12px;display:flex;align-items:flex-end;opacity:.95}
 /* الزخارف */
 .bcard .bc-orn{position:absolute;inset:0;pointer-events:none;z-index:0}
 .bcard[data-pattern="waves"] .bc-orn{background:
@@ -388,6 +406,12 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
   radial-gradient(34% 30% at 84% 62%, rgba(150,210,255,.22), transparent 70%),
   radial-gradient(26% 24% at 40% 78%, rgba(60,110,220,.30), transparent 70%),
   radial-gradient(20% 18% at 58% 48%, rgba(200,235,255,.18), transparent 70%)}
+.bcard[data-pattern="brand"] .bc-orn{background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
+  radial-gradient(85% 130% at 100% -10%, rgba(217,138,78,.38), transparent 58%),
+  radial-gradient(80% 110% at 0% 100%, rgba(20,110,120,.45), transparent 62%)}
+.bcard[data-pattern="brand"]::after{content:'';position:absolute;inset:0;border-radius:8px;
+  box-shadow:inset 0 0 0 1px rgba(217,138,78,.42);pointer-events:none}
 .bcard[data-pattern="brushed"] .bc-orn{background:
   repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px),
   radial-gradient(90% 120% at 10% 0%, rgba(255,255,255,.16), transparent 60%)}
@@ -404,6 +428,40 @@ main{position:fixed;inset:0;z-index:0;background:var(--bg)}
   linear-gradient(200deg, rgba(255,255,255,.16), transparent 45%),
   repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 2px, transparent 2px 12px);
   -webkit-mask-image:linear-gradient(to top,#000,transparent 55%);mask-image:linear-gradient(to top,#000,transparent 55%)}
+
+.bcard[data-pattern="nbegeo"] .bc-orn{background:
+  repeating-linear-gradient(115deg, rgba(255,255,255,.06) 0 12px, transparent 12px 30px),
+  linear-gradient(90deg, transparent 0 40%, rgba(0,0,0,.10) 40% 100%)}
+.bcard[data-pattern="flatgrid"] .bc-orn{background:
+  repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 5px),
+  repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 5px)}
+.bcard[data-pattern="mosaic"] .bc-orn{background:
+  radial-gradient(28% 22% at 72% 18%, rgba(90,190,220,.55), transparent 70%),
+  radial-gradient(22% 18% at 86% 42%, rgba(230,200,90,.50), transparent 70%),
+  radial-gradient(26% 20% at 60% 46%, rgba(120,210,200,.45), transparent 70%),
+  radial-gradient(20% 16% at 92% 70%, rgba(90,170,220,.50), transparent 70%),
+  radial-gradient(30% 24% at 78% 86%, rgba(230,200,90,.35), transparent 70%)}
+.bcard[data-pattern="titan"] .bc-orn{background:
+  linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0) 42%),
+  radial-gradient(120% 70% at 40% 104%, rgba(0,0,0,.55), transparent 62%)}
+.bcard[data-pattern="goldarc"] .bc-orn{background:
+  radial-gradient(circle at 84% 6%, rgba(226,196,90,.85) 0 13%, transparent 14%),
+  radial-gradient(circle at 100% 34%, rgba(226,196,90,.55) 0 17%, transparent 18%),
+  radial-gradient(circle at 66% 104%, rgba(226,196,90,.28) 0 20%, transparent 21%),
+  linear-gradient(160deg, rgba(255,255,255,.05), transparent 55%)}
+.bcard[data-pattern="swoosh"] .bc-orn{background:
+  radial-gradient(120% 80% at 88% 130%, rgba(0,0,0,.12) 0 42%, transparent 43%),
+  radial-gradient(90% 60% at 10% -10%, rgba(255,255,255,.55), transparent 60%),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px)}
+/* شريط الرصيد تحت الكارت */
+.cbal{padding:14px var(--gut) 0;text-align:start}
+.cbal-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cbal-name{font-size:13.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbal-l{font-size:12.5px;color:var(--soft);flex:none}
+.cbal-v{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.cbal-v bdi{font-family:var(--num);font-size:34px;line-height:1.12;color:var(--ink);font-variant-numeric:tabular-nums}
+.cbal-v i{font-style:normal;font-size:13.5px;color:var(--soft)}
+.cbal-f{font-size:12.5px;color:var(--soft);margin-top:1px}
 /* البنكنوت: ورق + وردة + شريط حدود */
 .bcard[data-pattern="note"] .bc-orn{background:
   repeating-linear-gradient(0deg, transparent 0 6px, rgba(29,63,107,.05) 6px 7px),
@@ -466,20 +524,28 @@ html[data-theme="dark"] .cdots i.on{background:#cfd6d8}
 .stats-bars .sb-bar{height:8px;border-radius:99px;background:var(--surface,#eef2f3);overflow:hidden}
 .stats-bars .sb-bar i{display:block;height:100%;border-radius:99px;background:var(--brand,#1a6b7a)}
 /* المزيد مسطّح */
-.mrows{border-top:1px solid var(--line)}
-.mrow{display:flex;align-items:center;gap:12px;padding:9px var(--gut);min-height:63px;border-bottom:1px solid var(--line);width:100%}
-.mrow .mi{width:26px;display:flex;justify-content:center;color:var(--ink)}
-.mrow .mm{flex:1;text-align:right}
-.mrow .mm b{display:block;font-size:16.5px;line-height:1.4;font-weight:700;color:var(--ink)}
-.mrow .mm span{display:block;font-size:13.5px;line-height:1.4;color:var(--soft);margin-top:2px}
-.mrow .mc{color:var(--soft);transform:scaleX(1)}
-.msection{font-size:15px;font-weight:600;color:var(--soft);text-align:right;padding:18px var(--gut) 10px}
+.mrows{position:relative}
+.mrows::before{content:'';position:absolute;left:var(--gut);right:var(--gut);top:0;height:1px;background:var(--line)}
+.mrow{position:relative;display:grid;grid-template-columns:26px 1fr 20px;align-items:center;column-gap:12px;
+  height:62px;padding:0 var(--gut);width:100%;box-sizing:border-box;text-align:start;background:transparent}
+.mrow::after{content:'';position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:1px;background:var(--line)}
+.mrow .mi{display:flex;justify-content:center;color:var(--ink)}
+.mrow .mm{min-width:0;text-align:start}
+.mrow .mm b{display:block;font-size:16px;line-height:1.25;font-weight:700;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mm span{display:block;font-size:13px;line-height:1.25;color:var(--soft);margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mc{display:flex;justify-content:flex-end;color:var(--soft)}
+.msection{font-size:15px;font-weight:600;color:var(--soft);text-align:start;padding:22px var(--gut) 10px}
 .mfoot{text-align:center;font-size:13px;color:var(--soft);padding:22px 0 8px}
 .mfoot a{color:var(--soft);text-decoration:underline}
-.mseg{display:flex;margin:0 var(--gut) 20px;border-radius:8px;overflow:hidden;background:var(--fill);height:44px;align-items:stretch;padding:4px;gap:2px;box-sizing:border-box;border:1px solid var(--line)}
-.mseg button{flex:1;font-size:15px;font-weight:600;color:var(--soft);position:relative}
-.mseg button{border-radius:6px;transition:background .15s}
-.mseg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}
+.mseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 var(--gut) 22px;
+  background:var(--fill);border-radius:12px;height:48px;padding:4px;box-sizing:border-box;overflow:hidden}
+.mseg button{appearance:none;-webkit-appearance:none;border:0;margin:0;padding:0;min-width:0;height:100%;
+  display:flex;align-items:center;justify-content:center;line-height:1;border-radius:9px;
+  font-family:inherit;font-size:15px;font-weight:600;color:var(--soft);background:transparent;
+  transition:background .15s,color .15s}
+.mseg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.10),0 0 0 1px var(--line)}
 
 .look .mini .mini-ros{position:absolute;left:-2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
   background:repeating-conic-gradient(from 0deg, rgba(140,47,63,.5) 0 4deg, transparent 4deg 9deg);
@@ -617,6 +683,7 @@ textarea.inp{height:110px;padding:12px 14px;line-height:1.6;resize:none}
 </div>
 </div>
 
+<div id="login" hidden></div>
 <div id="lock" hidden></div>
 
 <main>
@@ -1204,16 +1271,99 @@ function inkSoftFor(bg){
 /* ---------------- أوجه الكروت: كل محفظة بشكل كارت بنكها ----------------
    لكل وجه: خلفية، حبر، لون اللمسة، نمط الزخرفة، علامة البنك، وشعار الشبكة.
    الأرقام والأسماء والتواريخ مش بتتنسخ من أي كارت حقيقي — الرقم دايماً مغطى. */
+/* العلامات: SVG مرسوم بالكود بلون حبر الكارت */
+var MK = {
+  fls: '<svg viewBox="0 0 30 30" width="27" height="27" aria-hidden="true">'
+     + '<circle cx="15" cy="15" r="13.3" fill="none" stroke="currentColor" stroke-width="1.7"/>'
+     + '<text x="15" y="20.4" text-anchor="middle" font-family="Amiri,Georgia,serif" font-size="16.5" font-weight="700" fill="currentColor">ف</text>'
+     + '</svg>',
+  nbe: '<svg viewBox="0 0 104 30" width="104" height="30" aria-hidden="true">'
+     + '<g transform="translate(74,2)" fill="none" stroke="currentColor" stroke-width="1.8">'
+     +   '<rect x="0.9" y="0.9" width="24.2" height="21.2" rx="4.2"/>'
+     +   '<path d="M7.6 8h10.8a5.4 5.4 0 0 1-10.8 0z" fill="currentColor" stroke="none"/>'
+     +   '<g fill="currentColor" stroke="none"><rect x="7.8" y="14.6" width="2.5" height="5.8" rx="1"/><rect x="11.7" y="14.6" width="2.5" height="5.8" rx="1"/><rect x="15.6" y="14.6" width="2.5" height="5.8" rx="1"/></g>'
+     + '</g>'
+     + '<text x="70" y="13" text-anchor="end" font-size="8.2" font-weight="700" fill="currentColor" font-family="Fustat,sans-serif">البنك الأهلي المصري</text>'
+     + '<text x="70" y="21.4" text-anchor="end" font-size="5" font-weight="600" letter-spacing="0.35" fill="currentColor" font-family="Fustat,sans-serif">NATIONAL BANK OF EGYPT</text>'
+     + '</svg>',
+  bm: '<svg viewBox="0 0 104 30" width="104" height="30" aria-hidden="true">'
+    + '<g transform="translate(1,3)">'
+    +   '<circle cx="11.5" cy="11.5" r="11.2" fill="var(--emb)" opacity=".95"/>'
+    +   '<path d="M9.4 17.2c-.5-1.5-.6-3.2-.3-4.8.4-2.3 1.9-3.7 3.9-3.5 1.8.2 2.8 1.4 2.8 2.9v.7l1 1.3-1.1.4v.7c-.2.7-.9 1.3-1.7 1.3h-.9l-.2 1z" fill="rgba(0,0,0,.55)"/>'
+    + '</g>'
+    + '<text x="27" y="13.4" font-size="9.6" font-weight="700" fill="currentColor" font-family="Fustat,sans-serif">بَنْك مِصْر</text>'
+    + '<text x="27" y="21.6" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="currentColor" font-family="Fustat,sans-serif">BANQUE MISR</text>'
+    + '</svg>',
+  ub: '<svg viewBox="0 0 104 30" width="104" height="30" aria-hidden="true">'
+    + '<g transform="translate(78,3)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">'
+    +   '<path d="M3.6 22V3.6"/>'
+    +   '<path d="M4.4 20.8C5.4 12.6 11.6 6.6 20.4 5.4"/>'
+    +   '<path d="M4.4 20.8C10.8 20.2 17 16 20.4 5.4"/>'
+    + '</g>'
+    + '<text x="74" y="13.4" text-anchor="end" font-size="8.6" font-weight="700" fill="currentColor" font-family="Fustat,sans-serif">البنك المتحد</text>'
+    + '<text x="74" y="21.6" text-anchor="end" font-size="5.6" font-weight="600" letter-spacing="0.3" fill="currentColor" font-family="Fustat,sans-serif">The United Bank</text>'
+    + '</svg>',
+  qnb: '<svg viewBox="0 0 30 30" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">'
+    + '<circle cx="14.3" cy="14.3" r="10.5"/>'
+    + '<path d="M17.6 17.6l5.6 5.6" stroke-linecap="round"/>'
+    + '</svg>'
+};
+/* ===== علامات الشبكات ===== */
+var SCH = {
+  visa: '<svg class="sch" viewBox="0 0 44 16" width="44" height="16" aria-hidden="true">'
+      + '<text x="44" y="12.6" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="14.5" font-style="italic" font-weight="700" letter-spacing="-0.5" fill="currentColor">VISA</text></svg>',
+  visaGold: '<svg class="sch" viewBox="0 0 44 22" width="44" height="22" aria-hidden="true">'
+      + '<text x="44" y="13" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="14.5" font-style="italic" font-weight="700" letter-spacing="-0.5" fill="currentColor">VISA</text>'
+      + '<text x="44" y="20.4" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="6.4" font-weight="700" letter-spacing="0.6" fill="currentColor" opacity=".85">GOLD</text></svg>',
+  visaClassic: '<svg class="sch" viewBox="0 0 44 22" width="44" height="22" aria-hidden="true">'
+      + '<text x="44" y="13" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="14.5" font-style="italic" font-weight="700" letter-spacing="-0.5" fill="currentColor">VISA</text>'
+      + '<text x="44" y="20.4" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="6.4" font-weight="700" letter-spacing="0.6" fill="currentColor" opacity=".85">CLASSIC</text></svg>',
+  mc: '<svg class="sch" viewBox="0 0 54 20" width="54" height="20" aria-hidden="true">'
+      + '<circle cx="20" cy="9" r="8" fill="#eb001b"/><circle cx="31" cy="9" r="8" fill="#f79e1b"/>'
+      + '<path d="M25.5 3.1a8 8 0 0 0 0 11.8 8 8 0 0 0 0-11.8z" fill="#ff5f00"/>'
+      + '<text x="54" y="18.4" text-anchor="end" font-family="Liberation Sans,Arial,sans-serif" font-size="4.6" font-weight="600" letter-spacing="0.2" fill="currentColor" opacity=".9">mastercard</text></svg>',
+  meeza: '<svg class="sch" viewBox="0 0 58 22" width="58" height="22" aria-hidden="true">'
+      + '<text x="58" y="11.6" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="11.5" font-style="italic" font-weight="700" fill="currentColor">meeza</text>'
+      + '<text x="58" y="19.6" text-anchor="end" font-family="Liberation Sans,Arial,Helvetica,sans-serif" font-size="5.4" font-weight="600" letter-spacing="0.3" fill="currentColor" opacity=".85">myFawry</text></svg>',
+  fls: '<svg class="sch" viewBox="0 0 44 20" width="44" height="20" aria-hidden="true">'
+      + '<text x="44" y="15" text-anchor="end" font-family="Amiri,Georgia,serif" font-size="15" font-weight="700" fill="currentColor">فلوسي</text></svg>'
+};
+var WAVE = '<svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'
+  + '<path d="M5.4 8.2a7.6 7.6 0 0 1 0 5.6"/><path d="M9.2 5.6a11.6 11.6 0 0 1 0 10.8"/><path d="M13 3.2a15.6 15.6 0 0 1 0 15.6"/></svg>';
 var CARD_FACES = [
-  {id:'cash-card',   name:'كاش',            bg:'linear-gradient(150deg,#2f3438,#1b1f22)', ink:'#f2f4f5', accent:'#c8a24a', pattern:'brushed', mark:'', scheme:''},
-  {id:'nbe-green',   name:'الأهلي الأخضر',   bg:'linear-gradient(150deg,#2f8049 0%,#256b3e 55%,#1e5c35 100%)', ink:'#ffffff', accent:'#d8b25e', pattern:'nbe', mark:'NBE', scheme:'VISA'},
-  {id:'bm-yellow',   name:'مصر الأصفر',     bg:'linear-gradient(150deg,#ffe11f,#f2cf00 60%,#e6c200)', ink:'#1a1a1a', accent:'#8c1c2b', pattern:'meeza', mark:'بنك مصر', scheme:'Meeza'},
-  {id:'bm-blue',     name:'مصر الأزرق',     bg:'linear-gradient(150deg,#22318f,#141f63 55%,#0d1547)', ink:'#ffffff', accent:'#f5c518', pattern:'marble', mark:'بنك مصر', scheme:'Mastercard'},
-  {id:'bm-titanium', name:'مصر التيتانيوم', bg:'linear-gradient(150deg,#3b4147,#23282c 60%,#171b1e)', ink:'#f2f4f5', accent:'#9aa4aa', pattern:'brushed', mark:'بنك مصر', scheme:'Mastercard'},
-  {id:'bm-gold',     name:'مصر الذهبي',     bg:'linear-gradient(150deg,#7a7038,#5c5429 55%,#443d1d)', ink:'#f7efc9', accent:'#e6c34a', pattern:'goldgeo', mark:'بنك مصر', scheme:'VISA'},
-  {id:'united-silver',name:'المتحد الفضي',  bg:'linear-gradient(150deg,#eceef0,#cfd4d8 45%,#aeb4ba)', ink:'#22282c', accent:'#8a9299', pattern:'brushed', mark:'المتحد', scheme:'VISA'},
-  {id:'qnb-premium', name:'QNB بريميوم',    bg:'linear-gradient(150deg,#3d0f27,#5b1a3a 45%,#2a0a1b)', ink:'#ffffff', accent:'#c9a227', pattern:'premium', mark:'QNB', scheme:'VISA Infinite'}
+  {id:'cash-card', name:'كاش', bg:'linear-gradient(150deg,#2b5d67 0%,#1b424a 52%,#0f272d 100%)', ink:'#f3f6f6', accent:'#d98a4e', emb:'#d98a4e', pattern:'brand', markSide:'left', mark:MK.fls, scheme:'fls', typeLabel:'Wallet'},
+  {id:'nbe-green', name:'الأهلي الأخضر', bg:'linear-gradient(150deg,#2f8049 0%,#256b3e 55%,#1e5c35 100%)', ink:'#ffffff', accent:'#d8b25e', emb:'#ffffff', pattern:'nbegeo', markSide:'right', mark:MK.nbe, scheme:'visa', typeLabel:'classic debit'},
+  {id:'bm-yellow', name:'مصر الأصفر', bg:'linear-gradient(150deg,#ffe11f,#f2cf00 60%,#e6c200)', ink:'#1a1a1a', accent:'#8a6a12', emb:'#8a6a12', pattern:'flatgrid', markSide:'left', mark:MK.bm, scheme:'meeza', typeLabel:''},
+  {id:'bm-blue', name:'مصر الأزرق', bg:'linear-gradient(150deg,#22318f,#141f63 55%,#0d1547)', ink:'#ffffff', accent:'#f5c518', emb:'#e8c14a', pattern:'mosaic', markSide:'left', mark:MK.bm, scheme:'mc', typeLabel:''},
+  {id:'bm-titanium', name:'مصر التيتانيوم', bg:'linear-gradient(170deg,#d9dde0 0%,#9aa0a5 38%,#3b4147 62%,#171b1e 100%)', ink:'#f2f4f5', accent:'#9aa4aa', emb:'#e8c14a', mink:'#2a2f33', pattern:'titan', markSide:'left', mark:MK.bm, scheme:'mc', typeLabel:'', mono:'T'},
+  {id:'bm-gold', name:'مصر الذهبي', bg:'linear-gradient(150deg,#3f3d22,#2e2c18 55%,#211f10)', ink:'#f7efc9', accent:'#e6c34a', emb:'#e8c14a', pattern:'goldarc', markSide:'left', mark:MK.bm, scheme:'visaGold', typeLabel:'Debit'},
+  {id:'united-silver', name:'المتحد الفضي', bg:'linear-gradient(160deg,#f2f4f6,#d7dbdf 45%,#b6bcc2)', ink:'#22282c', accent:'#8a9299', emb:'#22282c', pattern:'swoosh', markSide:'left', mark:MK.ub, scheme:'visaClassic', typeLabel:''},
+  {id:'qnb-premium', name:'QNB بريميوم', bg:'linear-gradient(150deg,#3d0f27,#5b1a3a 45%,#2a0a1b)', ink:'#ffffff', accent:'#c9a227', emb:'#c9a227', pattern:'premium', markSide:'left', mark:MK.qnb, scheme:'visa', typeLabel:''}
 ];
+function cardFaceById(id){
+  for(var i=0;i<CARD_FACES.length;i++) if(CARD_FACES[i].id===id) return CARD_FACES[i];
+  return CARD_FACES[0];
+}
+var FACE_BY_BANK = {cash:'cash-card', ahli:'nbe-green', misr:'bm-yellow', qnb:'qnb-premium'};
+var FACE_HINTS = [['تيتانيوم|titanium','bm-titanium'],['جولد|gold|ذهب','bm-gold'],
+  ['ماستر|master','bm-blue'],['أزرق|ازرق|blue','bm-blue'],['أصفر|اصفر|yellow|ميزة|meeza','bm-yellow'],
+  ['متحد|united','united-silver'],['أهلي|اهلي|nbe','nbe-green'],['qnb|qatar','qnb-premium']];
+function faceFor(acc){
+  if(acc && acc.cardStyle) return cardFaceById(acc.cardStyle);
+  var txt = ((acc && (acc.bank||'')) + ' ' + (acc && (acc.name||''))).toLowerCase();
+  var sch = acc && acc.scheme;
+  if(sch && /مصر|misr/.test(txt)){
+    if(sch === 'meeza') return cardFaceById('bm-yellow');
+    if(sch === 'visa') return cardFaceById('bm-gold');
+    if(sch === 'mc') return cardFaceById(acc.ct === 'credit' ? 'bm-blue' : 'bm-titanium');
+  }
+  for(var i=0;i<FACE_HINTS.length;i++){ if(new RegExp(FACE_HINTS[i][0]).test(txt)) return cardFaceById(FACE_HINTS[i][1]); }
+  var sk = skinFor(acc);
+  if(FACE_BY_BANK[sk.id]) return cardFaceById(FACE_BY_BANK[sk.id]);
+  if(acc && acc.kind === 'cash') return cardFaceById('cash-card');
+  return {id:'gen', name:sk.name, bg:'linear-gradient(150deg,'+sk.c1+','+sk.c2+')', ink:'#ffffff',
+          accent:sk.accent, emb:sk.accent, pattern:'waves', mark:'', scheme:'', typeLabel:''};
+}
 function cardFaceById(id){
   for(var i=0;i<CARD_FACES.length;i++) if(CARD_FACES[i].id===id) return CARD_FACES[i];
   return CARD_FACES[0];
@@ -1274,6 +1424,9 @@ function heroArt(sk, kind){
   return '';
 }
 
+/* قيمة حقل من الشيت */
+function val(id){ var el = document.getElementById(id); return el ? String(el.value == null ? '' : el.value).trim() : ''; }
+
 /* ============================================================
    2) الحالة، التنقل، والشاشة الرئيسية
    ============================================================ */
@@ -1327,7 +1480,7 @@ function renderTabs(){
 var UI2 = {
   ar:{
     'tab.home':'الرئيسية','tab.plan':'التخطيط','tab.stats':'الإحصائيات','tab.more':'المزيد',
-    'add.tx':'سجّل معاملة','hello':'أهلاً يا {n}','hello.guest':'أهلاً بيك',
+    'add.tx':'سجّل معاملة','hello':'أهلاً {n}','hello.guest':'أهلاً بيك',
     'wallet.none':'مفيش محفظة لسه','feed.title':'المعاملات','feed.all':'الكل',
     'feed.empty':'لسه مفيش حاجة في {w}. دوس على + تحت وسجّل أول معاملة.',
     'feed.spent':'صرفت منها الشهر ده {x}','feed.none':'لسه ما صرفتش منها حاجة',
@@ -1430,32 +1583,36 @@ function arDigits(s){
   return String(s).replace(/[0-9]/g, function(c){ return map[+c]; });
 }
 function cardMarkup(a, active){
-  var face = faceFor(a), sk = skinFor(a), kind = cardSkin();
-  var bg, ink, accent, pattern;
-  bg = face.bg; ink = face.ink; accent = face.accent; pattern = face.pattern;
+  var face = faceFor(a);
+  var sch = SCH[a.scheme] || SCH[face.scheme] || '';
+  var typeLabel = a.ct === 'credit' ? 'Credit' : a.ct === 'debit' ? 'Debit' : (face.typeLabel || '');
+  var holder = String(myName() || '').trim().toUpperCase();
+  var side = face.markSide === 'right' ? 'r' : 'l';
+  var other = side === 'l' ? 'r' : 'l';
+  return '<article class="bcard'+(active?' on':'')+'" data-id="'+a.id+'" data-pattern="'+face.pattern+'"'
+    + ' style="background:'+face.bg+';color:'+face.ink+';--acc:'+face.accent+';--emb:'+(face.emb||face.accent)+'" data-act="card-tap" data-wallet="'+a.id+'">'
+    + '<div class="bc-orn"></div>'
+    + (face.mono ? '<div class="bc-mono">'+face.mono+'</div>' : '')
+    + (face.mark ? '<div class="bc-mark '+side+'">'+face.mark+'</div>' : '')
+    + (typeLabel ? '<div class="bc-type '+other+'">'+esc(typeLabel)+'</div>' : '')
+    + '<div class="bc-chip"></div>'
+    + '<div class="bc-wave">'+WAVE+'</div>'
+    + '<div class="bc-num">••••&nbsp; ••••&nbsp; ••••&nbsp; ••••</div>'
+    + '<div class="bc-vt"><span>VALID THRU</span><b>••/••</b></div>'
+    + '<div class="bc-holder">'+esc(holder)+'</div>'
+    + (sch ? '<div class="bc-scheme">'+sch+'</div>' : '')
+    + '</article>';
+}
+function balStrip(a){
   var bal = hiddenBal() ? '••••' : fmt(a.balance);
   var monthTx = state.txs.filter(function(x){ return x.accountId === a.id && monthKey(x.date) === nowMonth(); });
   var spent = 0;
   monthTx.forEach(function(x){ if(x.dir === 'out') spent += num(x.amount); });
   var foot = monthTx.length ? t2('feed.spent','صرفت منها الشهر ده {x}').replace('{x}', money(spent) + ' ' + t2('cur','جنيه'))
                             : t2('feed.none','لسه مفيش حركة');
-  var footHtml = monthTx.length ? '<span>'+esc(foot)+'</span>'
-                                : '<b>'+t2('cur','جنيه')+'</b><span>'+esc(foot)+'</span>';
-  var icon = (a.kind === 'bank') ? 'bank' : 'cash';
-  var digits = String(bal).replace(/[^0-9]/g,'').length;
-  var fit = digits <= 5 ? 1 : digits === 6 ? .86 : digits === 7 ? .74 : .62;
-  return '<article class="bcard'+(active?' on':'')+'" data-id="'+a.id+'" data-pattern="'+pattern+'"'
-    + ' style="background:'+bg+';color:'+ink+';--acc:'+accent+'" data-act="card-tap" data-wallet="'+a.id+'">'
-    + '<div class="bc-orn"></div>'
-    + (pattern === 'note' ? '<div class="bc-rosette"><span>'+arDigits(bal)+'</span></div>' : '')
-    + '<div class="bc-name">'+svg(icon,17,2)+'<span>'+esc(a.name)+'</span></div>'
-    + '<div class="bc-mask">•••• ••••</div>'
-    + '<div class="bc-bal" style="font-size:calc(var(--card-bal) * '+fit+')">'+bal+'</div>'
-    + '<div class="bc-foot">'+footHtml+'</div>'
-    + (face.mark ? '<div class="bc-mark">'+esc(face.mark)+'</div>' : '')
-    + (face.scheme ? '<div class="bc-scheme">'+esc(face.scheme)+'</div>' : '')
-    + (pattern === 'note' ? '' : '<div class="bc-chip"></div>')
-    + '</article>';
+  return '<div class="cbal-row"><span class="cbal-name">'+esc(a.name)+'</span><span class="cbal-l">'+t2('home.bal','الرصيد')+'</span></div>'
+    + '<div class="cbal-v"><bdi>'+bal+'</bdi><i>'+t2('cur','جنيه')+'</i></div>'
+    + '<div class="cbal-f">'+esc(foot)+'</div>';
 }
 function renderHome(){
   var el = document.getElementById('v-home');
@@ -1468,7 +1625,7 @@ function renderHome(){
     return;
   }
   var name = myName() || '';
-  var greet = name ? t2('hello','أهلاً يا {n}').replace('{n}', '<b>'+esc(name)+'</b>') : t2('hello.guest','أهلاً بيك');
+  var greet = name ? t2('hello','أهلاً {n}').replace('{n}', '<b>'+esc(name)+'</b>') : t2('hello.guest','أهلاً بيك');
   var html = '<div class="htop">'
     + '<button class="hicon" data-act="find" aria-label="'+t2('feed.all','دوّر')+'">'+svg('search',23,1.8)+'</button>'
     + '<button class="hicon'+(hiddenBal()?' off':'')+'" data-act="hide" aria-pressed="'+(hiddenBal()?'true':'false')+'" aria-label="اخفي الأرقام">'+svg('eye',23,1.8)+'</button>'
@@ -1476,7 +1633,8 @@ function renderHome(){
     + '<div class="greet">'+greet+'</div>'
     + '<div class="hdate">'+todayLine()+'</div>'
     + '<div class="cards" id="cards">'+ state.accounts.map(function(a){ return cardMarkup(a, a.id===w.id); }).join('') +'</div>'
-    + '<div class="cdots">'+ state.accounts.map(function(a){ return '<i class="'+(a.id===w.id?'on':'')+'" data-act="pick-wallet" data-id="'+a.id+'"></i>'; }).join('') +'</div>';
+    + '<div class="cdots">'+ state.accounts.map(function(a){ return '<i class="'+(a.id===w.id?'on':'')+'" data-act="pick-wallet" data-id="'+a.id+'"></i>'; }).join('') +'</div>'
+    + '<div class="cbal" id="cbal">'+balStrip(w)+'</div>';
 
   var list = state.txs.filter(function(x){ return x.accountId === w.id; })
     .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
@@ -1507,6 +1665,7 @@ function renderHome(){
       var i = Math.round(sc.scrollLeft / (sc.firstElementChild ? sc.firstElementChild.getBoundingClientRect().width + 12 : 1));
       var acc = state.accounts[i]; if(!acc) return;
       document.querySelectorAll('.cdots i').forEach(function(d,k){ d.classList.toggle('on', k === i); });
+      var cb = document.getElementById('cbal'); if(cb) cb.innerHTML = balStrip(acc);
     }, {passive:true});
   }
 }
@@ -1662,6 +1821,8 @@ function renderMore(){
     + row('backup','download',t2('more.backup','نسخة احتياطية'), '')
     + row('restore','upload',t2('more.restore','رجّع نسخة احتياطية'), '')
     + row('security','lock',t2('more.sec','الأمان'), t2('more.secSub','باسورد وبصمة'))
+    + row('lock-now','key',t2('more.lockNow','اقفل التطبيق'), t2('more.lockNowSub','يفتح بالباسورد أو البصمة'))
+    + row('sign-out','arrowOut',t2('more.signOut','تسجيل الخروج'), t2('more.signOutSub','يرجّعك لشاشة الدخول'))
     + '</div>'
     + '<div class="mrows" style="margin-top:18px">'
     + row('share','share',t2('more.shareApp','ابعت فلوسي لحد'), t2('more.shareAppSub','اللينك بس، من غير أي بيانات'))
@@ -1816,8 +1977,11 @@ function saveTx(id){
 }
 
 /* ---------------- المحفظة ---------------- */
+var aSchemeSel = '', aTypeSel = '';
 function accountSheet(id){
   var a = id ? accountById(id) : null;
+  aSchemeSel = a ? (a.scheme || '') : '';
+  aTypeSel = a ? (a.ct || '') : '';
   var kinds = [['bank',t2('kind.bank','بنك')],['wallet',t2('kind.wallet','محفظة')],['cash',t2('kind.cash','كاش')]];
   var h = '<div class="shead"><h2>'+(a?t2('acc.edit','تعديل المحفظة'):t2('acc.new','محفظة جديدة'))+'</h2>'
     + '<button class="x" data-act="close">'+svg('x',22,2)+'</button></div><div class="sbody">'
@@ -1827,11 +1991,30 @@ function accountSheet(id){
     + '<div class="field"><label>'+t2('acc.kind','النوع')+'</label><select id="aKind" class="inp">'
     + kinds.map(function(k){ return '<option value="'+k[0]+'"'+((a&&a.kind===k[0])||(!a&&k[0]==='bank')?' selected':'')+'>'+k[1]+'</option>'; }).join('')
     + '</select></div>'
+    + '<div class="field"><label>'+t2('acc.scheme','الشبكة')+'</label><div class="seg" style="margin:0;height:48px">'
+    + [['visa','Visa'],['mc','Mastercard'],['meeza','Meeza']].map(function(k){
+        return '<button class="'+(aSchemeSel===k[0]?'on':'')+'" data-act="set-scheme" data-id="'+k[0]+'">'+k[1]+'</button>';
+      }).join('')+'</div></div>'
+    + '<div class="field"><label>'+t2('acc.ct','النوع')+'</label><div class="seg" style="margin:0;height:48px">'
+    + [['debit','Debit'],['credit','Credit']].map(function(k){
+        return '<button class="'+(aTypeSel===k[0]?'on':'')+'" data-act="set-cardtype" data-id="'+k[0]+'">'+k[1]+'</button>';
+      }).join('')+'</div>'
+    + '<p class="hint">الكارت مش هيتعمل غير لما تختار الشبكة والنوع.</p></div>'
     + '<div class="field"><label>'+t2('acc.bal','الرصيد الحالي')+'</label><input id="aBal" class="inp" inputmode="decimal" placeholder="0" value="'+(a?esc(String(a.balance)):'')+'"></div>'
     + '<button class="btn primary" data-act="save-account" data-id="'+(a?a.id:'')+'">'+t2('common.save','حفظ')+'</button>';
   if(a) h += '<button class="btn danger" style="margin-top:10px" data-act="del-account" data-id="'+a.id+'">'+t2('acc.del','حذف المحفظة')+'</button>';
   h += '</div>';
   openSheet(h);
+  if(a){
+    ['aName','aBank','aBal'].forEach(function(fid){
+      var el = document.getElementById(fid); if(!el) return;
+      el.addEventListener('input', function(){
+        a.name = val('aName'); a.bank = val('aBank');
+        a.balance = val('aBal') === '' ? 0 : num(val('aBal'));
+        saveState();
+      });
+    });
+  }
 }
 
 /* ---------------- الدين ---------------- */
@@ -1958,6 +2141,17 @@ function profileSheet(){
     + '<div class="field"><label>'+t2('prof.month','بداية الشهر')+'</label><input id="pMonth" class="inp" inputmode="numeric" maxlength="2" value="'+(p.monthStart||1)+'"></div>'
     + '<button class="btn primary" data-act="save-profile">'+t2('common.save','حفظ')+'</button></div>';
   openSheet(h);
+  ['pName','pBirth','pEmail','pPhone','pMonth'].forEach(function(fid){
+    var el = document.getElementById(fid); if(!el) return;
+    el.addEventListener('input', profileLive); el.addEventListener('change', profileLive);
+  });
+}
+function profileLive(){
+  var p = profile();
+  p.name = val('pName'); p.birth = val('pBirth'); p.email = val('pEmail'); p.phone = val('pPhone');
+  p.monthStart = Math.min(28, Math.max(1, parseInt(val('pMonth')||'1',10)||1));
+  if(!state.profile) state.profile = p;
+  saveState();
 }
 function saveProfile(){
   var p = profile();
@@ -2227,6 +2421,25 @@ function authGet(){ try{ return JSON.parse(localStorage.getItem(AUTH_KEY)||'null
 function authSet(o){ try{ localStorage.setItem(AUTH_KEY, JSON.stringify(o)); }catch(e){} }
 function bioGet(){ try{ return JSON.parse(localStorage.getItem(BIO_KEY)||'null'); }catch(e){ return null; } }
 function bioSet(o){ try{ localStorage.setItem(BIO_KEY, JSON.stringify(o)); }catch(e){} }
+var SESSION_KEY = 'folosi.preview.session';
+function sessionGet(){ try{ return localStorage.getItem(SESSION_KEY) === '1'; }catch(e){ return false; } }
+function sessionSet(){ try{ localStorage.setItem(SESSION_KEY, '1'); }catch(e){} }
+function sessionClear(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
+function showLogin(){
+  var el = document.getElementById('login');
+  if(!el) return;
+  el.hidden = false;
+  el.innerHTML = '<div class="lg-in">'
+    + '<div class="lg-mark">فلوسي</div><div class="lg-rule"></div>'
+    + '<div class="lg-sub">فلوسك في مكان واحد</div>'
+    + '<div class="lg-form">'
+    + '<div class="field"><label>اسمك</label><input id="lgName" class="inp" autocomplete="name" placeholder="اكتب اسمك" value="'+esc(myName()||'')+'"></div>'
+    + '<div class="field" style="margin-top:12px"><label>باسورد (اختياري)</label><input id="lgPw" class="inp" type="password" inputmode="numeric" autocomplete="new-password" placeholder="4 أرقام على الأقل"></div>'
+    + '<button class="btn primary" style="margin-top:18px" data-act="lg-go">ابدأ</button>'
+    + '<p class="lg-note">بياناتك محفوظة على الموبايل بس، ومفيش حساب على أي سيرفر.</p>'
+    + '</div></div>';
+}
+function hideLogin(){ var el = document.getElementById('login'); if(el){ el.hidden = true; el.innerHTML = ''; } }
 function toHex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }
 function randHex(n){ var a = new Uint8Array(n); (window.crypto||window.msCrypto).getRandomValues(a); return toHex(a.buffer); }
 function fromHex(h){ var a = new Uint8Array(h.length/2); for(var i=0;i<a.length;i++) a[i] = parseInt(h.substr(i*2,2),16); return a; }
@@ -2344,14 +2557,27 @@ document.addEventListener('click', function(ev){
     case 'new-wallet': accountSheet(''); break;
     case 'edit-wallet': accountSheet(id); break;
     case 'wallets': walletsSheet(); break;
+    case 'set-scheme':
+      aSchemeSel = id;
+      document.querySelectorAll('[data-act="set-scheme"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-id') === id); });
+      break;
+    case 'set-cardtype':
+      aTypeSel = id;
+      document.querySelectorAll('[data-act="set-cardtype"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-id') === id); });
+      break;
     case 'save-account': {
       var nm = val('aName');
       if(!nm){ toast(t2('acc.need','اكتب اسم المحفظة')); return; }
       var bal = val('aBal') === '' ? 0 : num(val('aBal'));
-      if(id){ var a = accountById(id); if(a){ a.name = nm; a.bank = val('aBank'); a.kind = val('aKind'); a.balance = bal; } }
+      var kindSel = val('aKind');
+      if(kindSel === 'bank' || kindSel === 'wallet'){
+        if(!aSchemeSel){ toast('اختار الشبكة الأول: Visa ولا Mastercard ولا Meeza'); return; }
+        if(!aTypeSel){ toast('اختار النوع: Debit ولا Credit'); return; }
+      }
+      if(id){ var a = accountById(id); if(a){ a.name = nm; a.bank = val('aBank'); a.kind = kindSel; a.balance = bal; a.scheme = aSchemeSel; a.ct = aTypeSel; } }
       else {
         var nid = uid();
-        state.accounts.push({id:nid, name:nm, bank:val('aBank'), kind:val('aKind'), balance:bal});
+        state.accounts.push({id:nid, name:nm, bank:val('aBank'), kind:kindSel, balance:bal, scheme:aSchemeSel, ct:aTypeSel});
         if(!state.ui.wallet) state.ui.wallet = nid;
       }
       saveState(); closeSheet(); render(); toast(t2('common.saved','تم الحفظ'));
@@ -2586,6 +2812,18 @@ document.addEventListener('click', function(ev){
     }
     case 'lock-now': closeSheet(); showLock(); break;
     case 'lk-go': lockGo(); break;
+    case 'lg-go': {
+      var nm = ((document.getElementById('lgName')||{}).value || '').trim();
+      var pw = ((document.getElementById('lgPw')||{}).value || '').trim();
+      if(!nm){ toast('اكتب اسمك'); return; }
+      profile().name = nm;
+      var finish = function(){ sessionSet(); saveState(); hideLogin(); render(); toast('أهلاً ' + nm); };
+      if(pw.length >= 4){ setPw(pw).then(finish); } else { finish(); }
+      break;
+    }
+    case 'sign-out': askConfirm('هترجع لشاشة الدخول. بياناتك هتفضل محفوظة على الموبايل.', 'خروج', function(){
+        sessionClear(); closeSheet(); showLogin();
+      }); break;
     case 'lk-bio': bioUnlock().then(function(ok){ if(ok) hideLock(); else toast('البصمة مامشتش'); }); break;
     case 'reset':
       askConfirm('هيتشال كل حاجة من الموبايل: المحافظ والحركات والديون. مش هيرجع.', 'امسح كل حاجة', function(){
@@ -2634,6 +2872,7 @@ function boot(){
   normalize();
   applyTheme();
   render();
+  if(!sessionGet()){ showLogin(); return; }
   if(authGet()) showLock();
 }
 boot();

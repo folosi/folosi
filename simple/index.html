@@ -1069,6 +1069,7 @@ function backToPicker() {
 function unlock() {
   state.unlocked = true;
   try { sessionStorage.setItem('folosi_unlocked', '1'); } catch (e) {}
+  try { flushPendingChat(); } catch (e) {}
   document.getElementById('auth').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   render();
@@ -1625,11 +1626,21 @@ function chatReply(raw) {
   }
   return `مش متأكد إني فهمت. <b>تقصد كده؟</b> اكتب المبلغ في الجملة زي «قهوة ٢٥» أو «رصيدي كام؟».`;
 }
+let pendingChat = null;
 function chatFromLink() {
   const q = new URLSearchParams(location.search);
   const add = q.get('add'), chat = q.get('chat');
   if (!add && !chat) return;
-  splashReady(() => setTimeout(() => { try { chatOpen(add ? add : ''); } catch (e) {} }, 400));
+  const txt = add ? add : '';
+  splashReady(() => setTimeout(() => {
+    if (state.unlocked) { try { chatOpen(txt); } catch (e) {} }
+    else pendingChat = txt;
+  }, 400));
+}
+function flushPendingChat() {
+  if (pendingChat === null) return;
+  const t = pendingChat; pendingChat = null;
+  setTimeout(() => { try { chatOpen(t); } catch (e) {} }, 600);
 }
 function quickAddC() { qaOpen(); }
 function quickAdd() { quickAdd3(); }

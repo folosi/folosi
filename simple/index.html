@@ -401,12 +401,14 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 /* 1. ظرف بجلاب مقلوب وخياطة */
 .face.pk-env{--pkb1:#1b2842;--pkb2:#0c1524;--pkf:#18263c;background:linear-gradient(158deg,var(--pkb1),var(--pkb2))}
 .face.pk-env .envart{position:absolute;inset:0;width:100%;height:100%}
-.face.pk-env .envstitch{position:absolute;inset:2.8% 2.6%;border:2px dashed rgba(243,234,214,.18);border-radius:14px}
-.face.pk-env .pktname{color:#f7f0e0}
+.face.pk-env .envstitch{position:absolute;inset:2.8% 2.6%;border:2px dashed var(--pki,rgba(243,234,214,.18));border-radius:14px;opacity:.22}
+.face.pk-env .pktname{left:0;right:0;top:6.5%;bottom:auto;max-width:none;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw;text-align:center;color:var(--pki,#f7f0e0)}
+.face.pk-env .pktname b{font-size:4.6cqw}
+.face.pk-env .pktname i{font-size:2.1cqw;opacity:.6}
 .face.pk-env .fb-bal{bottom:15%}
-.face.pk-env .fb-bal .lb{color:rgba(247,240,224,.58)}
-.face.pk-env .fb-bal .amt{color:#faf4e6}
-.face.pk-env .folosi{color:rgba(247,240,224,.4)}
+.face.pk-env .fb-bal .lb{color:var(--pki,#f7f0e0);opacity:.6}
+.face.pk-env .fb-bal .amt{color:var(--pki,#faf4e6)}
+.face.pk-env .folosi{color:var(--pki,#f7f0e0);opacity:.42}
 
 /* 2. رزمة فلوس ببند ورقي */
 .face.pk-bnd{--pkb1:#1d2b45;--pkb2:#0d1726;background:linear-gradient(158deg,var(--pkb1),var(--pkb2))}

@@ -623,9 +623,13 @@ input,select,textarea{font-size:16px}
 /* ============================================================
    فلوسي — simple build
    ============================================================ */
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.2.1';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
+  {v: '2.2.1', d: '2026-12-31', items: [
+    'الشبكة والنوع بيظهروا على الكارت وعلى الشريط اللي تحته حتى لو المحفظة من غير بنك.',
+    'اختيار محفظة زي فودافون كاش من قايمة البنوك بقى بيملا الاسم من غير أي غلط.'
+  ]},
   {v: '2.2.0', d: '2026-12-31', items: [
     'إضافة المصروف بقت بشكل واحد: تكتب الجملة، والتطبيق يفهم المبلغ والتصنيف لوحده.',
     'الحساب اللي دفعت منه بقى مطلوب في كل مصروف: كاش، محفظة، حساب بنكي أو كارت — بدوسة واحدة.',
@@ -682,6 +686,23 @@ const SERVICES = {
   instapay: {name: 'انستاباي',    short: 'انستاباي', en: 'InstaPay',     c1: '#5b2d8e', c2: '#3a1a60', tint: '#f3edf9', g: 'I'}
 };
 const SCHEMES = {visa:'Visa', mastercard:'Mastercard', meeza:'Meeza', none:'بدون'};
+/* الشبكة والنوع بيتعرضوا على أي محفظة، سواء مختار لها بنك أو «كاش / بدون بنك». */
+function walletMeta(w) {
+  const out = [];
+  const hasScheme = !!(w && w.scheme && w.scheme !== 'none');
+  if (hasScheme) {
+    out.push(SCHEMES[w.scheme] || '');
+    out.push(KINDS[w.type] || KINDS.debit);
+  } else if (w && w.type === 'credit') {
+    out.push(KINDS.credit);
+  }
+  return out.filter(Boolean);
+}
+function walletMetaHTML(w) {
+  const m = walletMeta(w);
+  if (m.length) return m.map(x => `<span class="chipx">${esc(x)}</span>`).join('');
+  return `<span class="chipx">${w && w.type === 'credit' ? esc(KINDS.credit) : 'كاش'}</span>`;
+}
 const SCHEMEWORDS = {visa:['فيزا','فيزا كارد','visa'], mastercard:['ماستر','ماستركارد','ماستر كارد','mastercard'], meeza:['ميزة','ميزه','ميزا','meeza']};
 const KINDS = {debit:'ديبت', credit:'كريديت'};
 let _uidSeq = 0;
@@ -1202,7 +1223,7 @@ function faceHTML(w) {
     : svc ? {c1: svc.c1, c2: svc.c2, tint: svc.tint || '#f1f1f2', dark: !!svc.dark, ink: svc.ink || svc.c2}
     : {c1: '#101b2c', c2: '#0a1320', tint: '#eceef1', dark: false, ink: '#101b2c'};
   const title = bank ? bank.name : svc ? svc.name : (w.name || 'كاش');
-  const sub = bank ? (bank.en || '') : svc ? (svc.en || '') : 'CASH';
+  const sub = bank ? (bank.en || '') : svc ? (svc.en || '') : ((w.scheme && w.scheme !== 'none') ? 'CARD' : 'CASH');
   const art = `<div class="nbf"></div><div class="nbt"></div><div class="gloss"></div><div class="bkname"><b${title.length > 15 ? ' class="sm"' : ''}>${esc(title)}</b><i>${esc(sub)}</i></div><span class="folosi">FOLOSI</span>`;
   return `<div class="face nb${pal.dark ? ' dk' : ''}" style="--c1:${pal.c1};--c2:${pal.c2};--tint:${pal.tint};--ink2:${pal.ink}" data-layout="${bank ? bank.layout : 'plain'}">
     ${art}
@@ -1322,7 +1343,7 @@ function viewHome() {
   const wallets = data.wallets.map(w => `
     <div class="witem" onclick="editWallet('${w.id}')">
       ${faceHTML(w)}
-      <div class="wcap"><b>${esc(w.name)}</b><div class="meta">${w.bank ? `<span class="chipx">${esc(SCHEMES[w.scheme] || '')}</span>` : ''}</div></div>
+      <div class="wcap"><b>${esc(w.name)}</b><div class="meta">${walletMetaHTML(w)}</div></div>
     </div>`).join('');
 
   const unpaid = data.obligations.filter(o => !(o.paid && o.paid[mk]));
@@ -1438,7 +1459,7 @@ function viewWallets() {
         ${faceHTML(w)}
         <div class="wcap"><b>${esc(w.name)}</b>
           <div class="meta">
-            ${w.bank ? `<span class="chipx">${esc(SCHEMES[w.scheme] || '')}</span><span class="chipx">${esc(KINDS[w.type] || '')}</span>` : '<span class="chipx">كاش</span>'}
+            ${walletMetaHTML(w)}
           </div></div>
         <div class="wtools">
           <button onclick="editWallet('${w.id}')">تعديل</button>
@@ -2398,10 +2419,12 @@ function pickBank(k) {
   state.selBank = k;
   document.querySelectorAll('#bankChips .chip').forEach(b => b.classList.toggle('on', b.dataset.bank === k));
   const n = document.getElementById('wfName');
-  if (n && k) {
+  const b = k ? (BANKS[k] || SERVICES[k] || null) : null;
+  if (n && b) {
     const cur = n.value.trim();
-    const isBankName = !cur || Object.keys(BANKS).some(x => BANKS[x].name === cur || BANKS[x].short === cur);
-    if (isBankName) n.value = BANKS[k].name;
+    const isBankName = !cur || Object.keys(BANKS).some(x => BANKS[x].name === cur || BANKS[x].short === cur)
+      || Object.keys(SERVICES).some(x => SERVICES[x].name === cur || SERVICES[x].short === cur);
+    if (isBankName) n.value = b.name;
   }
 }
 function pickScheme(k) { state.selScheme = k; document.querySelectorAll('#schemeChips .chip').forEach(b => b.classList.toggle('on gold', b.dataset.scheme === k)); }

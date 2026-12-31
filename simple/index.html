@@ -758,6 +758,14 @@ input,select,textarea{font-size:16px}
 .cface .ctop{position:absolute;top:7%;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between;gap:4cqw;direction:ltr}
 .cface .cbrand{font-size:4.9cqw;font-weight:800;letter-spacing:.03em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%;text-align:left}
 .cface .cnfc{width:6.4cqw;height:6.4cqw;flex:0 0 auto;color:#e9c77f}
+.cface .ciss{display:flex;align-items:center;gap:2.2cqw;min-width:0;flex:0 1 auto}
+.cface .cisslogo{display:grid;place-items:center;background:none;padding:0;flex:0 0 auto}
+.cface .cisslogo img{height:5.4cqw;width:auto;display:block}
+.cface .cissname{font-size:4.1cqw;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;max-width:46cqw}
+.cface .cnet{position:static;inset:auto;height:4.3cqw;width:auto;display:block;object-fit:contain}
+.cface .cisslogo img{position:static;inset:auto;width:auto;height:6.4cqw;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+.cface .cnet.visa{filter:brightness(0) invert(1)}
+.cface .cnet.meeza{position:static;height:5.2cqw;width:auto;background:none;padding:0;object-fit:contain}
 .cface .cchip{position:absolute;left:6.5%;top:32%;width:13.4cqw;height:10cqw;border-radius:1.7cqw;overflow:hidden;
   background:linear-gradient(135deg,#f4dda8,#d7b26a 55%,#a8853f);box-shadow:inset 0 0 0 .4cqw rgba(255,255,255,.22)}
 .cface .cchip:before,.cface .cchip:after{content:"";position:absolute;background:rgba(11,22,40,.34)}
@@ -770,7 +778,9 @@ input,select,textarea{font-size:16px}
 .cface .cbal b{font-size:8.2cqw;font-weight:800;color:#e9c77f;line-height:1;letter-spacing:-.01em}
 .cface .cbal u{text-decoration:none;font-size:3.3cqw;font-weight:700;color:#f4e2b6}
 .cface .cbot{bottom:7%}
-.cface .cbot{position:absolute;left:6.5%;right:6.5%;bottom:7.5%;display:flex;align-items:flex-end;justify-content:space-between;gap:4cqw;direction:ltr}
+.cface .cbot{position:absolute;left:6.5%;right:6.5%;bottom:7.5%;display:flex;align-items:flex-end;justify-content:space-between;gap:3.5cqw;direction:ltr}
+.cface .cbot>span:first-child{min-width:0;flex:1 1 auto;overflow:hidden}
+.cface .cbot .cnet,.cface .cbot .mc{flex:0 0 auto}
 .cface .cnum{font-size:4cqw;font-weight:700;letter-spacing:.13em;color:#fff;display:block;line-height:1.2}
 .cface .chn{font-size:2.6cqw;letter-spacing:.13em;color:rgba(255,255,255,.6);display:block;margin-top:.9cqw;text-transform:uppercase}
 .cface .cbntx{font-size:4.2cqw;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%;text-align:right}
@@ -850,7 +860,7 @@ input,select,textarea{font-size:16px}
    فلوسي — simple build
    ============================================================ */
 const APP_VERSION = '2.2.8';
-const APP_BUILD = '2026-12-31.10';
+const APP_BUILD = '2026-12-31.12';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.2.8', d: '2026-12-31', items: [
@@ -945,6 +955,8 @@ const SERVICES = {
 };
 const SCHEMES = {visa:'Visa', mastercard:'Mastercard', meeza:'Meeza', none:'بدون'};
 const CARD_SCHEMES = ['visa', 'mastercard', 'meeza'];
+/* أصول البنوك والشبكات زي ما هي، مش مرسومة */
+const BANKLOGO = {nbe:'bank-nbe.svg', bm:'bank-bm.svg', qnb:'bank-qnb.svg'};
 /* الشبكة الافتراضية لكل بنك — كارت البنك عمره ما يبقى من غير علامة */
 function bankScheme(k) { const b = BANKS[k]; return (b && b.scheme) || 'visa'; }
 function cardScheme(w) {
@@ -1872,11 +1884,11 @@ function carFaceHTML(w, vIn) {
       </defs>
       ${art}
     </svg>
-    <div class="ctop"><b class="cbrand">${esc(brand)}</b><svg class="cnfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.2a6.2 6.2 0 0 0 0 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.2 5.8a9.6 9.6 0 0 0 0 12.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.8 3.6a12.9 12.9 0 0 0 0 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+    <div class="ctop"><span class="ciss">${BANKLOGO[bank ? w.bank : ''] ? `<i class="cisslogo"><img src="${BANKLOGO[w.bank]}" alt="${esc(bank.short)}"></i>` : `<b class="cissname">${esc(bank ? bank.short : (svc ? svc.short : (w.name || 'CARD')))}</b>`}</span><svg class="cnfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.2a6.2 6.2 0 0 0 0 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.2 5.8a9.6 9.6 0 0 0 0 12.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.8 3.6a12.9 12.9 0 0 0 0 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
     <span class="cchip"></span>
     <span class="cok"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.6 17 19 7.6"/></svg></i>ثبت</span>
     <span class="cbal"><b>${state.hidden ? '••••' : money(w.balance)}</b><u>ج.م</u></span>
-    <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'FOLOSI')}</span></span>${cs === 'mastercard' ? '<span class="mc"><i></i><b></b></span>' : cs === 'visa' ? '<span class="visaw">VISA</span>' : cs === 'meeza' ? '<span class="mzw">MEEZA</span>' : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
+    <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'FOLOSI')}</span></span>${cs === 'mastercard' ? '<img class="cnet" src="mastercard.svg" alt="Mastercard">' : cs === 'visa' ? '<img class="cnet visa" src="visa.svg" alt="Visa">' : cs === 'meeza' ? '<img class="cnet meeza" src="meeza.png" alt="Meeza">' : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
   </div>`;
 }
 

@@ -168,9 +168,9 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .chatin button{width:42px;height:42px;border-radius:var(--r-full);background:var(--navy);color:var(--paper);display:grid;place-items:center;flex:0 0 auto}
 .chatin button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ---- quick-add sheet skins (idea 3) ---- */
-#sheet.vs1{background:#f8f0df;box-shadow:0 -16px 36px rgba(16,27,44,.16)}
-#sheet.vs2{background:#182642;color:#f3ecdd;box-shadow:0 -16px 36px rgba(16,27,44,.34)}
-#sheet.vs3{background:#ffffff;box-shadow:0 -16px 36px rgba(16,27,44,.16)}
+#sheet.vs1{background:#f8f0df;--sheetbg:#f8f0df;box-shadow:0 -16px 36px rgba(16,27,44,.16)}
+#sheet.vs2{background:#182642;--sheetbg:#182642;color:#f3ecdd;box-shadow:0 -16px 36px rgba(16,27,44,.34)}
+#sheet.vs3{background:#ffffff;--sheetbg:#ffffff;box-shadow:0 -16px 36px rgba(16,27,44,.16)}
 .pk{padding:2px 0 4px}
 .pkh{font-size:13px;font-weight:800;color:#1b2534;margin:2px 2px 10px}
 .pkg{font-size:11.5px;font-weight:700;color:#8b929c;margin:9px 2px 5px}
@@ -191,11 +191,13 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .vf{display:flex;gap:6px;margin-top:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .vf::-webkit-scrollbar{display:none}
 .vf button{font-size:12px;padding:7px 12px;border-radius:999px;white-space:nowrap;border:0}
+.vf button.req{box-shadow:inset 0 0 0 1.5px #c9a45c;color:#a8863f;font-weight:800}
 .vamtwrap{text-align:center;padding:20px 0 4px}
 .vamt{font-size:46px;font-weight:800;letter-spacing:-.5px;direction:ltr;line-height:1;cursor:pointer}
 .vamt i,.vcard .ca i{font-size:16px;font-weight:600;font-style:normal;margin-inline-start:6px;opacity:.6;direction:rtl;unicode-bidi:isolate}
 .vtap{font-size:11.5px;margin-top:8px}
-.vs{width:100%;margin-top:16px;padding:15px;border-radius:999px;font-size:15.5px;font-weight:800;border:0}
+.vfoot{position:sticky;bottom:0;z-index:3;background:var(--sheetbg,#fff);padding-top:8px;padding-bottom:2px;margin-top:10px}
+.vs{width:100%;padding:15px;border-radius:999px;font-size:15.5px;font-weight:800;border:0}
 .vs[disabled]{opacity:.45}
 .vb{margin-top:12px;text-align:center;font-size:12px;font-weight:600;cursor:pointer}
 .vs1 .vin input{background:#fffdf8;color:#1b2534;box-shadow:0 6px 18px rgba(16,27,44,.06)}
@@ -213,7 +215,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .vs2 .vtap{color:#8f9aad}
 .vs2 .vs{background:#c9a45c;color:#101b2c}
 .vs2 .vb{color:#8f9aad}
-.vcard{background:linear-gradient(140deg,#16233a 0%,#101b2c 62%,#1a2a44 100%);border-radius:20px;padding:16px 17px 15px;box-shadow:0 12px 26px rgba(16,27,44,.18);position:relative;overflow:hidden;margin-bottom:4px}
+.vcard{background:linear-gradient(140deg,#16233a 0%,#101b2c 62%,#1a2a44 100%);border-radius:20px;padding:16px 17px 15px;box-shadow:0 12px 26px rgba(16,27,44,.18);position:sticky;top:0;z-index:2;overflow:hidden;margin-bottom:4px}
 .vcard .cw{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#c9a45c;font-weight:700}
 .vcard .ca{font-size:34px;font-weight:800;color:#f6efe0;margin-top:12px;direction:ltr;text-align:left}
 .vcard .ca i{font-size:14px;color:#c9a45c;opacity:1}
@@ -224,6 +226,19 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .vs3 .vs{background:#c9a45c;color:#101b2c}
 .vs3 .vb{color:#8b929c}
 .vs3 .vh{margin-top:14px}
+.sheet.compact .vcard{padding:10px 14px 9px}
+.sheet.compact .vcard .ca{font-size:28px;margin-top:6px}
+.sheet.compact .vcard .cb{margin-top:7px;padding-top:7px}
+.sheet.compact .vh{display:none}
+.sheet.compact .vcard .cb{display:none}
+.sheet.compact .vx{padding-top:0;padding-bottom:10px}
+.sheet.compact .vf{margin-top:8px}
+.sheet.compact .vfoot{margin-top:6px;padding-top:6px}
+.sheet.compact .vcard{margin-bottom:2px}
+.sheet.compact .shsub{display:none}
+.sheet.compact .sheet h3,.sheet.compact h3{margin:2px 0 6px}
+.sheet.compact .field{margin-bottom:7px}
+.sheet.compact .field label{margin-bottom:4px}
 .topwrap{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:transparent;pointer-events:none}
 .topcard{pointer-events:auto;background:var(--paper);border:0;border-radius:var(--r-top,28px);box-shadow:0 8px 22px -10px rgba(16,27,44,.13),0 2px 7px -3px rgba(16,27,44,.06);padding:9px 10px 12px;max-width:406px;margin:0 auto}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -409,9 +424,9 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .chip .x{font-size:13px;opacity:.55;padding:0 1px}
 
 /* ---------- sheets ---------- */
-.backdrop{position:fixed;inset:0;background:rgba(16,27,44,0.66);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.backdrop{position:fixed;inset:0;background:rgba(16,27,44,0.66);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0 0 var(--kb,0px)}
 .backdrop.show{display:flex}
-.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:var(--r-card) var(--r-card) 0 0;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:var(--r-card) var(--r-card) 0 0;max-height:calc(92dvh - var(--kb,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:up .22s ease-out;scroll-padding-top:10px}
 @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
 .sheet .grab{width:38px;height:4px;border-radius:var(--r-full);background:var(--line);margin:6px auto 14px}
 .sheet h3{margin:0 0 4px;font-size:18px}
@@ -423,7 +438,7 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(16,27,44,.08);}
 .field .hint{font-size:11px;color:var(--muted);margin-top:5px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions{display:flex;gap:9px;margin-top:18px}
+.actions{display:flex;gap:9px;margin-top:18px;position:sticky;bottom:0;background:var(--paper);padding-top:10px;padding-bottom:2px}
 .actions .btn{flex:1}
 .dangerzone{margin-top:10px}
 .dangerzone button{width:100%;padding:12px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px}
@@ -574,9 +589,17 @@ input,select,textarea{font-size:16px}
 /* ============================================================
    فلوسي — simple build
    ============================================================ */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
+  {v: '2.2.0', d: '2026-12-31', items: [
+    'إضافة المصروف بقت بشكل واحد: تكتب الجملة، والتطبيق يفهم المبلغ والتصنيف لوحده.',
+    'الحساب اللي دفعت منه بقى مطلوب في كل مصروف: كاش، محفظة، حساب بنكي أو كارت — بدوسة واحدة.',
+    'المصدر بيبان في كل عملية وفي تقرير «صرفت منين» على الرئيسية.',
+    'رسايل البنك والمحافظ: الصقها أو ابعت اختصار ومعاه نص الرسالة، والتطبيق يقرأ المبلغ والنوع والكارت والتاريخ ويسجلها لوحده.',
+    'ربط الكارت بالحساب مرة واحدة، والرسالة المتكررة مش بتتسجل مرتين، واللي مش واضح بيروح للمراجعة.',
+    'الشيت بقى بيتحرك مع الكيبورد: المحتوى بيسكرول جوّه، والمبلغ والزرار بيفضلوا ظاهرين.'
+  ]},
   {v: '2.1.0', d: '2026-12-31', items: [
     'الشريط العلوي بقى عايم لوحده بحواف من كل ناحية زي الشريط اللي تحت، من غير حدود ولا ظل.',
     'السبلاش بقى أسرع: ٥ ثواني من أول الحركة لحد ما الصفحة الرئيسية تفتح.',
@@ -641,6 +664,8 @@ function blank() {
     ],
     transactions: [],
     learned: {},
+    smsInbox: [],
+    smsMap: {cards: {}, senders: {}},
     groups: [],
     amanah: [],
     debts: [],
@@ -669,6 +694,10 @@ function normalizeData(x) {
   });
   x.transactions = x.transactions.filter(t => t && typeof t === 'object' && Number.isFinite(Number(t.amount)));
   x.learned = (x.learned && typeof x.learned === 'object' && !Array.isArray(x.learned)) ? x.learned : {};
+  if (!Array.isArray(x.smsInbox)) x.smsInbox = [];
+  if (!x.smsMap || typeof x.smsMap !== 'object') x.smsMap = {cards: {}, senders: {}};
+  x.smsMap.cards = (x.smsMap.cards && typeof x.smsMap.cards === 'object') ? x.smsMap.cards : {};
+  x.smsMap.senders = (x.smsMap.senders && typeof x.smsMap.senders === 'object') ? x.smsMap.senders : {};
   return x;
 }
 function loadUserData(id) {
@@ -1085,6 +1114,7 @@ function unlock() {
   state.unlocked = true;
   try { sessionStorage.setItem('folosi_unlocked', '1'); } catch (e) {}
   try { flushPendingChat(); } catch (e) {}
+  try { flushPendingLinks(); } catch (e) {}
   document.getElementById('auth').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   render();
@@ -1258,6 +1288,13 @@ function viewHome() {
       <div class="bar"><i style="width:${Math.max(4, Math.round(c.total / (catMax || 1) * 100))}%"></i></div>
     </div>`).join('') : '<div class="empty" style="padding:14px 0">لسه مفيش مصاريف الشهر ده.</div>';
 
+  const srcs = sourceTotals(new Date()).slice(0, 4);
+  const srcMax = srcs.length ? Math.max(...srcs.map(c => c.total)) : 0;
+  const srcHTML = srcs.length ? `<div class="sec" style="margin-top:14px"><h2>صرفت منين</h2><span class="subtle">${monthLabel(new Date())}</span></div>` + srcs.map(c => `
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${esc(c.label)}</span><b style="direction:ltr">${money(c.total)}</b></div>
+      <div class="bar"><i style="width:${Math.max(4, Math.round(c.total / (srcMax || 1) * 100))}%"></i></div>
+    </div>`).join('') : '';
   const recent = data.transactions.slice(0, 6);
 
   return `
@@ -1273,7 +1310,7 @@ function viewHome() {
     <div class="quick">
       <button onclick="openTransaction('income')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> دخل</button>
       <button class="ghost" onclick="openTransaction('expense')"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg> مصروف</button>
-      <button class="ghost" onclick="openSheetSMS()"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg> رسالة بنك</button>
+      <button class="ghost" onclick="sub('sms')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg> رسالة بنك</button>
     </div>
   </section>
 
@@ -1288,6 +1325,7 @@ function viewHome() {
       <div class="stat"><span>الصافي</span><b class="${inc - exp >= 0 ? 'plus' : 'minus'}">${money(inc - exp)}</b></div>
     </div>
     ${catHTML}
+    ${srcHTML}
   </div>
 
   ${data.obligations.length ? `<div class="sec"><h2>التزامات الشهر</h2><button class="link" onclick="sub('obligations')">إدارة</button></div>
@@ -1308,7 +1346,8 @@ function viewHome() {
 
 function txRow(t) {
   const c = t.category ? catById(t.category) : null;
-  const w = t.walletName || '';
+  const _w = walletById(t.walletId);
+  const w = _w ? accountLabel(_w) : (t.walletName || '');
   return `<div class="row">
     <div class="ico">${t.type === 'income' ? '↙' : '↗'}</div>
     <div class="rowmain"><b>${esc(t.note || (t.type === 'income' ? 'دخل' : 'مصروف'))}</b>
@@ -1317,6 +1356,17 @@ function txRow(t) {
   </div>`;
 }
 
+function sourceTotals(d) {
+  const txs = txsInMonth(d).filter(t => t.type === 'expense');
+  const map = {};
+  txs.forEach(t => {
+    const w = walletById(t.walletId);
+    const k = t.walletId || 'none';
+    map[k] = map[k] || {label: w ? accountLabel(w) : (t.walletName || 'حساب محذوف'), total: 0};
+    map[k].total += nz(t.amount);
+  });
+  return Object.keys(map).map(k => map[k]).sort((a, b) => b.total - a.total);
+}
 function catTotals(d) {
   const txs = txsInMonth(d).filter(t => t.type === 'expense');
   const map = {};
@@ -1377,7 +1427,7 @@ function quickAddA() {
       <span class="qchev">‹</span></button>
   </div>
   <div class="qsep"></div>
-  <button class="qrow sm" onclick="closeSheet();openSheetSMS()">
+  <button class="qrow sm" onclick="closeSheet();sub('sms')">
     <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
     <span class="qt"><b>الصق رسالة بنك</b></span>
     <span class="qchev">‹</span></button>`);
@@ -1398,7 +1448,7 @@ function quickAddB() {
   ${top.length ? `<div class="subtle" style="margin-top:14px;font-size:11.5px">آخر الفئات اللي بتستخدمها</div>
   <div class="qcats">${top.map(c => `<button onclick="quickExpense('${c.id}')">${esc(c.name)}</button>`).join('')}</div>` : ''}
   <div class="qsep"></div>
-  <button class="qrow sm" onclick="closeSheet();openSheetSMS()">
+  <button class="qrow sm" onclick="closeSheet();sub('sms')">
     <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
     <span class="qt"><b>الصق رسالة بنك</b></span>
     <span class="qchev">‹</span></button>`);
@@ -1411,7 +1461,7 @@ function qaCats(cls) {
   return `<div class="${cls}">${data.categories.slice(0, 9).map(c => `<button class="${QA.cat === c.id ? 'on' : ''}" onclick="qaCat('${c.id}')">${esc(c.name)}</button>`).join('')}</div>`;
 }
 function qaBankRow() {
-  return `<button class="qrow sm" style="margin-top:8px" onclick="closeSheet();openSheetSMS()">
+  return `<button class="qrow sm" style="margin-top:8px" onclick="closeSheet();sub('sms')">
     <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
     <span class="qt"><b>الصق رسالة بنك</b></span><span class="qchev">‹</span></button>`;
 }
@@ -1480,13 +1530,22 @@ function qaParse(text) {
   }
   if (wi < 0 && type !== 'transfer' && /(^|\s)(كاش|cash)(\s|$)/.test(t)) { const ix = data.wallets.findIndex(x => walletGroup(x) === 'cash'); if (ix >= 0) wi = ix; }
   if (type === 'transfer') {
-    const mm = t.match(/(?:^|\s)(?:الي|ل|علي|في)\s*([^\s]+)/);
-    let dest = -1;
-    if (mm) { const key = mm[1]; data.wallets.forEach((w, i) => { const n = normAr(w.name); if (n && key.indexOf(n) >= 0 && dest < 0) dest = i; }); }
-    if (dest >= 0) {
-      w2i = dest;
-      if (wi === dest || wi < 0) { for (let i = 0; i < data.wallets.length; i++) { if (i !== dest) { wi = i; break; } } }
-    }
+    const hits = [];
+    data.wallets.forEach((w, i) => {
+      let pos = -1;
+      const own = normAr(w.name);
+      if (own && t.indexOf(own) >= 0) pos = t.indexOf(own);
+      if (pos < 0 && w.last4 && t.indexOf(w.last4) >= 0) pos = t.indexOf(w.last4);
+      if (pos < 0 && w.bank && SERVICES[w.bank]) { const nd = normAr(SERVICES[w.bank].short); if (nd && t.indexOf(nd) >= 0) pos = t.indexOf(nd); }
+      if (pos < 0 && w.bank && BANKS[w.bank]) { const nd = normAr(BANKS[w.bank].short); if (nd && t.indexOf(nd) >= 0) pos = t.indexOf(nd); }
+      if (pos < 0 && w.scheme && w.scheme !== 'none' && SCHEMEWORDS[w.scheme]) {
+        SCHEMEWORDS[w.scheme].forEach(wd => { const nd = normAr(wd); if (pos < 0 && nd && t.indexOf(nd) >= 0) pos = t.indexOf(nd); });
+      }
+      if (pos >= 0) hits.push({i: i, pos: pos});
+    });
+    hits.sort((a, b) => a.pos - b.pos);
+    if (hits.length >= 2) { wi = hits[0].i; w2i = hits[1].i; }
+    else if (hits.length === 1) { w2i = hits[0].i; if (wi === w2i) wi = -1; }
   }
   return {type: type, amt: amt, cat: cat, catName: catName, matched: wi >= 0, wi: wi < 0 ? QA.wi : wi, w2i: w2i};
 }
@@ -1543,19 +1602,19 @@ function qaPickClose() { QA.pick = false; qaFastRender(); }
 function qaFactsHtml() {
   const c = QA.cat ? catById(QA.cat) : null;
   const cn = c ? c.name : (QA.catName || '');
-  const w = data.wallets[QA.wi] || data.wallets[0];
+  const w = QA.wi >= 0 ? data.wallets[QA.wi] : null;
   const t = QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف';
-  return `<button onclick="qaChipType()">${t}</button><button onclick="qaChipCat()">${esc(cn || 'اختار تصنيف')}</button><button onclick="qaPickOpen()">${esc(w ? accountLabel(w) : 'اختار حساب')}</button>`;
+  return `<button onclick="qaChipType()">${t}</button><button onclick="qaChipCat()">${esc(cn || 'اختار تصنيف')}</button><button class="${w ? '' : 'req'}" onclick="qaPickOpen()">${esc(w ? accountLabel(w) : 'اختار حساب')}</button>`;
 }
 function qaCardHtml(ok) {
   const c = QA.cat ? catById(QA.cat) : null;
   const cn = c ? c.name : (QA.catName || '');
-  const w = data.wallets[QA.wi] || data.wallets[0];
+  const w = QA.wi >= 0 ? data.wallets[QA.wi] : null;
   const t = QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف';
   const after = (w ? nz(w.balance) : 0) - (ok ? Number(QA.amount) : 0);
-  return `<div class="cw"><span>${t}${cn ? ' · ' + esc(cn) : ''}</span><span>${esc(w ? w.name : '')}</span></div>
+  return `<div class="cw"><span>${t}${cn ? ' · ' + esc(cn) : ''}</span><span>${esc(w ? accountLabel(w) : 'اختار الحساب')}</span></div>
   <div class="ca">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div>
-  <div class="cb"><span>الرصيد بعد العملية</span><b>${money(after)} ج.م</b></div>`;
+  <div class="cb"><span>الرصيد بعد العملية</span><b>${w ? money(after) + ' ج.م' : '—'}</b></div>`;
 }
 function qaFastRender() {
   const p = qaParse(QA.name || '');
@@ -1565,18 +1624,18 @@ function qaFastRender() {
   QA.catName = p.catName || '';
   QA.auto = classifyCategory(QA.name || '');
   QA.wi = p.wi;
-  const ok = Number(QA.amount) > 0;
+  const ok = Number(QA.amount) > 0 && QA.wi >= 0;
   openSheet(`<div class="vx">
   ${FAST_SKIN === 3 ? `<div class="vcard" id="vsCard">${qaCardHtml(ok)}</div><div class="vh">الجملة اللي كتبتها</div>` : '<div class="vh">إضافة</div>'}
   ${QA.pick ? '' : `<div class="vin"><input id="qaFast" autocomplete="off" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastType(this.value)"></div>`}
   <div class="vf" id="vsFacts">${qaFactsHtml()}</div>
   ${QA.pick ? qaPickerHtml() : `${FAST_SKIN === 3 ? '' : `<div class="vamtwrap"><div class="vamt" id="vsAmt" onclick="qaChipAmt()">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div><div class="vtap">دوس على المبلغ لو عايز تعدّله</div></div>`}
   ${QA.pad ? qaPad() : ''}
-  <button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button>
-  <div class="vb" onclick="closeSheet();openSheetSMS()">الصق رسالة بنك</div>`}
+  <div class="vfoot"><button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button></div>
+  <div class="vb" onclick="closeSheet();sub('sms')">الصق رسالة بنك</div>`}
   </div>`);
   const sh = document.getElementById('sheet');
-  if (sh) { sh.className = 'sheet vs' + FAST_SKIN; if (QA.pick) setTimeout(() => { try { sh.scrollTop = sh.scrollHeight; } catch (e) {} }, 0); }
+  if (sh) { sh.className = 'sheet vs' + FAST_SKIN; try { syncViewport(); } catch (e) {} if (QA.pick) setTimeout(() => { try { sh.scrollTop = sh.scrollHeight; } catch (e) {} }, 0); }
 }
 function qaFastType(v) {
   QA.name = v;
@@ -1587,10 +1646,10 @@ function qaFastType(v) {
   const f = document.getElementById('vsFacts'); if (f) f.innerHTML = qaFactsHtml();
   const a = document.getElementById('vsAmt'); if (a) a.innerHTML = (ok ? money(Number(QA.amount)) : '0.00') + '<i>ج.م</i>';
   const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(ok);
-  const b = document.getElementById('vsBtn'); if (b) b.disabled = !ok;
+  const b = document.getElementById('vsBtn'); if (b) b.disabled = !(Number(QA.amount) > 0 && QA.wi >= 0);
 }
-function qaFastSave() { const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt); if (!(Number(QA.amount) > 0)) { toast('اكتب المبلغ'); return; } qaSave(); }
-function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; QA.pick = false; qaFastRender(); }
+function qaFastSave() { const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt); if (!(Number(QA.amount) > 0)) { toast('اكتب المبلغ'); return; } if (QA.wi < 0) { QA.pick = true; qaFastRender(); toast('اختار الحساب الأول'); return; } qaSave(); }
+function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; QA.pick = false; QA.wi = -1; qaFastRender(); }
 function quickAdd4() {
   const w = data.wallets[QA.wi] || data.wallets[0];
   const c = QA.cat ? catById(QA.cat) : null;
@@ -1699,6 +1758,26 @@ function chatReply(raw) {
   return `مش متأكد إني فهمت. <b>تقصد كده؟</b> اكتب المبلغ في الجملة زي «قهوة ٢٥» أو «رصيدي كام؟».`;
 }
 let pendingChat = null;
+let pendingSms = null;
+function smsFromLink() {
+  const q = new URLSearchParams(location.search);
+  const sms = q.get('sms');
+  if (!sms) return;
+  const from = q.get('from') || '';
+  const run = () => {
+    const r = smsIngest(sms, from);
+    if (!r.ok) { if (r.reason === 'dup') toast('الرسالة دي اتسجلت قبل كده'); return; }
+    if (r.confident) toast('اتسجلت من الرسالة: ' + money(r.rec.amount) + ' ج.م');
+    else smsReview(r.rec.id);
+  };
+  splashReady(() => setTimeout(() => { if (state.unlocked) run(); else pendingSms = {sms: sms, from: from}; }, 450));
+}
+function flushPendingLinks() {
+  if (pendingSms) {
+    const p = pendingSms; pendingSms = null;
+    setTimeout(() => { const r = smsIngest(p.sms, p.from); if (r.ok && !r.confident) smsReview(r.rec.id); }, 700);
+  }
+}
 function chatFromLink() {
   const q = new URLSearchParams(location.search);
   const add = q.get('add'), chat = q.get('chat');
@@ -1722,9 +1801,9 @@ function quickAddOld() {
     <button class="qbtn exp" onclick="closeSheet();openTransaction('expense')"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>مصروف</button>
     <button class="qbtn inc" onclick="closeSheet();openTransaction('income')"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M18 13l-6 6-6-6"/></svg>دخل</button>
   </div>
-  <button class="btn line" style="margin-top:10px" onclick="closeSheet();openSheetSMS()">الصق رسالة بنك</button>`);
+  <button class="btn line" style="margin-top:10px" onclick="closeSheet();sub('sms')">الصق رسالة بنك</button>`);
 }
-const QA = {type: 'expense', amount: '', name: '', cat: '', catName: '', auto: '', wi: 0, ti: 1, pick: false};
+const QA = {type: 'expense', amount: '', name: '', cat: '', catName: '', auto: '', wi: -1, ti: 1, pick: false};
 function qaOpen() {
   QA.type = 'expense'; QA.amount = ''; QA.name = ''; QA.cat = ''; QA.wi = 0; QA.ti = 1;
   qaRender();
@@ -1750,7 +1829,7 @@ function qaRender() {
     <button onclick="qaKey('.')">.</button><button onclick="qaKey('0')">0</button><button onclick="qaDel()">⌫</button>
   </div>
   <button class="btn gold mt12" style="width:100%" onclick="qaSave()">سجّل</button>
-  <button class="qrow sm" style="margin-top:8px" onclick="closeSheet();openSheetSMS()">
+  <button class="qrow sm" style="margin-top:8px" onclick="closeSheet();sub('sms')">
     <span class="qi"><svg viewBox="0 0 24 24">${QI.bank}</svg></span>
     <span class="qt"><b>الصق رسالة بنك</b></span><span class="qchev">‹</span></button></div>`);
   const sh = document.getElementById('sheet');
@@ -1775,7 +1854,8 @@ function qaRefresh() {
 }
 function qaSave() {
   const amount = Number(QA.amount);
-  const w = data.wallets[QA.wi] || data.wallets[0];
+  if (QA.wi < 0) { toast('اختار الحساب'); return; }
+  const w = data.wallets[QA.wi];
   if (!w) { toast('ضيف محفظة الأول'); return; }
   if (QA.type === 'expense' && !QA.cat && QA.catName) { const _c = ensureCat(QA.catName); if (_c) QA.cat = _c.id; }
   try { qaLearn(); } catch (e) {}
@@ -2098,6 +2178,35 @@ function voiceEntry() {
 }
 
 /* ---------------- sheet plumbing ---------------- */
+/* the on-screen keyboard shrinks the visual viewport on iOS, not the layout one:
+   keep the sheet sitting above the keyboard and the focused field in view */
+function syncSheetFit(kb) {
+  try {
+    const sh = document.getElementById('sheet');
+    if (sh) sh.classList.toggle('compact', (window.innerHeight - (kb || 0)) < 470);
+  } catch (e) {}
+}
+function syncViewport() {
+  try {
+    const vv = window.visualViewport;
+    const kb = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    document.documentElement.style.setProperty('--kb', kb + 'px');
+    syncSheetFit(kb);
+  } catch (e) {}
+}
+if (window.visualViewport) {
+  try {
+    visualViewport.addEventListener('resize', syncViewport);
+    visualViewport.addEventListener('scroll', syncViewport);
+  } catch (e) {}
+}
+window.addEventListener('resize', syncViewport);
+window.addEventListener('orientationchange', () => setTimeout(syncViewport, 120));
+document.addEventListener('focusin', (e) => {
+  const t = e.target;
+  if (!t || !t.closest || !t.closest('#sheet')) return;
+  setTimeout(() => { try { t.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (x) {} }, 140);
+});
 function openSheet(html) {
   document.getElementById('sheet').innerHTML = '<div class="grab"></div>' + html;
   document.getElementById('backdrop').classList.add('show');
@@ -2112,7 +2221,7 @@ function backdropClose(e) { if (e.target.id === 'backdrop') closeSheet(); }
 /* ---------------- transactions ---------------- */
 function openTransaction(type, walletId, pre) {
   if (!data.wallets.length) { toast('ضيف محفظة الأول'); return; }
-  const opts = data.wallets.map(w => `<option value="${w.id}" ${w.id === (walletId || firstWalletId()) ? 'selected' : ''}>${esc(w.name)}</option>`).join('');
+  const opts = '<option value="">اختار الحساب</option>' + data.wallets.map(w => `<option value="${w.id}" ${w.id === (walletId || '') ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
   const cats = data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
   openSheet(`<h3>${type === 'income' ? 'إضافة دخل' : 'إضافة مصروف'}</h3>
   <p class="shsub">سجّل العملية على المحفظة اللي تختارها.</p>
@@ -2130,7 +2239,7 @@ function saveTransaction(type) {
   const catEl = document.getElementById('txCat');
   const category = catEl ? catEl.value : '';
   if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
-  if (!w) { toast('اختار محفظة'); return; }
+  if (!w) { toast('اختار الحساب اللي دفعت منه'); return; }
   const isCredit = w.type === 'credit';
   if (type === 'expense' && !isCredit && w.balance < amount) { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance += type === 'income' ? amount : -amount;
@@ -2516,7 +2625,7 @@ function viewMore() {
     ${mrow('report', 'report', 'التقرير الشهري', 'دخلك ومصاريفك شهر بشهر')}
     ${mrow('obligations', 'calendar', 'الالتزامات الشهرية', unpaid ? unpaid + ' التزام لسه ما اتسددش' : 'إيجار، أقساط، فواتير')}
     ${mrow('categories', 'tag', 'الفئات', data.categories.length + ' فئة بتاعتك')}
-    ${mrow('sms', 'mail', 'رسالة بنك', 'الصق الرسالة وحدّث رصيد المحفظة')}
+    ${mrow('sms', 'mail', 'الرسايل', (data.smsInbox && data.smsInbox.length) ? data.smsInbox.length + ' رسالة · بتتسجل لوحدها' : 'رسالة البنك تتحول لعملية')}
     ${mrow('assets', 'gem', 'المدخرات', `قيمتها ${money(assetsTotal())} ج.م`)}
     ${mrow('changelog', 'spark', 'الجديد', `الإصدار ${APP_VERSION} · آخر التغييرات`)}
     ${mrow('settings', 'gear', 'الإعدادات', 'الاسم، كلمة السر، البيانات')}
@@ -2533,7 +2642,7 @@ function viewSub() {
   if (state.sub === 'settings') return back + viewSettings();
   if (state.sub === 'changelog') return back + viewChangelog();
   if (state.sub === 'assets') return back + viewAssets();
-  if (state.sub === 'sms') return back + '<div class="greet"><h1>رسالة بنك</h1></div>';
+  if (state.sub === 'sms') return back + viewSms();
   return back;
 }
 
@@ -2901,8 +3010,28 @@ function parseSms(raw) {
   let note = 'رسالة بنك';
   const mm = /\bat\s+([A-Z0-9][A-Z0-9 &.'\-]{2,26})/i.exec(t);
   if (mm) note = mm[1].trim();
+  if (note === 'رسالة بنك') {
+    const ma = /(?:لدى|عند|من متجر|متجر|فرع)\s+([^.,:;\n]{2,40})/.exec(t);
+    if (ma) note = ma[1].trim().split(/\s+(?:بتاريخ|يوم|الساعة|الساعه|في|على|من)\s+/)[0].trim().slice(0, 26);
+  }
+  if (note === 'رسالة بنك') {
+    const mw = /(?:تحويل|دفع|شراء)\s+(?:الي|إلى|لـ|ل)\s+([^.,:;\n]{2,26})/.exec(t);
+    if (mw) note = mw[1].trim();
+  }
 
-  return {type, amount, balance, last4, bank, note, raw: t};
+  let sender = '';
+  const sm = /^\s*([^:\n]{2,24}):/.exec(t);
+  if (sm) sender = sm[1].trim();
+
+  let date = null;
+  let dm = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);
+  if (dm) date = new Date(+dm[1], +dm[2] - 1, +dm[3], 12, 0, 0).toISOString();
+  if (!date) {
+    dm = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/.exec(t);
+    if (dm) { let y = +dm[3]; if (y < 100) y += 2000; date = new Date(y, +dm[2] - 1, +dm[1], 12, 0, 0).toISOString(); }
+  }
+
+  return {type, amount, balance, last4, bank, note, sender, date, raw: t};
 }
 function matchWallet(p) {
   if (p.last4) { const w = data.wallets.find(x => x.last4 === p.last4); if (w) return w; }
@@ -2916,6 +3045,216 @@ function matchWallet(p) {
     }
   }
   return null;
+}
+/* ---- messages in (SMS import) -----------------------------------------
+   A bank or wallet message can arrive two ways: pasted here, or through a
+   Shortcut that opens the app with ?sms=<text>&from=<sender>. The card is
+   matched to an account once (last 4 digits or the sender), a confident
+   message files itself, anything unsure waits in review, and the same
+   message never counts twice. */
+function smsNorm(s) { return normAr(String(s || '')).replace(/\s+/g, ' ').trim(); }
+function smsHash(s) {
+  const t = smsNorm(s);
+  let h = 5381;
+  for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+  return h.toString(36) + '-' + t.length;
+}
+const SMS_LATIN = [[/vodafone/i, 'vodafone'], [/orange/i, 'orange'], [/etisalat/i, 'etisalat'], [/\bwe\b|we pay/i, 'we'], [/fawry/i, 'fawry'], [/instapay/i, 'instapay'], [/\bnbe\b|national bank/i, 'nbe'], [/banque misr|\bbm\b/i, 'bm'], [/\bqnb\b/i, 'qnb'], [/\bbdc\b|banque du caire/i, 'bdc']];
+function smsLatinKey(text) {
+  const raw = String(text || '');
+  for (let i = 0; i < SMS_LATIN.length; i++) { if (SMS_LATIN[i][0].test(raw)) return SMS_LATIN[i][1]; }
+  return '';
+}
+function smsSenderKey(sender) {
+  const t = normAr(String(sender || ''));
+  const lat = smsLatinKey(sender);
+  if (lat) return (SERVICES[lat] ? 'svc:' : 'bank:') + lat;
+  if (!t) return '';
+  const bankKey = Object.keys(BANKS).filter(k => {
+    const sh = normAr(BANKS[k].short);
+    return sh && t.indexOf(sh) >= 0;
+  })[0];
+  if (bankKey) return 'bank:' + bankKey;
+  const svcKey = Object.keys(SERVICES).filter(k => {
+    const sh = normAr(SERVICES[k].short);
+    return sh && t.indexOf(sh) >= 0;
+  })[0];
+  if (svcKey) return 'svc:' + svcKey;
+  return 'name:' + t.slice(0, 24);
+}
+function smsResolveAccount(p) {
+  const map = (data.smsMap && data.smsMap.cards) || {};
+  if (p.last4 && map[p.last4]) { const w = walletById(map[p.last4]); if (w) return w; }
+  if (p.last4) { const w = data.wallets.filter(x => x.last4 === p.last4)[0]; if (w) return w; }
+  const senders = (data.smsMap && data.smsMap.senders) || {};
+  if (p.senderKey && senders[p.senderKey]) { const w = walletById(senders[p.senderKey]); if (w) return w; }
+  if (p.senderKey && p.senderKey.indexOf('svc:') === 0) {
+    const k = p.senderKey.slice(4);
+    const ws = data.wallets.filter(x => x.bank === k);
+    if (ws.length === 1) return ws[0];
+  }
+  if (p.senderKey && p.senderKey.indexOf('bank:') === 0) {
+    const k = p.senderKey.slice(5);
+    const ws = data.wallets.filter(x => x.bank === k);
+    if (ws.length === 1) return ws[0];
+  }
+  if (p.bank) { const ws = data.wallets.filter(x => x.bank === p.bank); if (ws.length === 1) return ws[0]; }
+  const raw = normAr(p.raw || '');
+  const svc = Object.keys(SERVICES).filter(k => { const nd = normAr(SERVICES[k].short); return nd && raw.indexOf(nd) >= 0; })[0];
+  if (svc) { const ws = data.wallets.filter(x => x.bank === svc); if (ws.length === 1) return ws[0]; }
+  const lat = smsLatinKey(p.raw || '');
+  if (lat) { const ws = data.wallets.filter(x => x.bank === lat); if (ws.length === 1) return ws[0]; }
+  return null;
+}
+function applySmsTx(rec) {
+  const w = walletById(rec.walletId);
+  if (!w) return null;
+  const amount = nz(rec.amount);
+  w.balance += rec.type === 'income' ? amount : -amount;
+  return addTx({type: rec.type, amount: amount, walletId: w.id, note: rec.note || 'من رسالة', category: '', date: rec.date || undefined});
+}
+function smsIngest(raw, sender, opts) {
+  const quiet = opts && opts.quiet;
+  const text = String(raw || '').trim();
+  if (!text) return {ok: false, reason: 'empty'};
+  const hash = smsHash(text);
+  data.smsInbox = data.smsInbox || [];
+  const seen = data.smsInbox.filter(x => x.hash === hash)[0];
+  if (seen) { if (!quiet) toast('الرسالة دي اتسجلت قبل كده'); return {ok: false, reason: 'dup', rec: seen}; }
+  const p = parseSms(text);
+  p.senderKey = smsSenderKey(sender || p.sender || '');
+  const w = smsResolveAccount(p);
+  const confident = p.amount != null && p.amount > 0 && !!p.type && !!w;
+  const rec = {
+    id: uid(), hash: hash, raw: text.slice(0, 700), at: new Date().toISOString(),
+    amount: p.amount, type: p.type || 'expense', note: p.note || '', last4: p.last4 || '',
+    bank: p.bank || '', date: p.date || null, walletId: w ? w.id : '',
+    status: confident ? 'filed' : 'review', txId: ''
+  };
+  if (confident) { const tx = applySmsTx(rec); if (tx) rec.txId = tx.id; else rec.status = 'review'; }
+  data.smsInbox.unshift(rec);
+  if (data.smsInbox.length > 80) data.smsInbox = data.smsInbox.slice(0, 80);
+  save();
+  if (!quiet) render();
+  return {ok: true, rec: rec, confident: rec.status === 'filed'};
+}
+function smsUndo(id) {
+  const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
+  if (!rec) return;
+  const tx = rec.txId ? data.transactions.filter(t => t.id === rec.txId)[0] : null;
+  if (tx) {
+    const w = walletById(tx.walletId);
+    if (w) w.balance += (tx.type === 'income' ? -1 : 1) * nz(tx.amount);
+    data.transactions = data.transactions.filter(t => t.id !== tx.id);
+  }
+  rec.status = 'undone'; rec.txId = '';
+  save(); render(); toast('اتشالت');
+}
+function smsReview(id) {
+  const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
+  if (!rec) return;
+  state.smsRec = rec;
+  const p = parseSms(rec.raw);
+  const cur = rec.walletId || (smsResolveAccount(p) || {}).id || '';
+  const opts = '<option value="">اختار الحساب</option>' + data.wallets.map(w => `<option value="${w.id}" ${w.id === cur ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
+  openSheet(`<h3>راجع الرسالة</h3><p class="shsub">${esc(rec.raw.slice(0, 140))}</p>
+  <div class="field"><label>النوع</label><div class="chips">
+    <button class="chip ${rec.type === 'expense' ? 'on' : ''}" onclick="smsSetType('${rec.id}','expense')">مصروف</button>
+    <button class="chip ${rec.type === 'income' ? 'on' : ''}" onclick="smsSetType('${rec.id}','income')">دخل</button>
+  </div></div>
+  <div class="field"><label>المبلغ</label><input id="smsRwAmount" type="number" inputmode="decimal" step="0.01" value="${rec.amount != null ? rec.amount : ''}" placeholder="اكتب المبلغ"></div>
+  <div class="field"><label>البيان</label><input id="smsRwNote" maxlength="60" value="${esc(rec.note || '')}"></div>
+  <div class="field"><label>الحساب</label><select id="smsRwWallet">${opts}</select></div>
+  <div class="actions"><button class="btn line" onclick="closeSheet()">بعدين</button><button class="btn gold" onclick="smsConfirm('${rec.id}')">سجّل الرسالة</button></div>`);
+}
+function smsSetType(id, t) {
+  const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
+  if (!rec) return;
+  rec.type = t;
+  const btns = document.querySelectorAll('#sheet .chips .chip');
+  if (btns[0]) btns[0].classList.toggle('on', t === 'expense');
+  if (btns[1]) btns[1].classList.toggle('on', t === 'income');
+}
+function smsFile(rec, amount, note, wid) {
+  if (!rec) return false;
+  if (!(Number(amount) > 0)) return false;
+  if (!walletById(wid)) return false;
+  rec.amount = Number(amount);
+  rec.note = (note || '').trim() || rec.note;
+  rec.walletId = wid;
+  const tx = applySmsTx(rec);
+  if (tx) { rec.txId = tx.id; rec.status = 'filed'; }
+  save(); render();
+  return !!tx;
+}
+function smsConfirm(id) {
+  const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
+  if (!rec) return;
+  const amount = Number((document.getElementById('smsRwAmount') || {}).value);
+  const note = ((document.getElementById('smsRwNote') || {}).value || '').trim();
+  const wid = ((document.getElementById('smsRwWallet') || {}).value || '');
+  if (!(amount > 0)) { toast('اكتب المبلغ'); return; }
+  if (!walletById(wid)) { toast('اختار الحساب'); return; }
+  if (!smsFile(rec, amount, note, wid)) { toast('مش عارف أسجلها'); return; }
+  closeSheet(); toast('اتسجلت من الرسالة');
+}
+function smsPasteGo() {
+  const el = document.getElementById('smsPaste');
+  const raw = el ? el.value : '';
+  if (!raw.trim()) { toast('الصق الرسالة الأول'); return; }
+  const r = smsIngest(raw);
+  if (!r.ok) return;
+  if (el) el.value = '';
+  if (r.confident) toast('اتسجلت: ' + money(r.rec.amount) + ' ج.م');
+  else smsReview(r.rec.id);
+}
+function smsBind(last4) {
+  const opts = data.wallets.map(w => `<option value="${w.id}">${esc(accountLabel(w))}</option>`).join('');
+  openSheet(`<h3>اربط ••${esc(last4)}</h3><p class="shsub">أي رسالة فيها الأربع أرقام دول هتتسجل على الحساب اللي تختاره.</p>
+  <div class="field"><label>الحساب</label><select id="smsBindW">${opts}</select></div>
+  <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="smsBindSave('${esc(last4)}')">اربط</button></div>`);
+}
+function smsBindSave(last4) {
+  const wid = (document.getElementById('smsBindW') || {}).value;
+  if (!walletById(wid)) { toast('اختار حساب'); return; }
+  data.smsMap = data.smsMap || {cards: {}, senders: {}};
+  data.smsMap.cards[last4] = wid;
+  const w = walletById(wid);
+  if (w && !w.last4) w.last4 = last4;
+  save(); closeSheet(); render(); toast('اتربط');
+}
+function viewSms() {
+  const inbox = data.smsInbox || [];
+  const filed = inbox.filter(x => x.status === 'filed');
+  const review = inbox.filter(x => x.status === 'review');
+  const rows = inbox.slice(0, 12).map(rec => {
+    const w = walletById(rec.walletId);
+    const src = w ? accountLabel(w) : (rec.last4 ? '••' + rec.last4 : 'حساب مش معروف');
+    const st = rec.status === 'filed' ? `<button class="link" onclick="smsUndo('${rec.id}')">تراجع</button>`
+      : rec.status === 'review' ? `<button class="link" style="color:#a8863f" onclick="smsReview('${rec.id}')">راجع</button>`
+      : '<span class="subtle">اتشالت</span>';
+    return `<div class="row">
+      <div class="ico">${rec.type === 'income' ? '↙' : '↗'}</div>
+      <div class="rowmain"><b>${esc(rec.note || 'رسالة')}</b>
+        <small>${esc(src)} · ${dayLabel(rec.at)}</small></div>
+      <div style="text-align:left;display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        <span class="amt ${rec.type === 'income' ? 'plus' : 'minus'}">${rec.type === 'income' ? '+' : '−'}${rec.amount != null ? money(rec.amount) : '—'}</span>
+        ${st}</div>
+    </div>`;
+  }).join('');
+  const unbound = [];
+  inbox.forEach(rec => { if (rec.last4 && !walletById(rec.walletId) && !(data.smsMap && data.smsMap.cards && data.smsMap.cards[rec.last4])) { if (unbound.indexOf(rec.last4) < 0) unbound.push(rec.last4); } });
+  return `<div class="greet"><h1>الرسايل</h1><p>رسالة البنك أو المحفظة تتحول لعملية لوحدها.</p></div>
+  <div class="panel">
+    <div class="field" style="margin-top:0"><label>الصق رسالة</label><textarea id="smsPaste" placeholder="مثال: بنك مصر: تم خصم مبلغ 250.00 جنيه من كارت ينتهي بـ 4321. الرصيد المتاح 4,500.00 جنيه"></textarea></div>
+    <button class="btn" style="width:100%;margin-top:10px;background:#c9a45c;color:#101b2c" onclick="smsPasteGo()">اقرأ وسجّل</button>
+  </div>
+  ${unbound.length ? `<div class="sec"><h2>اربط كارت</h2></div>
+  <div class="panel">${unbound.map(l4 => `<button class="qrow sm" onclick="smsBind('${esc(l4)}')">
+    <span class="qt"><b>••${esc(l4)}</b><small style="display:block;color:var(--muted);font-size:11.5px">لسه مش مربوط بحساب</small></span><span class="qchev">‹</span></button>`).join('')}</div>` : ''}
+  <div class="sec"><h2>من الرسايل</h2><span class="subtle">${filed.length} مسجلة${review.length ? ' · ' + review.length + ' للمراجعة' : ''}</span></div>
+  <div class="panel">${rows || '<div class="empty"><b>مفيش رسايل لسه</b>لما توصلك رسالة من البنك، الصقها فوق أو ابعت الاختصار.</div>'}</div>
+  <div class="note mt16"><b>إزاي تخلّيها لوحدها:</b> اعمل اختصار في تطبيق «الاختصارات» بيفتح التطبيق ومعاه نص الرسالة، وشغّله من «الأتمتة» على أي رسالة جاية. التفاصيل في الرسالة اللي بعتهالك.</div>`;
 }
 function readSms() {
   const raw = document.getElementById('smsText').value;
@@ -3030,6 +3369,8 @@ render();
 startSplash();
 
 try { chatFromLink(); } catch (e) {}
+try { smsFromLink(); } catch (e) {}
+try { syncViewport(); } catch (e) {}
 </script>
 </body>
 </html>

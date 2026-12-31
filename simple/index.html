@@ -423,6 +423,37 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .face.pk-env .folosi{color:var(--pki,#f7f0e0);opacity:.42}
 
 /* 2. رزمة فلوس ببند ورقي */
+/* ===== كاش: ورقة بنكنوت ===== */
+.face.pk-note{--n1:#7d6c40;--n2:#5a4d2c;--ncr:#f6ead0;--nink:#4a3c1b;--ngold:#8a6716;overflow:hidden;
+  background:radial-gradient(120% 100% at 18% -10%,rgba(255,246,220,.18),transparent 58%),linear-gradient(158deg,var(--n1),var(--n2) 78%)}
+.face.pk-note .ntbody{position:absolute;inset:8% 5%;border-radius:2.4cqw;
+  background:linear-gradient(158deg,#faf1dc,var(--ncr) 46%,#e8d8b4);
+  box-shadow:inset 0 0 0 .45cqw rgba(88,72,38,.34),inset 0 0 0 1.35cqw rgba(250,241,220,.62),inset 0 0 0 1.8cqw rgba(88,72,38,.2),0 .9cqw 2.2cqw rgba(26,18,6,.3)}
+.face.pk-note .ntg{position:absolute;inset:8% 5%;border-radius:2.4cqw;opacity:.55;
+  background:
+   repeating-linear-gradient(45deg,rgba(122,100,54,.13) 0 .16cqw,transparent .16cqw .95cqw),
+   repeating-linear-gradient(-45deg,rgba(122,100,54,.1) 0 .16cqw,transparent .16cqw .95cqw),
+   radial-gradient(70% 70% at 50% 45%,rgba(255,255,255,.5),transparent 72%)}
+.face.pk-note .nthead{position:absolute;top:11.5%;left:0;right:0;text-align:center;direction:rtl;
+  font-size:2.15cqw;font-weight:800;letter-spacing:.01em;color:#6d5c2f;opacity:.9}
+.face.pk-note .ntname{position:absolute;top:16.5%;left:0;right:0;text-align:center;direction:rtl;
+  font-size:3.1cqw;font-weight:800;color:#3d3115;opacity:.92}
+.face.pk-note .ntros{position:absolute;left:6%;top:33%;width:15%;aspect-ratio:1;border-radius:50%;opacity:.5;
+  background:radial-gradient(circle,rgba(120,98,52,.22) 0 18%,transparent 19% 34%,rgba(120,98,52,.16) 35% 44%,transparent 45% 60%,rgba(120,98,52,.12) 61% 68%,transparent 69%)}
+.face.pk-note .ntmicro{position:absolute;left:0;right:0;top:24.5%;text-align:center;direction:ltr;overflow:hidden;white-space:nowrap;
+  font-size:1.35cqw;letter-spacing:.1em;font-weight:700;color:#7b6a3c;opacity:.4}
+.face.pk-note .ntthread{position:absolute;left:27%;top:9.5%;bottom:9.5%;width:1.5%;border-radius:1cqw;
+  background:repeating-linear-gradient(180deg,rgba(122,100,54,.22) 0 .55cqw,rgba(255,255,255,.5) .55cqw 1.1cqw);opacity:.75}
+.face.pk-note .ntrule{position:absolute;inset:6.2% 4.2%;border-radius:3cqw;border:.28cqw solid rgba(120,98,52,.35)}
+.face.pk-note .fb-bal{position:absolute;left:0;right:0;top:auto;bottom:29%;text-align:center;direction:ltr}
+.face.pk-note .fb-bal .lb{display:block;font-size:2.5cqw;font-weight:700;letter-spacing:.02em;direction:rtl;color:#7b6a3c;opacity:.85;margin-bottom:.5cqw}
+.face.pk-note .fb-bal .amt{font-size:10.6cqw;font-weight:800;line-height:1;color:var(--ngold);text-shadow:0 .18cqw 0 rgba(255,255,255,.55)}
+.face.pk-note .fb-bal .amt i{font-size:4.4cqw;font-style:normal;color:#8a6716;opacity:.8;margin-left:1cqw}
+.face.pk-note .ntc{position:absolute;font-size:4cqw;font-weight:800;color:#6d5c2f;opacity:.7;direction:ltr}
+.face.pk-note .ntc.tl{left:9.5%;top:11%}
+.face.pk-note .ntc.br{right:9.5%;bottom:11%}
+.face.pk-note .folosi{position:absolute;left:0;right:0;bottom:12%;text-align:center;
+  font-size:1.9cqw;letter-spacing:.26em;font-weight:800;color:#6d5c2f;opacity:.45}
 .face.pk-bnd{--pkb1:#1d2b45;--pkb2:#0d1726;background:linear-gradient(158deg,var(--pkb1),var(--pkb2))}
 .face.pk-bnd .bndnote{position:absolute;left:7%;right:7%;top:24%;bottom:26%;border-radius:12px;transform:rotate(-1.2deg);
   background:linear-gradient(160deg,#f7eed8,#e6d4ae 58%,#d8c298);
@@ -860,7 +891,7 @@ input,select,textarea{font-size:16px}
    فلوسي — simple build
    ============================================================ */
 const APP_VERSION = '2.2.8';
-const APP_BUILD = '2026-12-31.12';
+const APP_BUILD = '2026-12-31.13';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.2.8', d: '2026-12-31', items: [
@@ -1770,11 +1801,24 @@ function goldFaceHTML(w) {
 function cashFaceHTML(w) {
   const bal = state.hidden ? '••••••' : money(w.balance);
   const label = (w.name && w.name.trim()) || 'كاش';
-  const style = state.cashStyle || 'env';
+  const style = (state.cashStyle === 'env' ? 'note' : state.cashStyle) || 'note';
   const cw = w.color ? WCOLORS[w.color] : null;
   const cvars = cw ? ` style="--pkb1:${cw.c1};--pkb2:${cw.c2};--pkf:${mixHex(cw.c1, '#000000', 0.14)};--pki:${cw.dark ? '#3a2e1c' : '#f7f0e0'}"` : '';
   const head = `<div class="pktname"><b>${esc(label)}</b><i>CASH</i></div>`;
   const body = `<div class="body"><div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div><span class="folosi">FOLOSI</span></div>`;
+  if (style === 'note') {
+    const nvars = cw ? ` style="--n1:${cw.c1};--n2:${cw.c2}"` : '';
+    return `<div class="face pkt pk-note"${nvars} data-layout="cash">
+      <div class="ntbody"></div><div class="ntg"></div><div class="ntrule"></div><div class="ntthread"></div>
+      <div class="nthead">البنك المركزي المصري</div>
+      <div class="ntmicro">FOLOSI · EGYPT · FOLOSI · EGYPT · FOLOSI · EGYPT · FOLOSI</div>
+      <div class="ntros"></div>
+      <div class="ntname">${esc(label)}</div>
+      <div class="body"><div class="fb fb-bal"><span class="lb">الرصيد</span><span class="amt">${bal}<i>ج.م</i></span></div></div>
+      <span class="ntc tl">${bal}</span><span class="ntc br">${bal}</span>
+      <span class="folosi">FOLOSI</span>
+    </div>`;
+  }
   let art = '';
   if (style === 'bnd') {
     art = `<div class="bndnote"></div><div class="bndband"></div><div class="bndseal"></div>`;

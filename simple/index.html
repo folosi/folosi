@@ -353,11 +353,35 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .face .svc{position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2))}
 .face .svcg{position:absolute;left:7%;top:9%;font-size:13cqw;font-weight:800;color:rgba(255,255,255,.92);line-height:1}
 .face .svcn{position:absolute;right:6%;top:11%;font-size:3.1cqw;font-weight:700;color:rgba(255,255,255,.85)}
-.face .fb-scheme{position:absolute;right:5%;top:8%;z-index:2}
-.face .schememark{font-size:3.2cqw;font-weight:800;letter-spacing:.04em;color:var(--paper);opacity:.92;text-transform:uppercase}
-.face .typemark{font-size:2.5cqw;font-weight:700;color:var(--paper);opacity:.62;margin-inline-start:6px}
+.face .fb-scheme{position:absolute;right:5%;top:7.6%;z-index:2;display:flex;align-items:baseline;gap:.9cqw;color:#fff}
+.face .schememark{font-size:3.2cqw;font-weight:800;line-height:1;letter-spacing:.02em}
+.face .schememark.sm-visa{font-style:italic;font-weight:800;letter-spacing:-.005em;text-transform:uppercase;transform:skewX(-4deg)}
+.face .schememark.sm-mc{letter-spacing:-.01em;text-transform:lowercase}
+.face .schememark.sm-mc b{font-weight:800;color:#fff}
+.face .schememark.sm-mc i{font-style:normal;font-weight:800;color:rgba(255,255,255,.62)}
+.face .schememark.sm-meeza{letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.face .typemark{font-size:2.3cqw;font-weight:700;color:#fff;opacity:.66;letter-spacing:.04em}
 .face[data-layout="qnb"]{--fb-bottom:20%;--fb-left:4.5%}
 .face[data-layout="bdc"]{--fb-left:6%;--fb-bottom:7%}
+.face.nb{background:#fff;--fb-bottom:6%;--fb-left:5%}
+.face.nb .nbf{position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(135deg,var(--c1),var(--c2));border-bottom-right-radius:52% 78%}
+.face.nb .nbt{position:absolute;inset:0;background:radial-gradient(120% 130% at 0% 100%, var(--tint) 0%, rgba(255,255,255,0) 58%)}
+.face.nb .bkname{position:absolute;left:5%;top:7.5%;z-index:2;direction:rtl;text-align:left;color:#fff;max-width:64%}
+.face.nb .bkname b{display:block;font-size:4.5cqw;font-weight:800;line-height:1.2}
+.face.nb .bkname b.sm{font-size:3.7cqw}
+.face.nb .bkname i{display:block;font-style:normal;font-size:2cqw;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.82;margin-top:.7cqw;direction:ltr}
+.face.nb .fb-bal .lb{color:var(--ink2);opacity:1}
+.face.nb .fb-bal .amt{color:var(--ink2);text-shadow:none}
+.face.nb .fb-bal .amt i{color:var(--ink2);opacity:.75}
+.face.nb .fb-num{color:#3d4653;text-shadow:none}
+.face.nb .fb-foot .exp,.face.nb .fb-foot .nm{color:#4b5462;text-shadow:none}
+.face.nb .folosi{position:absolute;right:5%;bottom:6%;font-size:2.4cqw;letter-spacing:.24em;font-weight:800;text-transform:uppercase;color:#9aa0a8}
+.face.nb .fb-scheme{color:#fff}
+.face.nb.dk .bkname{color:#1b1a16}
+.face.nb.dk .bkname i{opacity:.7}
+.face.nb.dk .fb-scheme,.face.nb.dk .typemark{color:#1b1a16}
+.face.nb.dk .schememark.sm-mc b{color:#1b1a16}
+.face.nb.dk .schememark.sm-mc i{color:rgba(27,26,22,.55)}
 .face.plain{background:var(--navy)}
 .face.plain .ring{position:absolute;width:70%;aspect-ratio:1;border-radius:var(--r-full);border:1px solid rgba(255,255,255,0.12);left:-18%;top:-30%;}
 .face.plain .brandmark{position:absolute;top:7%;left:5%;font-size:3.6cqw;letter-spacing:.34em;color:var(--paper);opacity:.85}
@@ -638,23 +662,28 @@ const FACE_BASE = 'https://folosi.github.io/folosi/preview/assets/faces/';
 /* card faces ship next to index.html as 2x/3x derivatives of the master (see assets/masters) */
 const FACE_IMG = '';
 const BANKS = {
-  nbe:  {name:'البنك الأهلي المصري', short:'الأهلي',      face:'face-nbe-gold.png',    layout:'nbe'},
-  bm:   {name:'بنك مصر',             short:'بنك مصر',     face:'face-bm-gold.png',     layout:'bm'},
-  bdc:  {name:'بنك القاهرة',         short:'بنك القاهرة', face:'face-bdc-orange.png',  layout:'bdc'},
-  qnb:  {name:'QNB الأهلي',          short:'QNB',         face:'face-qnb-prepaid.png', layout:'qnb'},
-  arab: {name:'البنك العربي',        short:'العربي',      face:'face-arab-shabab.png', layout:'arab'}
+  nbe:    {name:'البنك الأهلي المصري',       short:'الأهلي',    en:'National Bank of Egypt',        c1:'#0f7a45', c2:'#0a5b33', tint:'#e9f5ee', layout:'nbe'},
+  bm:     {name:'بنك مصر',                   short:'بنك مصر',   en:'Banque Misr',                   c1:'#c8102e', c2:'#990b22', tint:'#fdecef', layout:'bm'},
+  united: {name:'المصرف المتحد',             short:'المتحد',    en:'The United Bank',               c1:'#3f464c', c2:'#2a3035', tint:'#eef0f1', layout:'united'},
+  cib:    {name:'البنك التجاري الدولي',      short:'CIB',       en:'CIB',                           c1:'#3f9fdd', c2:'#2b7fbb', tint:'#e9f4fc', layout:'cib'},
+  qnb:    {name:'QNB',                       short:'QNB',       en:'Qatar National Bank',           c1:'#8a5bb8', c2:'#6b41a0', tint:'#f4eefa', layout:'qnb'},
+  aaib:   {name:'البنك العربي الأفريقي الدولي', short:'العربي الأفريقي', en:'Arab African International Bank', c1:'#1aa7d6', c2:'#1287ae', tint:'#e7f7fd', layout:'aaib'},
+  bdc:    {name:'بنك القاهرة',               short:'بنك القاهرة', en:'Banque du Caire',             c1:'#e07b1a', c2:'#b25f10', tint:'#fdf1e4', layout:'bdc'},
+  arab:   {name:'البنك العربي',              short:'العربي',    en:'Arab Bank',                     c1:'#6b737a', c2:'#4e565c', tint:'#eef0f2', layout:'arab'},
+  fawry:  {name:'فوري',                      short:'فوري كارت', en:'Fawry',                         c1:'#f5c518', c2:'#e0ae00', tint:'#fdf8e2', layout:'fawry', dark:true, ink:'#8a6a00'},
+  telda:  {name:'تيلدا',                     short:'تيلدا',     en:'Telda',                         c1:'#1c1c1e', c2:'#0a0a0b', tint:'#efeff1', layout:'telda'}
 };
 const SERVICES = {
-  vodafone: {name: 'فودافون كاش', short: 'فودافون', c1: '#e60000', c2: '#9c0000', g: 'V'},
-  orange:   {name: 'أورنج كاش',   short: 'أورنج',   c1: '#ff7900', c2: '#c25b00', g: 'O'},
-  etisalat: {name: 'اتصالات كاش', short: 'اتصالات', c1: '#7ac143', c2: '#4d8a1f', g: 'E'},
-  we:       {name: 'WE Pay',      short: 'WE',      c1: '#8b2f8f', c2: '#5a1d5d', g: 'W'},
-  fawry:    {name: 'فوري',        short: 'فوري',    c1: '#e8b400', c2: '#b98f00', g: 'F'},
-  instapay: {name: 'انستاباي',    short: 'انستاباي', c1: '#5b2d8e', c2: '#3a1a60', g: 'I'}
+  vodafone: {name: 'فودافون كاش', short: 'فودافون', en: 'Vodafone Cash', c1: '#e60000', c2: '#9c0000', tint: '#fdeaea', g: 'V'},
+  orange:   {name: 'أورنج كاش',   short: 'أورنج',   en: 'Orange Cash',   c1: '#ff7900', c2: '#c25b00', tint: '#fff1e6', g: 'O'},
+  etisalat: {name: 'اتصالات كاش', short: 'اتصالات', en: 'Etisalat Cash', c1: '#7ac143', c2: '#4d8a1f', tint: '#f1f8ea', g: 'E'},
+  we:       {name: 'WE Pay',      short: 'WE',      en: 'WE Pay',        c1: '#8b2f8f', c2: '#5a1d5d', tint: '#f7ecf7', g: 'W'},
+  fawry:    {name: 'فوري',        short: 'فوري',    en: 'Fawry',         c1: '#f5c518', c2: '#e0ae00', tint: '#fdf8e2', dark: true, ink: '#8a6a00', g: 'F'},
+  instapay: {name: 'انستاباي',    short: 'انستاباي', en: 'InstaPay',     c1: '#5b2d8e', c2: '#3a1a60', tint: '#f3edf9', g: 'I'}
 };
 const SCHEMES = {visa:'Visa', mastercard:'Mastercard', meeza:'Meeza', none:'بدون'};
 const SCHEMEWORDS = {visa:['فيزا','فيزا كارد','visa'], mastercard:['ماستر','ماستركارد','ماستر كارد','mastercard'], meeza:['ميزة','ميزه','ميزا','meeza']};
-const KINDS = {debit:'Debit', credit:'Credit'};
+const KINDS = {debit:'ديبت', credit:'كريديت'};
 let _uidSeq = 0;
 const uid = () => Date.now().toString(36).slice(-5) + (_uidSeq++).toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -1156,6 +1185,12 @@ function forgotPass() {
 }
 
 /* ---------------- card face ---------------- */
+function schemeWord(k) {
+  if (k === 'visa') return '<span class="schememark sm-visa">VISA</span>';
+  if (k === 'mastercard') return '<span class="schememark sm-mc"><b>master</b><i>card</i></span>';
+  if (k === 'meeza') return '<span class="schememark sm-meeza">MEEZA</span>';
+  return '';
+}
 function faceHTML(w) {
   const bank = w.bank ? BANKS[w.bank] : null;
   const svc = (w.bank && !bank) ? (SERVICES[w.bank] || null) : null;
@@ -1163,19 +1198,19 @@ function faceHTML(w) {
   const num = w.last4 ? '•••• •••• •••• ' + esc(w.last4) : '•••• •••• •••• ••••';
   const exp = w.exp ? esc(w.exp) : '••/••';
   const nm = (w.holder || data.settings.name || '').toUpperCase();
-  const fk = bank ? bank.face.replace(/^face-/, '').replace(/\.png$/, '') : '';
-  const art = svc
-    ? `<div class="svc" style="--c1:${svc.c1};--c2:${svc.c2}"><span class="svcg">${esc(svc.g)}</span><span class="svcn">${esc(svc.name)}</span></div><div class="side"></div><div class="scrim"></div>`
-    : bank
-    ? `<img src="${FACE_IMG}face-${fk}-2x.webp" srcset="${FACE_IMG}face-${fk}-2x.webp 2x, ${FACE_IMG}face-${fk}-3x.webp 3x" sizes="(max-width: 480px) 100vw, 430px" width="800" height="504" decoding="async" alt="" onerror="if(!this.dataset.f){this.dataset.f='1';this.removeAttribute('srcset');this.src='${FACE_BASE}${bank.face}';}else{this.style.display='none';}"><div class="side"></div><div class="scrim"></div><div class="gloss"></div>`
-    : `<div class="ring"></div><div class="brandmark">FOLOSI</div>`;
-  return `<div class="face ${bank ? '' : 'plain'}" data-layout="${bank ? bank.layout : 'plain'}">
+  const pal = bank ? {c1: bank.c1, c2: bank.c2, tint: bank.tint, dark: !!bank.dark, ink: bank.ink || bank.c2}
+    : svc ? {c1: svc.c1, c2: svc.c2, tint: svc.tint || '#f1f1f2', dark: !!svc.dark, ink: svc.ink || svc.c2}
+    : {c1: '#101b2c', c2: '#0a1320', tint: '#eceef1', dark: false, ink: '#101b2c'};
+  const title = bank ? bank.name : svc ? svc.name : (w.name || 'كاش');
+  const sub = bank ? (bank.en || '') : svc ? (svc.en || '') : 'CASH';
+  const art = `<div class="nbf"></div><div class="nbt"></div><div class="gloss"></div><div class="bkname"><b${title.length > 15 ? ' class="sm"' : ''}>${esc(title)}</b><i>${esc(sub)}</i></div><span class="folosi">FOLOSI</span>`;
+  return `<div class="face nb${pal.dark ? ' dk' : ''}" style="--c1:${pal.c1};--c2:${pal.c2};--tint:${pal.tint};--ink2:${pal.ink}" data-layout="${bank ? bank.layout : 'plain'}">
     ${art}
     <div class="body">
       <div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div>
       <div class="fb fb-num">${num}</div>
       <div class="fb fb-foot"><span class="exp">${exp}</span><span class="nm">${esc(nm || 'FOLOSI')}</span></div>
-      <div class="fb-scheme">${bank && w.scheme && w.scheme !== 'none' ? `<span class="schememark">${esc(SCHEMES[w.scheme] || '')}</span><span class="typemark">${esc(KINDS[w.type] || '')}</span>` : ''}</div>
+      <div class="fb-scheme">${w.scheme && w.scheme !== 'none' ? schemeWord(w.scheme) + `<span class="typemark">${esc(KINDS[w.type] || '')}</span>` : ''}</div>
     </div>
   </div>`;
 }

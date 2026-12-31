@@ -1,5 +1,5 @@
 /* فلوسي — offline shell. Bump CACHE when the build changes. */
-const CACHE = 'folosi-simple-v4';
+const CACHE = 'folosi-simple-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

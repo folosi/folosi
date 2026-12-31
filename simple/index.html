@@ -200,8 +200,11 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .vamt{font-size:46px;font-weight:800;letter-spacing:-.5px;direction:ltr;line-height:1;cursor:pointer}
 .vamt i,.vcard .ca i{font-size:16px;font-weight:600;font-style:normal;margin-inline-start:6px;opacity:.6;direction:rtl;unicode-bidi:isolate}
 .vtap{font-size:11.5px;margin-top:8px}
-.vfoot{position:sticky;bottom:0;z-index:3;background:var(--sheetbg,#fff);padding-top:8px;padding-bottom:2px;margin-top:10px}
-.vs{width:100%;padding:15px;border-radius:999px;font-size:15.5px;font-weight:800;border:0}
+.vfoot{position:sticky;bottom:0;z-index:3;background:var(--sheetbg,#fff);padding-top:6px;padding-bottom:2px;margin-top:8px}
+#sheet.vs3{padding-bottom:0}
+#sheet.vs3 .vfoot{padding-bottom:calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 14px -10px rgba(16,27,44,.18)}
+#sheet.vs3 .vfoot:before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px;background:linear-gradient(to top,var(--sheetbg,#fff),rgba(255,255,255,0));pointer-events:none}
+.vs{width:100%;padding:14px;border-radius:999px;font-size:15.5px;font-weight:800;border:0}
 .vs[disabled]{opacity:.45}
 .vb{margin-top:12px;text-align:center;font-size:12px;font-weight:600;cursor:pointer}
 .vs1 .vin input{background:#fffdf8;color:#1b2534;box-shadow:0 6px 18px rgba(16,27,44,.06)}
@@ -225,10 +228,10 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .vcard .ca i{font-size:14px;color:#c9a45c;opacity:1}
 .vcard .cb{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#8f9aad;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.09)}
 .vcard .cb b{color:#e8dfcb;font-weight:700}
-.vs3 .vin input{background:#f7f6f2;color:#1b2534}
+.vs3 .vin input{background:#f7f6f2;color:#1b2534;padding:13px 15px}
 .vs3 .vf button{background:#f4f1ea;color:#6b6250}
 .vs3 .vs{background:#c9a45c;color:#101b2c}
-.vs3 .vb{color:#8b929c}
+.vs3 .vb{color:#8b929c;margin-top:8px}
 .vs3 .vh{margin-top:14px}
 .sheet.compact .vcard{padding:10px 14px 9px}
 .sheet.compact .vcard .ca{font-size:28px;margin-top:6px}
@@ -243,6 +246,60 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .sheet.compact .sheet h3,.sheet.compact h3{margin:2px 0 6px}
 .sheet.compact .field{margin-bottom:7px}
 .sheet.compact .field label{margin-bottom:4px}
+/* ---- add sheet: النوع / الحساب / التصنيف (one tap, no cycling) ---- */
+.qa-row{margin-top:9px}
+.qa-lab{font-size:11.5px;font-weight:700;color:#8b929c;margin:0 2px 6px}
+.qa-seg{display:flex;gap:5px;background:#f2f0ea;border-radius:999px;padding:4px}
+.qa-seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 4px;font-size:13px;font-weight:800;color:#6b6250}
+.qa-seg button.on{background:#fff;color:#101b2c;box-shadow:0 2px 8px rgba(16,27,44,.10)}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.qa-tile{position:relative;border:0;border-radius:13px;background:#f4f1ea;padding:6px 9px 5px;text-align:right;display:flex;flex-direction:column;gap:1px;align-items:stretch;line-height:1.15;box-shadow:inset 0 0 0 1.5px transparent}
+.qa-tile.on{background:#fff;box-shadow:inset 0 0 0 2px #c9a45c,0 6px 16px rgba(16,27,44,.10)}
+.qa-tile.on:after{content:"";position:absolute;bottom:7px;left:9px;width:12px;height:12px;border-radius:999px;background:#c9a45c;box-shadow:inset 0 0 0 3px #fff}
+.qa-hd{display:flex;align-items:center;gap:6px;justify-content:space-between;min-width:0}
+.qa-logo{height:15px;width:auto;max-width:60px;object-fit:contain;display:block}
+.qa-tx{font-size:12px;font-weight:800;color:#1b2534;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+.qa-sub{font-size:10.5px;color:#8b929c;direction:ltr;font-style:normal;flex:0 0 auto}
+.qa-bal{font-size:12px;font-weight:800;color:#1b2534;direction:ltr;text-align:right;text-decoration:none;line-height:1.2}
+.qa-chips{display:flex;flex-wrap:wrap;gap:6px}
+.qa-chip{border:0;border-radius:999px;background:#f4f1ea;color:#6b6250;font-size:11.5px;font-weight:700;padding:6px 11px}
+.qa-chip.on{background:#101b2c;color:#f6efe0}
+.qa-empty{font-size:12px;color:#8b929c;padding:8px 2px}
+#sheet.vs3 .vcard{padding:10px 14px 9px}
+#sheet.vs3 .vcard .ca{font-size:27px;margin-top:7px}
+#sheet.vs3 .vcard .cb{margin-top:7px;padding-top:6px}
+#sheet.vs3 .vx{padding-bottom:8px}
+/* keyboard up: sheet stays low, its own body scrolls, balance becomes one slim line */
+.sheet.kb .vcard{padding:9px 13px;border-radius:15px}
+.sheet.kb .vcard .cw,.sheet.kb .vcard .ca{display:none}
+.sheet.kb .vcard .cb{display:flex;margin-top:0;padding-top:0;border-top:0;font-size:11.5px}
+.sheet.kb .vcard .cb b{font-size:12.5px}
+.sheet.kb .vin input{padding:12px 14px;font-size:15px}
+.sheet.kb{padding-top:4px}
+.sheet.kb .grab{margin:2px auto 8px}
+.sheet.kb .qa-row{margin-top:4px}
+.sheet.kb{max-height:calc(var(--vvh,100dvh) * 0.72)}
+.sheet.kb .qa-lab{display:none}
+.sheet.kb .qa-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.sheet.kb .qa-chip{white-space:nowrap;flex:0 0 auto}
+.sheet.kb .qa-chips::-webkit-scrollbar{display:none}
+.sheet.kb .qa-seg{padding:2px}
+.sheet.kb .qa-seg button{padding:6px 4px;font-size:12.5px}
+.sheet.kb .qa-chip{padding:5px 10px;font-size:11px}
+.sheet.kb .qa-lab{margin-bottom:4px}
+.sheet.kb .vcard{display:none}
+.vsum{display:none}
+.sheet.kb .vsum{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#8b929c;margin:0 2px 5px}
+.sheet.kb .vsum b{font-size:11.5px;color:#1b2534;font-weight:800}
+.sheet.kb .vin input{padding:10px 14px;font-size:15px}
+.sheet.kb .vb{display:none}
+.sheet.kb .vfoot{padding-top:4px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.sheet.kb .qa-grid{display:flex;overflow-x:auto;scrollbar-width:none;gap:7px;padding-bottom:2px}
+.sheet.kb .qa-grid::-webkit-scrollbar{display:none}
+.sheet.kb .qa-tile{flex:0 0 auto;min-width:122px}
+.sheet.kb .vx{padding-top:0;padding-bottom:8px}
+.sheet.kb .vs{padding:10px}
+.sheet.kb .vb{margin-top:8px;font-size:11.5px}
 .topwrap{position:relative;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:transparent;pointer-events:none}
 .topcard{pointer-events:auto;background:var(--paper);border:0;border-radius:var(--r-top,28px);box-shadow:0 8px 22px -10px rgba(16,27,44,.13),0 2px 7px -3px rgba(16,27,44,.06);padding:9px 10px 12px;max-width:406px;margin:0 auto}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -294,6 +351,20 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .icon-btn{width:38px;height:38px;border-radius:var(--r-inner);background:var(--paper);border:1px solid var(--line);color:var(--navy);display:grid;place-items:center}
 .icon-btn svg{width:18px;height:18px}
 main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);flex:1}
+
+/* ---------- شريط التحديث ---------- */
+.updbar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);margin:0 auto;max-width:406px;z-index:120;
+  display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;border-radius:16px;direction:rtl;
+  background:linear-gradient(160deg,#182a44,#0b1628 78%);color:#f7f0e0;border:1px solid rgba(233,199,127,.3);
+  box-shadow:0 16px 34px -14px rgba(11,22,40,.6),0 4px 12px -8px rgba(11,22,40,.4);
+  transform:translateY(-140%);opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.22,.61,.36,1),opacity .28s ease}
+.updbar.show{transform:none;opacity:1;pointer-events:auto}
+.updbar .ui{width:30px;height:30px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(233,199,127,.14);color:#e9c77f}
+.updbar .ui svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.updbar .ut{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.35}
+.updbar .ut small{display:block;font-size:11px;font-weight:600;opacity:.62;margin-top:1px}
+.updbar .ub{flex:0 0 auto;background:#e9c77f;color:#1a2436;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:11px}
+.updbar .ux{flex:0 0 auto;width:26px;height:26px;border-radius:50%;color:#f7f0e0;opacity:.5;font-size:17px;line-height:1;display:grid;place-items:center}
 
 /* ---------- tabbar ---------- */
 .chatfab{position:fixed;right:16px;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 26px);z-index:40;width:46px;height:46px;border-radius:50%;
@@ -614,9 +685,9 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .chip .x{font-size:13px;opacity:.55;padding:0 1px}
 
 /* ---------- sheets ---------- */
-.backdrop{position:fixed;inset:0;height:100dvh;background:rgba(16,27,44,0.66);display:none;align-items:flex-end;justify-content:center;z-index:110;padding:0 0 var(--kb,0px);overscroll-behavior:contain}
+.backdrop{position:fixed;left:0;right:0;top:var(--vtop,0px);height:var(--vvh,100dvh);background:rgba(16,27,44,0.66);display:none;align-items:flex-end;justify-content:center;z-index:110;padding:0;overscroll-behavior:contain}
 .backdrop.show{display:flex}
-.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:var(--r-card) var(--r-card) 0 0;max-height:calc(100dvh - env(safe-area-inset-top) - 14px - var(--kb,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:up .22s ease-out;scroll-padding-top:14px;scroll-padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:var(--r-card) var(--r-card) 0 0;max-height:calc(var(--vvh,100dvh) - env(safe-area-inset-top) - 10px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:up .22s ease-out;scroll-padding-top:14px;scroll-padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
 .reckey{direction:ltr;text-align:center;font-size:23px;font-weight:800;letter-spacing:2px;color:var(--navy);background:#fdf8ee;border:1px solid rgba(201,164,92,.38);border-radius:16px;padding:16px 10px;margin:6px 0 12px;font-family:ui-monospace,Menlo,monospace}
 .sheet .grab{width:38px;height:4px;border-radius:var(--r-full);background:var(--line);margin:6px auto 14px}
@@ -873,6 +944,12 @@ input,select,textarea{font-size:16px}
   </div>
 </div>
 
+<div class="updbar" id="updbar" aria-live="polite">
+  <span class="ui"><svg viewBox="0 0 24 24"><path d="M12 4.4v10.2"/><path d="M8.2 8.2 12 4.4l3.8 3.8"/><path d="M4.8 15.4v2.6a1.6 1.6 0 0 0 1.6 1.6h11.2a1.6 1.6 0 0 0 1.6-1.6v-2.6"/></svg></span>
+  <span class="ut">فيه نسخة جديدة من فلوسي<small>اضغط تحديث ويفتح على النسخة الجديدة</small></span>
+  <button class="ub" onclick="applyUpdate()">تحديث</button>
+  <button class="ux" onclick="dismissUpdate()" aria-label="بعدين">×</button>
+</div>
 <div class="app hidden" id="app">
   <div class="topwrap">
     <div class="topcard">
@@ -904,7 +981,7 @@ input,select,textarea{font-size:16px}
    فلوسي — simple build
    ============================================================ */
 const APP_VERSION = '2.2.8';
-const APP_BUILD = '2026-12-31.15';
+const APP_BUILD = '2026-12-31.17';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.2.8', d: '2026-12-31', items: [
@@ -2115,26 +2192,6 @@ function viewHome() {
       <div class="wcap"><b>${esc(w.name)}</b><div class="meta">${walletMetaHTML(w)}</div></div>
     </div>`).join('');
 
-  const unpaid = data.obligations.filter(o => !(o.paid && o.paid[mk]));
-  const unpaidSum = sum(unpaid.map(o => o.amount));
-
-  const cats = catTotals(new Date()).slice(0, 3);
-  const catMax = cats.length ? Math.max(...cats.map(c => c.total)) : 0;
-  const catHTML = cats.length ? cats.map(c => `
-    <div style="margin-top:12px">
-      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${esc(c.name)}</span><b style="direction:ltr">${money(c.total)}</b></div>
-      <div class="bar"><i style="width:${Math.max(4, Math.round(c.total / (catMax || 1) * 100))}%"></i></div>
-    </div>`).join('') : '<div class="empty" style="padding:14px 0">لسه مفيش مصاريف الشهر ده.</div>';
-
-  const srcs = sourceTotals(new Date()).slice(0, 4);
-  const srcMax = srcs.length ? Math.max(...srcs.map(c => c.total)) : 0;
-  const srcHTML = srcs.length ? `<div class="sec" style="margin-top:14px"><h2>صرفت منين</h2><span class="subtle">${monthLabel(new Date())}</span></div>` + srcs.map(c => `
-    <div style="margin-top:12px">
-      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${esc(c.label)}</span><b style="direction:ltr">${money(c.total)}</b></div>
-      <div class="bar"><i style="width:${Math.max(4, Math.round(c.total / (srcMax || 1) * 100))}%"></i></div>
-    </div>`).join('') : '';
-  const recent = data.transactions.slice(0, 6);
-
   return `
   <section class="hero">
     <span class="sheen"></span>
@@ -2166,43 +2223,24 @@ function viewHome() {
 
   <div class="sec"><h2>محافظي</h2><button class="link" onclick="go('wallets')">الكل (${data.wallets.length})</button></div>
   ${carW.length ? `<div class="strip" id="wstrip">${wallets}</div>
-  <div class="wdots" id="wdots">${carW.map((w, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : (visW.length ? '' : '<div class="empty">مفيش محافظ لسه.</div>')}
-  ${cashWs.map(w => {
-    const svc = w.bank ? (SERVICES[w.bank] || null) : null;
-    const label = (!w.bank || !svc) ? 'Pocket money' : (w.name || 'محفظة');
-    const sub = svc ? (svc.en || 'CASH') : 'CASH';
-    return `<div class="cashrow" onclick="editWallet('${w.id}')">
-    <span class="cmain"><b>${esc(label)}</b><i>${esc(sub)}</i><em>${state.hidden ? '••••' : money(w.balance)}<u>ج.م</u></em></span>
-    <span class="cdiv"></span>
-    <span class="cart"><img class="cimg" src="mark-trans-512.png?v=6" alt=""><i>FOLOSI</i></span>
-    <span class="cgo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 6.6 15 12l-5.4 5.4"/></svg></span>
-  </div>`; }).join('')}
+  <div class="wdots" id="wdots">${carW.map((w, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : '<div class="empty">مفيش محافظ لسه.</div>'}
 
-  <div class="sec"><h2>الشهر ده</h2><button class="link" onclick="sub('report')">التقرير الكامل</button></div>
-  <div class="panel">
-    <div class="statrow">
-      <div class="stat"><span>دخل</span><b class="plus">${money(inc)}</b></div>
-      <div class="stat"><span>مصروف</span><b class="minus">${money(exp)}</b></div>
-      <div class="stat"><span>الصافي</span><b class="${inc - exp >= 0 ? 'plus' : 'minus'}">${money(inc - exp)}</b></div>
-    </div>
-    ${catHTML}
-    ${srcHTML}
-  </div>
-
-  ${data.obligations.length ? `<div class="sec"><h2>التزامات الشهر</h2><button class="link" onclick="sub('obligations')">إدارة</button></div>
-  <div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div><b style="font-size:14px">${unpaid.length ? unpaid.length + ' التزام متبقي' : 'كل الالتزامات متسدة'}</b>
-      <div class="subtle" style="margin-top:2px">${unpaid.length ? 'باقي ' + money(unpaidSum) + ' ج.م الشهر ده' : 'تمام، مفيش حاجة عليك'}</div></div>
-      <span class="pill ${unpaid.length ? 'gold' : 'green'}">${monthLabel(new Date())}</span>
-    </div>
-    <div class="bar ${unpaid.length ? '' : 'g'}" style="margin-top:12px"><i style="width:${Math.round((data.obligations.length - unpaid.length) / data.obligations.length * 100)}%"></i></div>
-  </div>` : ''}
-
-  <div class="sec"><h2>آخر العمليات</h2><span class="subtle">${data.transactions.length} عملية</span></div>
-  <div class="panel">
-    ${recent.length ? recent.map(txRow).join('') : '<div class="empty"><b>لسه مفيش عمليات</b>ابدأ بإضافة دخل أو مصروف.</div>'}
+  <div class="sec"><h2>الأقسام</h2><span class="subtle">كل حاجة في صفحة لوحدها</span></div>
+  <div class="menu">
+    ${homeRow('report', 'التقرير الشهري', 'دخلك ومصاريفك وفئاتهم')}
+    ${homeRow('tx', 'العمليات', `${data.transactions.length} عملية اتسجلت`)}
+    ${homeRow('obligations', 'الالتزامات الشهرية', unpaidCount() ? unpaidCount() + ' التزام لسه ما اتسددش' : 'إيجار، أقساط، فواتير')}
+    ${homeRow('categories', 'الفئات', data.categories.length + ' فئة بتاعتك')}
   </div>`;
+}
+
+function unpaidCount() {
+  const mk = monthKey(new Date());
+  return data.obligations.filter(o => !(o.paid && o.paid[mk])).length;
+}
+function homeRow(id, title, sub) {
+  return `<button onclick="sub('${id}')">
+    <div class="mt"><b>${title}</b><small>${sub}</small></div><span class="chev">›</span></button>`;
 }
 
 function txRow(t) {
@@ -2531,22 +2569,81 @@ function qaPickerHtml() {
 function qaPickOpen() { QA.pick = true; qaFastRender(); }
 function qaPickW(i) { QA.wi = i; QA.pick = false; qaFastRender(); }
 function qaPickClose() { QA.pick = false; qaFastRender(); }
-function qaFactsHtml() {
-  const c = QA.cat ? catById(QA.cat) : null;
-  const cn = c ? c.name : (QA.catName || '');
-  const w = QA.wi >= 0 ? data.wallets[QA.wi] : null;
-  const t = QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف';
-  return `<button onclick="qaChipType()">${t}</button><button onclick="qaChipCat()">${esc(cn || 'اختار تصنيف')}</button><button class="${w ? '' : 'req'}" onclick="qaPickOpen()">${esc(w ? accountLabel(w) : 'اختار حساب')}</button>`;
+/* ---- النوع / الحساب / التصنيف: كل واحد بيتظبط بتكة واحدة ---- */
+function qaSetType(t) { QA.type = t; QA.pick = false; qaFastRender(); }
+function qaSetW(i) { QA.wi = i; QA.pick = false; qaFastRender(); }
+function qaSetT(i) { QA.ti = i; qaFastRender(); }
+function qaSetCat(id) {
+  QA.cat = id || '';
+  if (id) { const c = catById(id); QA.catName = c ? c.name : (QA.catName || ''); }
+  else { QA.catName = ''; }
+  qaFastRender();
 }
+function qaSetCatName(nm) { QA.cat = ''; QA.catName = nm || ''; qaFastRender(); }
+function qaAcctMark(w) {
+  const g = walletGroup(w);
+  const bank = w && w.bank && BANKS[w.bank] ? BANKS[w.bank] : null;
+  const svc = w && w.bank && !bank && SERVICES[w.bank] ? SERVICES[w.bank] : null;
+  if (w && BANKLOGO[w.bank]) return `<img class="qa-logo" src="${BANKLOGO[w.bank]}" alt="${esc(bank.short)}">`;
+  if (bank) return `<b class="qa-tx">${esc(bank.short)}</b>`;
+  if (svc) return `<b class="qa-tx">${esc(svc.short)}</b>`;
+  if (g === 'cash') return `<b class="qa-tx">كاش</b>`;
+  return `<b class="qa-tx">${esc(w && w.name ? w.name : 'حساب')}</b>`;
+}
+function qaAcctSub(w) {
+  if (!w) return '';
+  if (walletGroup(w) === 'card' && w.last4) return '\u2022\u2022' + w.last4;
+  return '';
+}
+function qaAcctTile(w, on, cb) {
+  const sub = qaAcctSub(w);
+  return `<button class="qa-tile ${on ? 'on' : ''}" onclick="${cb}"><span class="qa-hd">${qaAcctMark(w)}${sub ? `<i class="qa-sub">${esc(sub)}</i>` : ''}</span><u class="qa-bal">${state.hidden ? '\u2022\u2022\u2022\u2022' : money(w.balance)}</u></button>`;
+}
+function qaAcctGrid() {
+  if (!data.wallets.length) return '<div class="qa-empty">مفيش محافظ — ضيف محفظة الأول</div>';
+  return data.wallets.map((w, i) => qaAcctTile(w, QA.wi === i, 'qaSetW(' + i + ')')).join('');
+}
+function qaAcctGrid2() {
+  const list = data.wallets.filter((w, i) => i !== QA.wi);
+  if (!list.length) return '<div class="qa-empty">محتاج محفظتين للتحويل</div>';
+  return list.map((w, k) => qaAcctTile(w, QA.ti === k, 'qaSetT(' + k + ')')).join('');
+}
+function qaSegHtml() {
+  const t = QA.type;
+  return `<div class="qa-seg"><button class="${t === 'expense' ? 'on' : ''}" onclick="qaSetType('expense')">مصروف</button><button class="${t === 'income' ? 'on' : ''}" onclick="qaSetType('income')">دخل</button><button class="${t === 'transfer' ? 'on' : ''}" onclick="qaSetType('transfer')">تحويل</button></div>`;
+}
+function qaCatChips() {
+  const cur = QA.cat || '';
+  const known = data.categories.some(c => c.id === cur);
+  const pending = !cur ? (QA.catName || '') : ((!known && cur) ? ((catById(cur) || {}).name || QA.catName || '') : '');
+  return `<button class="qa-chip ${(!cur && !pending) ? 'on' : ''}" onclick="qaSetCat('')">بدون تصنيف</button>` +
+    (pending ? `<button class="qa-chip on" onclick="qaSetCatName('${esc(pending)}')">${esc(pending)}</button>` : '') +
+    data.categories.map(c => `<button class="qa-chip ${cur === c.id ? 'on' : ''}" onclick="qaSetCat('${c.id}')">${esc(c.name)}</button>`).join('');
+}
+function qaPickHtml() {
+  return `<div class="qa-row qa-type"><div class="qa-lab">النوع</div>${qaSegHtml()}</div>
+  <div class="qa-row"><div class="qa-lab">${QA.type === 'transfer' ? 'من حساب' : 'الحساب'}</div><div class="qa-grid" id="vsAcct">${qaAcctGrid()}</div></div>
+  ${QA.type === 'transfer' ? `<div class="qa-row"><div class="qa-lab">إلى حساب</div><div class="qa-grid">${qaAcctGrid2()}</div></div>` : ''}
+  ${QA.type === 'expense' ? `<div class="qa-row"><div class="qa-lab">التصنيف</div><div class="qa-chips" id="vsCat">${qaCatChips()}</div></div>` : ''}`;
+}
+function qaFactsHtml() { return qaPickHtml(); }
 function qaCardHtml(ok) {
   const c = QA.cat ? catById(QA.cat) : null;
   const cn = c ? c.name : (QA.catName || '');
   const w = QA.wi >= 0 ? data.wallets[QA.wi] : null;
   const t = QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف';
   const after = (w ? nz(w.balance) : 0) - (ok ? Number(QA.amount) : 0);
-  return `<div class="cw"><span>${t}${cn ? ' · ' + esc(cn) : ''}</span><span>${esc(w ? accountLabel(w) : 'اختار الحساب')}</span></div>
+  const w2 = QA.type === 'transfer' ? (data.wallets.filter((x, i) => i !== QA.wi)[QA.ti] || null) : null;
+  const who = w ? (accountLabel(w) + (w2 ? ' \u2190 ' + accountLabel(w2) : '')) : 'اختار الحساب';
+  return `<div class="cw"><span>${t}${cn && QA.type === 'expense' ? ' · ' + esc(cn) : ''}</span><span>${esc(who)}</span></div>
   <div class="ca">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div>
   <div class="cb"><span>الرصيد بعد العملية</span><b>${w ? money(after) + ' ج.م' : '—'}</b></div>`;
+}
+function qaSumHtml(ok) {
+  const w = QA.wi >= 0 ? data.wallets[QA.wi] : null;
+  if (!w || !(Number(QA.amount) > 0)) return '<span>الحساب</span><b>' + esc(w ? accountLabel(w) : 'لسه ماختارش') + '</b>';
+  const after = nz(w.balance) - (ok ? Number(QA.amount) : 0);
+  return '<span>بعد العملية في ' + esc(accountLabel(w)) + '</span><b>' + money(after) + ' ج.م</b>';
 }
 function qaFastRender() {
   const p = qaParse(QA.name || '');
@@ -2557,17 +2654,18 @@ function qaFastRender() {
   QA.auto = classifyCategory(QA.name || '');
   QA.wi = p.wi;
   const ok = Number(QA.amount) > 0 && QA.wi >= 0;
+  const _sh0 = document.getElementById('sheet');
+  const _st = _sh0 ? _sh0.scrollTop : 0;
   openSheet(`<div class="vx">
-  ${FAST_SKIN === 3 ? `<div class="vcard" id="vsCard">${qaCardHtml(ok)}</div><div class="vh">الجملة اللي كتبتها</div>` : '<div class="vh">إضافة</div>'}
-  ${QA.pick ? '' : `<div class="vin"><input id="qaFast" autocomplete="off" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastType(this.value)"></div>`}
-  <div class="vf" id="vsFacts">${qaFactsHtml()}</div>
-  ${QA.pick ? qaPickerHtml() : `${FAST_SKIN === 3 ? '' : `<div class="vamtwrap"><div class="vamt" id="vsAmt" onclick="qaChipAmt()">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div><div class="vtap">دوس على المبلغ لو عايز تعدّله</div></div>`}
+  <div class="vcard" id="vsCard">${qaCardHtml(ok)}</div>
+  <div class="vin"><input id="qaFast" autocomplete="off" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastType(this.value)"></div>
+  <div id="vsPick">${qaPickHtml()}</div>
   ${QA.pad ? qaPad() : ''}
-  <div class="vfoot"><button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button></div>
-  <div class="vb" onclick="closeSheet();sub('sms')">الصق رسالة بنك</div>`}
+  <div class="vfoot"><div class="vsum" id="vsSum">${qaSumHtml(ok)}</div><button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button></div>
+  <div class="vb" onclick="closeSheet();sub('sms')">الصق رسالة بنك</div>
   </div>`);
   const sh = document.getElementById('sheet');
-  if (sh) { sh.className = 'sheet vs' + FAST_SKIN; try { syncViewport(); } catch (e) {} if (QA.pick) setTimeout(() => { try { sh.scrollTop = sh.scrollHeight; } catch (e) {} }, 0); }
+  if (sh) { sh.className = 'sheet vs' + FAST_SKIN; try { syncViewport(); } catch (e) {} if (_st) sh.scrollTop = _st; }
 }
 function qaFastType(v) {
   QA.name = v;
@@ -2575,12 +2673,20 @@ function qaFastType(v) {
   QA.amount = p.amt ? String(p.amt) : ''; QA.type = p.type; QA.cat = p.cat; QA.wi = p.wi;
   QA.catName = p.catName || ''; QA.auto = classifyCategory(QA.name || '');
   const ok = Number(QA.amount) > 0;
-  const f = document.getElementById('vsFacts'); if (f) f.innerHTML = qaFactsHtml();
+  const _sh = document.getElementById('sheet'); const _st = _sh ? _sh.scrollTop : 0;
+  const k = document.getElementById('vsPick'); if (k) k.innerHTML = qaPickHtml();
+  if (_sh && _st) _sh.scrollTop = _st;
   const a = document.getElementById('vsAmt'); if (a) a.innerHTML = (ok ? money(Number(QA.amount)) : '0.00') + '<i>ج.م</i>';
-  const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(ok);
+  const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(ok && QA.wi >= 0);
+  const sm = document.getElementById('vsSum'); if (sm) sm.innerHTML = qaSumHtml(ok && QA.wi >= 0);
   const b = document.getElementById('vsBtn'); if (b) b.disabled = !(Number(QA.amount) > 0 && QA.wi >= 0);
 }
-function qaFastSave() { const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt); if (!(Number(QA.amount) > 0)) { dlgErr('اكتب المبلغ'); return; } if (QA.wi < 0) { QA.pick = true; qaFastRender(); dlgErr('اختار الحساب الأول'); return; } qaSave(); }
+function qaFastSave() {
+  const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt);
+  if (!(Number(QA.amount) > 0)) { dlgErr('اكتب المبلغ'); return; }
+  if (QA.wi < 0) { const st = document.getElementById('vsAcct'); if (st) st.scrollIntoView({block: 'nearest', inline: 'nearest'}); dlgErr('اختار الحساب الأول'); return; }
+  qaSave();
+}
 function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; QA.pick = false; QA.wi = -1; qaFastRender(); }
 function quickAdd4() {
   const w = data.wallets[QA.wi] || data.wallets[0];
@@ -3172,14 +3278,27 @@ function voiceEntry() {
 function syncSheetFit(kb) {
   try {
     const sh = document.getElementById('sheet');
-    if (sh) sh.classList.toggle('compact', (window.innerHeight - (kb || 0)) < 470);
+    if (!sh) return;
+    const up = (kb || 0) > 90;
+    sh.classList.toggle('compact', (window.innerHeight - (kb || 0)) < 470);
+    sh.classList.toggle('kb', up);
+    const bd = document.getElementById('backdrop');
+    if (bd) bd.classList.toggle('kb', up);
   } catch (e) {}
 }
+/* The keyboard shrinks the visual viewport, not the layout one. Pin the backdrop
+   to the visible box so the sheet never climbs over the top of the screen, and
+   let the sheet's own body scroll instead of the page. */
 function syncViewport() {
   try {
     const vv = window.visualViewport;
-    const kb = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
-    document.documentElement.style.setProperty('--kb', kb + 'px');
+    const vh = vv ? Math.round(vv.height) : window.innerHeight;
+    const vt = vv ? Math.round(vv.offsetTop) : 0;
+    const root = document.documentElement;
+    root.style.setProperty('--vvh', vh + 'px');
+    root.style.setProperty('--vtop', vt + 'px');
+    const kb = Math.max(0, Math.round(window.innerHeight - vh - vt));
+    root.style.setProperty('--kb', kb + 'px');
     syncSheetFit(kb);
   } catch (e) {}
 }
@@ -3191,18 +3310,20 @@ if (window.visualViewport) {
 }
 window.addEventListener('resize', syncViewport);
 window.addEventListener('orientationchange', () => setTimeout(syncViewport, 120));
-if (window.visualViewport) {
+/* reveal the focused field by scrolling the sheet itself, never the page */
+function sheetReveal(el) {
   try {
-    visualViewport.addEventListener('resize', () => {
-      const a = document.activeElement;
-      if (a && a.closest && a.closest('#sheet')) setTimeout(() => { try { a.scrollIntoView({block: 'center'}); } catch (x) {} }, 90);
-    });
+    const sh = document.getElementById('sheet');
+    if (!sh || !el || !sh.contains(el)) return;
+    const sb = sh.getBoundingClientRect(), eb = el.getBoundingClientRect();
+    if (eb.top < sb.top + 10) sh.scrollTop -= (sb.top + 10 - eb.top);
+    else if (eb.bottom > sb.bottom - 10) sh.scrollTop += (eb.bottom - (sb.bottom - 10));
   } catch (e) {}
 }
 document.addEventListener('focusin', (e) => {
   const t = e.target;
   if (!t || !t.closest || !t.closest('#sheet')) return;
-  setTimeout(() => { try { t.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (x) {} }, 140);
+  setTimeout(() => sheetReveal(t), 120);
 });
 function openSheet(html) {
   document.getElementById('sheet').innerHTML = '<div class="grab"></div>' + html;
@@ -3833,6 +3954,7 @@ function viewMore() {
     <div class="mt"><b>${title}</b><small>${sub}</small></div><span class="chev">›</span></button>`;
   return `<section class="greet"><h1>أكتر</h1><p>التقارير، الفئات، الالتزامات والإعدادات.</p></section>
   <div class="menu">
+    ${mrow('tx', 'report', 'العمليات', `${data.transactions.length} عملية · كل اللي دخل وخرج`)}
     ${mrow('report', 'report', 'التقرير الشهري', 'دخلك ومصاريفك شهر بشهر')}
     ${mrow('obligations', 'calendar', 'الالتزامات الشهرية', unpaid ? unpaid + ' التزام لسه ما اتسددش' : 'إيجار، أقساط، فواتير')}
     ${mrow('categories', 'tag', 'الفئات', data.categories.length + ' فئة بتاعتك')}
@@ -3848,6 +3970,7 @@ function viewSub() {
     <button class="icon-btn" onclick="backSub()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     <span class="subtle">رجوع</span></div>`;
   if (state.sub === 'report') return back + viewReport();
+  if (state.sub === 'tx') return back + viewTx();
   if (state.sub === 'obligations') return back + viewObligations();
   if (state.sub === 'categories') return back + viewCategories();
   if (state.sub === 'settings') return back + viewSettings();
@@ -3855,6 +3978,25 @@ function viewSub() {
   if (state.sub === 'assets') return back + viewAssets();
   if (state.sub === 'sms') return back + viewSms();
   return back;
+}
+
+/* ---------------- كل العمليات ---------------- */
+function viewTx() {
+  const txs = txsInMonth(new Date()).slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+  const inc = sum(txs.filter(t => t.type === 'income').map(t => t.amount));
+  const exp = sum(txs.filter(t => t.type === 'expense').map(t => t.amount));
+  return `<section class="greet"><h1>العمليات</h1><p>${txs.length} عملية · ${monthLabel(new Date())}</p></section>
+  <div class="panel">
+    <div class="statrow">
+      <div class="stat"><span>دخل</span><b class="plus">${money(inc)}</b></div>
+      <div class="stat"><span>مصروف</span><b class="minus">${money(exp)}</b></div>
+      <div class="stat"><span>الصافي</span><b class="${inc - exp >= 0 ? 'plus' : 'minus'}">${money(inc - exp)}</b></div>
+    </div>
+  </div>
+  <div class="sec"><h2>كل العمليات</h2><span class="subtle">${monthLabel(new Date())}</span></div>
+  <div class="panel">
+    ${txs.length ? txs.map(txRow).join('') : '<div class="empty"><b>لسه مفيش عمليات</b>ابدأ بإضافة دخل أو مصروف.</div>'}
+  </div>`;
 }
 
 /* ---------------- monthly report ---------------- */
@@ -4726,23 +4868,49 @@ const SEQ_MS = 2800;       /* the sequence itself */
 const HOLD_MS = 1900;      /* still, fully drawn, before the handover */
 const SPLASH_MS = SEQ_MS + HOLD_MS;
 let splashActive = false; const splashQueue = [];
-let __swReloaded = false;
+let __swReloaded = false, __swReg = null, __swApplying = false, __updDismissed = false;
+function showUpdateBar() {
+  if (__updDismissed || __swApplying) return;
+  const el = document.getElementById('updbar');
+  if (el) el.classList.add('show');
+}
+function hideUpdateBar() { const el = document.getElementById('updbar'); if (el) el.classList.remove('show'); }
+function dismissUpdate() { __updDismissed = true; hideUpdateBar(); }
+function applyUpdate() {
+  const w = __swReg && __swReg.waiting;
+  __swApplying = true;
+  hideUpdateBar();
+  if (!w) { location.reload(); return; }
+  try { w.postMessage({type: 'SKIP_WAITING'}); } catch (e) { location.reload(); }
+}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (__swReloaded) return;
+    /* the first claim on a cold start also fires this - only reload when the user tapped تحديث */
+    if (!__swApplying || __swReloaded) return;
     __swReloaded = true;
     location.reload();
   });
+  const checkUpdate = () => { try { if (__swReg) __swReg.update(); } catch (e) {} };
   addEventListener('load', async () => {
     try {
       const reg = await navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'});
+      __swReg = reg;
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar();
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar();
+        });
+      });
       try { await reg.update(); } catch (e) {}
-      setTimeout(() => { try { reg.update(); } catch (e) {} }, 1500);
+      setTimeout(checkUpdate, 1500);
+      setInterval(checkUpdate, 30 * 60 * 1000);
     } catch (e) {}
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
-    try { navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); } catch (e) {}
+    checkUpdate();
   });
 }
 /* deep link ?chat=1 / ?add=... handled after the splash */

@@ -1,15 +1,23 @@
 /* فلوسي — offline shell. Bump CACHE when the build changes. */
-const CACHE = 'folosi-simple-v18';
+const CACHE = 'folosi-simple-v20';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mark-trans-512.png', './visa.svg', './mastercard.svg', './meeza.png', './bank-nbe.svg', './bank-bm.svg', './bank-qnb.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
+  /* always pull the new files from the network, never from the browser's HTTP cache */
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u =>
+    fetch(new Request(u, {cache: 'no-store'})).then(r => { if (r && r.ok) return c.put(u, r); }).catch(() => {})
+  ))));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
+});
+
+/* the page asks for the new build when the user taps تحديث */
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', e => {
@@ -21,7 +29,7 @@ self.addEventListener('fetch', e => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(r => {
+      fetch(req, {cache: 'no-store'}).then(r => {
         const cp = r.clone();
         caches.open(CACHE).then(c => c.put('./index.html', cp));
         return r;

@@ -445,6 +445,13 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .actions .btn{flex:1}
 .dangerzone{margin-top:10px}
 .dangerzone button{width:100%;padding:12px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px}
+.clipbar{position:fixed;left:12px;right:12px;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 46px);max-width:406px;margin:0 auto;z-index:55;background:var(--paper);border-radius:18px;padding:11px 12px 11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(16,27,44,.18);animation:up .18s ease-out}
+.clipbar .cbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.clipbar .cbh{font-size:12.5px;font-weight:700;color:var(--ink)}
+.clipbar .cbs{font-size:11.5px;color:var(--muted)}
+.clipbar .cbgo{font:inherit;font-size:12.5px;font-weight:700;color:var(--paper);background:var(--navy);border:0;border-radius:999px;padding:9px 15px;cursor:pointer}
+.clipbar .cbx{font:inherit;font-size:15px;line-height:1;color:var(--muted);background:transparent;border:0;padding:6px 2px;cursor:pointer}
+.clipbar .cbgo:active,.clipbar .cbx:active{transform:scale(.97)}
 .toast{position:fixed;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 40px);left:50%;transform:translateX(-50%) translateY(8px);background:var(--navy);color:var(--paper);padding:11px 18px;border-radius:var(--r-full);font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:88%;text-align:center;box-shadow:var(--shadow);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -670,6 +677,7 @@ function blank() {
     learned: {},
     smsInbox: [],
     smsMap: {cards: {}, senders: {}},
+    clipSkip: [],
     groups: [],
     amanah: [],
     debts: [],
@@ -699,6 +707,7 @@ function normalizeData(x) {
   x.transactions = x.transactions.filter(t => t && typeof t === 'object' && Number.isFinite(Number(t.amount)));
   x.learned = (x.learned && typeof x.learned === 'object' && !Array.isArray(x.learned)) ? x.learned : {};
   if (!Array.isArray(x.smsInbox)) x.smsInbox = [];
+  if (!Array.isArray(x.clipSkip)) x.clipSkip = [];
   if (!x.smsMap || typeof x.smsMap !== 'object') x.smsMap = {cards: {}, senders: {}};
   x.smsMap.cards = (x.smsMap.cards && typeof x.smsMap.cards === 'object') ? x.smsMap.cards : {};
   x.smsMap.senders = (x.smsMap.senders && typeof x.smsMap.senders === 'object') ? x.smsMap.senders : {};
@@ -3202,6 +3211,84 @@ function smsIngest(raw, sender, opts) {
   if (!quiet) render();
   return {ok: true, rec: rec, confident: rec.status === 'filed'};
 }
+let clipState = null;
+let clipArmed = false;
+let clipLast = 0;
+let clipAutoDone = false;
+function clipBankLike(raw) {
+  const t = arDigits(String(raw || '')).replace(/\s+/g, ' ').trim();
+  if (t.length < 12 || t.length > 700) return null;
+  const p = parseSms(t);
+  if (!(p.amount > 0)) return null;
+  const hint = /(بنك|كارت|بطاق|محفظ|رصيد|خصم|ايداع|إيداع|شراء|سحب|تحويل|دفع|فودافون|اتصالات|إتصالات|اورنج|انستا|إنستا|ميزه|ميزة|فيزا|ماستر|visa|master|card|debit|credit|purchase|withdraw|deposit|balance|account|transaction)/i.test(t);
+  if (!hint && !p.last4 && !p.bank) return null;
+  return p;
+}
+function clipRemove() { const el = document.getElementById('clipBar'); if (el) el.remove(); }
+function clipRender() {
+  clipRemove();
+  if (!clipState) return;
+  const s = clipState;
+  const kind = s.p.type === 'income' ? 'دخل' : 'مصروف';
+  const amt = s.p.amount != null ? money(s.p.amount) + ' ج.م' : '—';
+  const acc = s.label || 'اختار الحساب';
+  const el = document.createElement('div');
+  el.className = 'clipbar'; el.id = 'clipBar';
+  el.innerHTML = `<div class="cbt"><span class="cbh">فيه رسالة في الكليب بورد — أسجلها؟</span><span class="cbs">${esc(kind)} ${amt} · ${esc(acc)}</span></div>
+  <button class="cbgo" onclick="clipSave()">سجّل</button>
+  <button class="cbx" onclick="clipDismiss()" aria-label="تجاهل">×</button>`;
+  document.body.appendChild(el);
+}
+async function clipCheck(manual) {
+  if (!state.unlocked) return;
+  if (!navigator.clipboard || !navigator.clipboard.readText) { if (manual) toast('المتصفح مش بيسمح بقراءة الكليب بورد'); return; }
+  let raw = '';
+  try { raw = await navigator.clipboard.readText(); }
+  catch (e) {
+    clipArmed = true;
+    if (manual) toast('اسمح باللصق من الكليب بورد');
+    return;
+  }
+  clipArmed = false;
+  raw = String(raw || '').trim();
+  const p = raw ? clipBankLike(raw) : null;
+  if (!p) { if (manual) toast('مفيش رسالة بنك في الكليب بورد'); return; }
+  const h = smsHash(raw);
+  if ((data.smsInbox || []).some(r => r.hash === h) || (data.clipSkip || []).indexOf(h) >= 0) { if (manual) toast('الرسالة دي اتسجلت قبل كده'); return; }
+  const w = smsResolveAccount(p);
+  clipState = {hash: h, raw: raw, p: p, wid: w ? w.id : '', label: w ? accountLabel(w) : ''};
+  clipRender();
+}
+function clipSave() {
+  const s = clipState; if (!s) return;
+  clipState = null; clipRemove();
+  const r = smsIngest(s.raw, s.p.sender || '', {quiet: true});
+  if (!r.ok) { toast(r.reason === 'dup' ? 'الرسالة دي اتسجلت قبل كده' : 'مش قادر أسجل الرسالة'); render(); return; }
+  render();
+  if (r.confident) toast('اتسجلت من الرسالة: ' + money(r.rec.amount) + ' ج.م');
+  else smsReview(r.rec.id);
+}
+function clipDismiss() {
+  const s = clipState; clipState = null; clipRemove();
+  if (s) { data.clipSkip = (data.clipSkip || []).concat(s.hash).slice(-40); save(); }
+}
+function clipForeground() {
+  if (!state.unlocked) return;
+  if (document.getElementById('clipBar')) return;
+  if (!clipAutoDone) { clipAutoDone = true; clipLast = Date.now(); clipCheck(false); return; }
+  if (Date.now() - clipLast < 60000) { clipArmed = true; return; }
+  clipLast = Date.now();
+  clipArmed = true;
+}
+function clipTapTry() {
+  if (!clipArmed || !state.unlocked) return;
+  clipArmed = false;
+  clipLast = Date.now();
+  clipCheck(false);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(clipForeground, 500); });
+window.addEventListener('focus', () => setTimeout(clipForeground, 700));
+document.addEventListener('pointerdown', clipTapTry, true);
 function smsUndo(id) {
   const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
   if (!rec) return;
@@ -3312,13 +3399,14 @@ function viewSms() {
   <div class="panel">
     <div class="field" style="margin-top:0"><label>الصق رسالة</label><textarea id="smsPaste" placeholder="مثال: بنك مصر: تم خصم مبلغ 250.00 جنيه من كارت ينتهي بـ 4321. الرصيد المتاح 4,500.00 جنيه"></textarea></div>
     <button class="btn" style="width:100%;margin-top:10px;background:#c9a45c;color:#101b2c" onclick="smsPasteGo()">اقرأ وسجّل</button>
+    <button class="btn line" style="width:100%;margin-top:8px" onclick="clipCheck(true)">هات الرسالة من الكليب بورد</button>
   </div>
   ${unbound.length ? `<div class="sec"><h2>اربط كارت</h2></div>
   <div class="panel">${unbound.map(l4 => `<button class="qrow sm" onclick="smsBind('${esc(l4)}')">
     <span class="qt"><b>••${esc(l4)}</b><small style="display:block;color:var(--muted);font-size:11.5px">لسه مش مربوط بحساب</small></span><span class="qchev">‹</span></button>`).join('')}</div>` : ''}
   <div class="sec"><h2>من الرسايل</h2><span class="subtle">${filed.length} مسجلة${review.length ? ' · ' + review.length + ' للمراجعة' : ''}</span></div>
   <div class="panel">${rows || '<div class="empty"><b>مفيش رسايل لسه</b>لما توصلك رسالة من البنك، الصقها فوق أو ابعت الاختصار.</div>'}</div>
-  <div class="note mt16"><b>إزاي تخلّيها لوحدها:</b> اعمل اختصار في تطبيق «الاختصارات» بيفتح التطبيق ومعاه نص الرسالة، وشغّله من «الأتمتة» على أي رسالة جاية. التفاصيل في الرسالة اللي بعتهالك.</div>`;
+  <div class="note mt16"><b>إزاي تخلّيها لوحدها:</b> اعمل اختصار في تطبيق «الاختصارات» بينسخ نص الرسالة على الكليب بورد ويفتح التطبيق، وشغّله من «الأتمتة» على أي رسالة جاية — التطبيق هيسألك «أسجلها؟» أول ما تفتحه.</div>`;
 }
 function readSms() {
   const raw = document.getElementById('smsText').value;

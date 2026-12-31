@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>فلوسي | Folosi</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
 <meta name="apple-mobile-web-app-title" content="فلوسي">
 <meta name="description" content="فلوسي — محافظك ودخلك ومصاريفك في مكان واحد، على جهازك.">
 <style>
@@ -720,7 +720,7 @@ input,select,textarea{font-size:16px}
   <div class="sp-in">
     <div class="sp-mark">
       <span class="sp-halo" aria-hidden="true"></span>
-      <img class="mk" src="icon-512.png" alt="">
+      <img class="mk" src="icon-512.png?v=3" alt="">
     </div>
     <div class="sp-hi" id="spHi"></div>
     <div class="sp-name" id="spName"></div>
@@ -759,7 +759,7 @@ input,select,textarea{font-size:16px}
    فلوسي — simple build
    ============================================================ */
 const APP_VERSION = '2.2.8';
-const APP_BUILD = '2026-12-31.3';
+const APP_BUILD = '2026-12-31.4';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.2.8', d: '2026-12-31', items: [
@@ -1364,7 +1364,7 @@ async function toggleBio() {
 }
 
 /* ---------------- auth screen ---------------- */
-const MARK_SVG = '<img class="mk" src="icon-192.png" alt="">';
+const MARK_SVG = '<img class="mk" src="icon-192.png?v=3" alt="">';
 let authMode = 'picker';
 function renderAuth(mode) {
   const auth = document.getElementById('auth');

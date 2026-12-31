@@ -478,6 +478,30 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .clipbar .cbgo:active,.clipbar .cbx:active{transform:scale(.97)}
 .toast{position:fixed;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 40px);left:50%;transform:translateX(-50%) translateY(8px);background:var(--navy);color:var(--paper);padding:11px 18px;border-radius:var(--r-full);font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:88%;text-align:center;box-shadow:var(--shadow);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- one centred dialog for every message ---------- */
+.dlgw{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(16,27,44,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.dlgw.show{display:flex;animation:dlgIn .16s ease-out both}
+@keyframes dlgIn{from{opacity:0}to{opacity:1}}
+.dlgc{width:100%;max-width:326px;background:var(--paper);border-radius:24px;padding:24px 20px 14px;box-shadow:0 26px 60px rgba(16,27,44,.26);text-align:center;animation:dlgPop .2s cubic-bezier(.22,.61,.36,1) both}
+@keyframes dlgPop{from{transform:translateY(10px) scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.dlgi{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;margin:0 auto 13px;background:var(--surface);color:var(--navy)}
+.dlgi svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dlgw[data-kind="warn"] .dlgi{background:#fdf4e4;color:#9a6a12}
+.dlgw[data-kind="err"] .dlgi{background:#fdecef;color:#c8102e}
+.dlgw[data-kind="ok"] .dlgi{background:#e9f5ee;color:#0f7a45}
+.dlgw[data-kind="ask"] .dlgi{background:#fdecef;color:#c8102e}
+.dlgt{display:block;font-size:17.5px;font-weight:800;color:var(--ink);margin:0 0 7px;line-height:1.4}
+.dlgm{margin:0 auto 18px;color:#5f6875;font-size:13.5px;line-height:1.85;max-width:282px}
+.dlgm:empty{display:none}
+.dlgb{display:flex;flex-direction:column;gap:8px}
+.dlgb button{width:100%;padding:13px 14px;border-radius:14px;font-size:14.5px;font-weight:800;border:0;font-family:inherit;transition:transform .14s ease,opacity .14s ease}
+.dlgb button:active{transform:scale(.985);opacity:.92}
+.dlgb button:focus{outline:none}
+.dlgb button:focus-visible{outline:2px solid rgba(16,27,44,.3);outline-offset:2px}
+.dlgb .p{background:var(--navy);color:var(--paper)}
+.dlgb .s{background:var(--surface);color:#5f6875}
+.dlgb .d{background:#c8102e;color:#fff}
+html.dlgopen{overflow:hidden}
 
 /* ---------- splash ---------- */
 .splash{--sp:2800ms;position:fixed;inset:0;z-index:200;display:block;min-height:100vh;min-height:100dvh;background:var(--navy);overflow:hidden;opacity:1;
@@ -619,6 +643,7 @@ input,select,textarea{font-size:16px}
 
 <div class="backdrop" id="backdrop" onclick="backdropClose(event)"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<div class="dlgw" id="dlgw" data-kind="info" aria-hidden="true"><div class="dlgc" role="dialog" aria-modal="true"><div class="dlgi" id="dlgi"></div><b class="dlgt" id="dlgt"></b><p class="dlgm" id="dlgm"></p><div class="dlgb" id="dlgb"></div></div></div>
 <script>
 /* ============================================================
    فلوسي — simple build
@@ -627,8 +652,11 @@ const APP_VERSION = '2.2.1';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.2.1', d: '2026-12-31', items: [
-    'الشبكة والنوع بيظهروا على الكارت وعلى الشريط اللي تحته حتى لو المحفظة من غير بنك.',
-    'اختيار محفظة زي فودافون كاش من قايمة البنوك بقى بيملا الاسم من غير أي غلط.'
+    'كل رسالة بقت بوب أب في نص الشاشة: تحذير أو خطأ أو قرار مستني منك، ومش بتقفل لوحدها.',
+    'التحذير فيه «كمّل» و«إلغاء»، والخطأ فيه «تمام» و«حاول تاني» لو ينفع، والحذف فيه «احذف» أحمر و«إلغاء».',
+    'الحذف والمسح والاسترجاع بيسألوا في نفس البوب أب بدل نافذة المتصفح.',
+    'التأكيدات السريعة (تم الحفظ، تم الحذف) فضلت خفيفة زي ما هي.',
+    'الشبكة والنوع بيظهروا على الكارت وعلى الشريط اللي تحته حتى لو المحفظة من غير بنك.'
   ]},
   {v: '2.2.0', d: '2026-12-31', items: [
     'إضافة المصروف بقت بشكل واحد: تكتب الجملة، والتطبيق يفهم المبلغ والتصنيف لوحده.',
@@ -777,7 +805,7 @@ const state = {tab:'home', sub:null, hidden:false, month:new Date(), sms:null, u
 function save() {
   if (!accounts.current) return;
   try { localStorage.setItem(DATA_KEY(accounts.current), JSON.stringify(data)); }
-  catch (e) { toast('المتصفح مش بيسمح بحفظ البيانات'); return; }
+  catch (e) { dlgErr('المتصفح مش بيسمح بحفظ البيانات'); return; }
   const u = currentUser();
   if (u) {
     u.name = data.settings.name || u.name;
@@ -857,6 +885,67 @@ function toast(msg) {
   t.textContent = msg; t.classList.add('show');
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
 }
+/* ---------- one dialog for every message ----------
+   dialog({kind,title,msg,okLabel,cancelLabel,altLabel}) -> Promise
+   kinds: info · ok · warn (كمّل/إلغاء) · err (تمام [+ حاول تاني]) · ask (احذف/إلغاء)
+   النجاح السريع بيفضل توست صغير؛ أي تحذير أو خطأ أو قرار بيطلع بوب أب في النص. */
+const DLG_ICON = {
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.4"/><path d="M12 7.6h.01"/>',
+  ok:   '<circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/>',
+  warn: '<path d="M12 4.4 21 19.4H3z"/><path d="M12 9.8v4.3"/><path d="M12 16.8h.01"/>',
+  err:  '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6"/><path d="M14.8 9.2l-5.6 5.6"/>',
+  ask:  '<path d="M4.6 7.5h14.8"/><path d="M9.5 7.5V5.7h5v1.8"/><path d="M6.6 7.5l.9 11.1h9l.9-11.1"/><path d="M10.2 11v4"/><path d="M13.8 11v4"/>'
+};
+const DLG_TITLE = {info:'ملاحظة', ok:'تم', warn:'خد بالك', err:'محتاج تعديل', ask:'متأكد؟'};
+let DLG_WAIT = null;
+function dlgClose(val) {
+  const w = document.getElementById('dlgw');
+  if (!w || !w.classList.contains('show')) return;
+  w.classList.remove('show');
+  w.setAttribute('aria-hidden', 'true');
+  document.documentElement.classList.remove('dlgopen');
+  const r = DLG_WAIT; DLG_WAIT = null;
+  if (r) r(val);
+}
+function dialog(o) {
+  o = o || {};
+  const kind = o.kind || 'info';
+  const w = document.getElementById('dlgw');
+  if (!w) return Promise.resolve(false);
+  if (DLG_WAIT) { const prev = DLG_WAIT; DLG_WAIT = null; prev(false); }
+  w.dataset.kind = kind;
+  document.getElementById('dlgi').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (DLG_ICON[kind] || DLG_ICON.info) + '</svg>';
+  document.getElementById('dlgt').textContent = o.title || DLG_TITLE[kind] || 'ملاحظة';
+  document.getElementById('dlgm').textContent = o.msg || '';
+  const box = document.getElementById('dlgb'); box.innerHTML = '';
+  let main = null;
+  const add = (label, cls, val) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.textContent = label;
+    b.onclick = () => dlgClose(val);
+    box.appendChild(b); return b;
+  };
+  if (kind === 'warn' || kind === 'ask') {
+    add(o.cancelLabel || 'إلغاء', 's', false);
+    main = add(o.okLabel || (kind === 'ask' ? 'احذف' : 'كمّل'), kind === 'ask' ? 'd' : 'p', true);
+  } else {
+    if (o.altLabel) add(o.altLabel, 's', 'alt');
+    main = add(o.okLabel || 'تمام', 'p', true);
+  }
+  w.classList.add('show'); w.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('dlgopen');
+  return new Promise(res => { DLG_WAIT = res; });
+}
+function dlgErr(msg, o)  { return dialog(Object.assign({kind:'err', msg:msg}, o || {})); }
+function dlgInfo(msg, o) { return dialog(Object.assign({kind:'info', msg:msg}, o || {})); }
+function dlgWarn(msg, o) { return dialog(Object.assign({kind:'warn', msg:msg}, o || {})); }
+function dlgAsk(o)       { return dialog(Object.assign({kind:'ask'}, o || {})); }
+document.addEventListener('keydown', e => {
+  const w = document.getElementById('dlgw');
+  if (!w || !w.classList.contains('show')) return;
+  if (e.key === 'Escape') { e.preventDefault(); dlgClose(false); }
+  else if (e.key === 'Enter') { e.preventDefault(); const b = document.querySelector('#dlgb .p, #dlgb .d'); if (b) b.click(); }
+});
 function walletById(id) { return data.wallets.find(w => w.id === id); }
 function catById(id) { return data.categories.find(c => c.id === id); }
 function firstWalletId() { return data.wallets.length ? data.wallets[0].id : ''; }
@@ -1039,11 +1128,11 @@ async function toggleBio() {
     save(); render(); toast('اتقفل الدخول بـ Face ID');
     return;
   }
-  if (!bioSupported()) { toast('Face ID مش متاح على المتصفح ده'); return; }
+  if (!bioSupported()) { dlgErr('Face ID مش متاح على المتصفح ده'); return; }
   try {
     await bioRegister();
     render(); toast('تم تفعيل Face ID');
-  } catch (e) { toast(bioErrMsg(e)); }
+  } catch (e) { dlgErr(bioErrMsg(e)); }
 }
 
 /* ---------------- auth screen ---------------- */
@@ -1154,8 +1243,8 @@ function renderAuth(mode) {
     e.preventDefault();
     const err = document.getElementById('auErr');
     const pass = document.getElementById('auPass').value;
-    if (!pass) { err.textContent = 'اكتب كلمة السر'; return; }
-    if (!(await verifyPass(pass, data.settings.passHash))) { err.textContent = 'كلمة السر غلط، جرب تاني'; return; }
+    if (!pass) { err.textContent = ''; dlgErr('اكتب كلمة السر', {title:'الدخول'}); return; }
+    if (!(await verifyPass(pass, data.settings.passHash))) { err.textContent = ''; dlgErr('كلمة السر غلط، جرب تاني', {title:'الدخول', altLabel:'حاول تاني'}); return; }
     await upgradePass(pass);
     unlock();
   };
@@ -1191,10 +1280,10 @@ function signOut() {
   data = blank();
   renderAuth('picker');
 }
-function forgotPass() {
+async function forgotPass() {
   const u = currentUser();
-  if (!confirm('نسيت كلمة السر؟ مفيش استرجاع ليها. مسح الحساب معناه إن بياناته كلها هتتمسح. تكمل؟')) return;
-  if (!confirm('تأكيد أخير: مسح الحساب وكل العمليات والبداية من جديد؟')) return;
+  if (!(await dlgAsk({title:'نسيت كلمة السر؟', msg:'مفيش استرجاع لكلمة السر. مسح الحساب معناه إن بياناته كلها هتتمسح.', okLabel:'امسح الحساب'}))) return;
+  if (!(await dlgAsk({title:'تأكيد أخير', msg:'مسح الحساب وكل العمليات والبداية من جديد؟', okLabel:'امسح' }))) return;
   if (u) {
     accounts.users = accounts.users.filter(x => x.id !== u.id);
     try { localStorage.removeItem(DATA_KEY(u.id)); } catch (e) {}
@@ -1721,7 +1810,7 @@ function qaFastType(v) {
   const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(ok);
   const b = document.getElementById('vsBtn'); if (b) b.disabled = !(Number(QA.amount) > 0 && QA.wi >= 0);
 }
-function qaFastSave() { const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt); if (!(Number(QA.amount) > 0)) { toast('اكتب المبلغ'); return; } if (QA.wi < 0) { QA.pick = true; qaFastRender(); toast('اختار الحساب الأول'); return; } qaSave(); }
+function qaFastSave() { const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt); if (!(Number(QA.amount) > 0)) { dlgErr('اكتب المبلغ'); return; } if (QA.wi < 0) { QA.pick = true; qaFastRender(); dlgErr('اختار الحساب الأول'); return; } qaSave(); }
 function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; QA.pick = false; QA.wi = -1; qaFastRender(); }
 function quickAdd4() {
   const w = data.wallets[QA.wi] || data.wallets[0];
@@ -1895,7 +1984,7 @@ function smsFromLink() {
   const from = q.get('from') || '';
   const run = () => {
     const r = smsIngest(sms, from);
-    if (!r.ok) { if (r.reason === 'dup') toast('الرسالة دي اتسجلت قبل كده'); return; }
+    if (!r.ok) { if (r.reason === 'dup') dlgErr('الرسالة دي اتسجلت قبل كده'); return; }
     if (r.confident) toast('اتسجلت من الرسالة: ' + money(r.rec.amount) + ' ج.م');
     else smsReview(r.rec.id);
   };
@@ -1966,7 +2055,7 @@ function qaRender() {
 }
 function qaType(t) { QA.type = t; qaRender(); }
 function qaCat(id) { QA.cat = (QA.cat === id ? '' : id); qaRender(); }
-function qaNextWallet() { if (data.wallets.length < 2) { toast('محتاج محفظتين'); return; } QA.wi = (QA.wi + 1) % data.wallets.length; if (QA.wi === QA.ti) QA.ti = (QA.ti + 1) % data.wallets.length; qaRender(); }
+function qaNextWallet() { if (data.wallets.length < 2) { dlgErr('محتاج محفظتين'); return; } QA.wi = (QA.wi + 1) % data.wallets.length; if (QA.wi === QA.ti) QA.ti = (QA.ti + 1) % data.wallets.length; qaRender(); }
 function qaKey(k) {
   if (k === '.') { if (QA.amount.indexOf('.') >= 0) return; if (!QA.amount) QA.amount = '0'; }
   if (QA.amount.length > 9) return;
@@ -1983,20 +2072,20 @@ function qaRefresh() {
 }
 function qaSave() {
   const amount = Number(QA.amount);
-  if (QA.wi < 0) { toast('اختار الحساب'); return; }
+  if (QA.wi < 0) { dlgErr('اختار الحساب'); return; }
   const w = data.wallets[QA.wi];
-  if (!w) { toast('ضيف محفظة الأول'); return; }
+  if (!w) { dlgErr('ضيف محفظة الأول'); return; }
   if (QA.type === 'expense' && !QA.cat && QA.catName) { const _c = ensureCat(QA.catName); if (_c) QA.cat = _c.id; }
   try { qaLearn(); } catch (e) {}
-  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ'); return; }
   if (QA.type === 'transfer') {
     const w2 = data.wallets.filter((x, i) => i !== QA.wi)[QA.ti] || data.wallets.filter((x, i) => i !== QA.wi)[0];
-    if (!w2) { toast('محتاج محفظتين'); return; }
-    if (w.balance < amount && w.type !== 'credit') { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
+    if (!w2) { dlgErr('محتاج محفظتين'); return; }
+    if (w.balance < amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
     w.balance -= amount; w2.balance += amount;
     addTx({type: 'transfer', amount: amount, walletId: w.id, note: 'تحويل إلى ' + w2.name, category: ''});
   } else {
-    if (QA.type === 'expense' && w.balance < amount && w.type !== 'credit') { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
+    if (QA.type === 'expense' && w.balance < amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
     w.balance += QA.type === 'income' ? amount : -amount;
     addTx({type: QA.type, amount: amount, walletId: w.id, note: QA.name || (QA.type === 'income' ? 'دخل' : 'مصروف'), category: QA.type === 'expense' ? QA.cat : ''});
   }
@@ -2293,17 +2382,17 @@ function voiceEntry() {
   const el = document.getElementById('qin');
   const mic = document.querySelector('.qline .mic');
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast('الصوت مش متاح في المتصفح ده — اكتبها وأنا أسجلها'); if (el) el.focus(); return; }
+  if (!SR) { dlgErr('الصوت مش متاح في المتصفح ده — اكتبها وأنا أسجلها'); if (el) el.focus(); return; }
   if (state.rec) { try { state.rec.stop(); } catch (e) {} state.rec = null; if (mic) mic.classList.remove('on'); return; }
   let r;
-  try { r = new SR(); } catch (e) { toast('الصوت مش متاح هنا'); return; }
+  try { r = new SR(); } catch (e) { dlgErr('الصوت مش متاح هنا'); return; }
   r.lang = 'ar-EG'; r.interimResults = false; r.maxAlternatives = 1;
   r.onresult = e => { const t = ((e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '').trim(); if (el) el.value = t; if (t) runQuick(); };
-  r.onerror = () => toast('ماسمعتهاش — جرّب تاني أو اكتبها');
+  r.onerror = () => dlgErr('ماسمعتهاش — جرّب تاني أو اكتبها');
   r.onend = () => { state.rec = null; if (mic) mic.classList.remove('on'); };
   state.rec = r;
   try { r.start(); if (mic) mic.classList.add('on'); toast('اتكلم…'); }
-  catch (e) { state.rec = null; toast('الصوت مش متاح هنا'); }
+  catch (e) { state.rec = null; dlgErr('الصوت مش متاح هنا'); }
 }
 
 /* ---------------- sheet plumbing ---------------- */
@@ -2349,7 +2438,7 @@ function closeSheet() {
 function backdropClose(e) { if (e.target.id === 'backdrop') closeSheet(); }
 /* ---------------- transactions ---------------- */
 function openTransaction(type, walletId, pre) {
-  if (!data.wallets.length) { toast('ضيف محفظة الأول'); return; }
+  if (!data.wallets.length) { dlgErr('ضيف محفظة الأول'); return; }
   const opts = '<option value="">اختار الحساب</option>' + data.wallets.map(w => `<option value="${w.id}" ${w.id === (walletId || '') ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
   const cats = data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
   openSheet(`<h3>${type === 'income' ? 'إضافة دخل' : 'إضافة مصروف'}</h3>
@@ -2367,10 +2456,10 @@ function saveTransaction(type) {
   const note = document.getElementById('txNote').value.trim();
   const catEl = document.getElementById('txCat');
   const category = catEl ? catEl.value : '';
-  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
-  if (!w) { toast('اختار الحساب اللي دفعت منه'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
+  if (!w) { dlgErr('اختار الحساب اللي دفعت منه'); return; }
   const isCredit = w.type === 'credit';
-  if (type === 'expense' && !isCredit && w.balance < amount) { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
+  if (type === 'expense' && !isCredit && w.balance < amount) { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance += type === 'income' ? amount : -amount;
   addTx({type, amount, walletId: w.id, note: note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? category : ''});
   save(); closeSheet(); render(); toast('تم تسجيل العملية');
@@ -2435,8 +2524,8 @@ function saveWallet() {
   const last4 = document.getElementById('wfLast4').value.replace(/\D/g, '').slice(0, 4);
   const exp = document.getElementById('wfExp').value.trim();
   const holder = document.getElementById('wfHolder').value.trim();
-  if (!name) { toast('اكتب اسم المحفظة'); return; }
-  if (!Number.isFinite(balance) || (balance < 0 && state.selType !== 'credit')) { toast('الرصيد ميقدرش يكون سالب في محفظة Debit'); return; }
+  if (!name) { dlgErr('اكتب اسم المحفظة'); return; }
+  if (!Number.isFinite(balance) || (balance < 0 && state.selType !== 'credit')) { dlgErr('الرصيد ميقدرش يكون سالب في محفظة Debit'); return; }
   if (state.editId) {
     const w = walletById(state.editId);
     Object.assign(w, {name, balance, last4, exp, holder, bank: state.selBank, scheme: state.selScheme, type: state.selType});
@@ -2446,10 +2535,10 @@ function saveWallet() {
   const wasEdit = !!state.editId;
   save(); closeSheet(); render(); toast(wasEdit ? 'تم تعديل المحفظة' : 'تمت إضافة المحفظة');
 }
-function deleteWallet(id) {
+async function deleteWallet(id) {
   const w = walletById(id);
   if (!w) return;
-  if (!confirm('حذف محفظة «' + w.name + '»؟ العمليات القديمة هتفضل في السجل.')) return;
+  if (!(await dlgAsk({title:'حذف المحفظة', msg:'«' + w.name + '» هتتشال. العمليات القديمة هتفضل في السجل.', okLabel:'احذف'}))) return;
   data.wallets = data.wallets.filter(x => x.id !== id);
   data.obligations.forEach(o => { if (o.walletId === id) o.walletId = ''; });
   data.groups.forEach(g => { if (g.walletId === id) g.walletId = ''; });
@@ -2458,7 +2547,7 @@ function deleteWallet(id) {
 
 /* ---------------- wallet picker ---------------- */
 function askWallet(title, hint, cb) {
-  if (!data.wallets.length) { toast('ضيف محفظة الأول'); return; }
+  if (!data.wallets.length) { dlgErr('ضيف محفظة الأول'); return; }
   state.pendingWallet = cb;
   openSheet(`<h3>${esc(title)}</h3><p class="shsub">${esc(hint || 'اختار المحفظة')}</p>
   <div class="menu">${data.wallets.map(w => `<button onclick="pickWalletFor('${w.id}')">
@@ -2520,7 +2609,7 @@ function renderMemberRows() {
 }
 function addMemberRow() { state.members.push({id: uid(), name: '', me: false}); renderMemberRows(); }
 function removeMemberRow(id) {
-  if (state.members.length <= 2) { toast('الجمعية محتاجة عضوين على الأقل'); return; }
+  if (state.members.length <= 2) { dlgErr('الجمعية محتاجة عضوين على الأقل'); return; }
   const wasMe = state.members.find(m => m.id === id).me;
   state.members = state.members.filter(m => m.id !== id);
   if (wasMe && state.members.length) state.members[0].me = true;
@@ -2532,9 +2621,9 @@ function saveGroup() {
   const amount = Number(document.getElementById('gfAmount').value);
   const walletId = document.getElementById('gfWallet').value;
   const members = state.members.map(m => ({id: m.id, name: (m.name || '').trim(), me: !!m.me})).filter(m => m.name);
-  if (!name) { toast('اكتب اسم الجمعية'); return; }
-  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
-  if (members.length < 2) { toast('لازم عضوين على الأقل بأسماء'); return; }
+  if (!name) { dlgErr('اكتب اسم الجمعية'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
+  if (members.length < 2) { dlgErr('لازم عضوين على الأقل بأسماء'); return; }
   if (!members.some(m => m.me)) members[0].me = true;
   const rounds = members.map(() => ({paid: {}, got: false, tx: {}}));
   data.groups.push({id: uid(), name, amount, walletId, members, rounds, created: new Date().toISOString()});
@@ -2587,8 +2676,8 @@ function togglePaid(gid, mid) {
   } else {
     if (m.me) {
       const w = walletById(g.walletId) || data.wallets[0];
-      if (!w) { toast('ضيف محفظة الأول'); return; }
-      if (w.balance < g.amount && w.type !== 'credit') { toast('الرصيد في ' + w.name + ' مش كفاية لدفعة الجمعية'); return; }
+      if (!w) { dlgErr('ضيف محفظة الأول'); return; }
+      if (w.balance < g.amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية لدفعة الجمعية'); return; }
       w.balance -= g.amount;
       const tx = addTx({type:'expense', amount: g.amount, walletId: w.id, note: 'جمعية: ' + g.name, category:'', src:'group'});
       round.tx[mid] = tx.id;
@@ -2605,7 +2694,7 @@ function receiveRound(gid) {
   const pot = g.amount * g.members.length;
   if (turn.me) {
     const w = walletById(g.walletId) || data.wallets[0];
-    if (!w) { toast('ضيف محفظة الأول'); return; }
+    if (!w) { dlgErr('ضيف محفظة الأول'); return; }
     w.balance += pot;
     addTx({type:'income', amount: pot, walletId: w.id, note: 'استلام جمعية: ' + g.name, category:'', src:'group'});
   }
@@ -2613,9 +2702,9 @@ function receiveRound(gid) {
   save(); closeSheet(); render();
   toast(turn.me ? 'استلمت ' + money(pot) + ' ج.م' : 'اتسجل استلام ' + turn.name);
 }
-function deleteGroup(id) {
+async function deleteGroup(id) {
   const g = data.groups.find(x => x.id === id);
-  if (!confirm('حذف جمعية «' + g.name + '»؟')) return;
+  if (!(await dlgAsk({title:'حذف الجمعية', msg:'«' + g.name + '» هتتشال بكل دوراتها.', okLabel:'احذف'}))) return;
   data.groups = data.groups.filter(x => x.id !== id);
   save(); closeSheet(); render(); toast('تم الحذف');
 }
@@ -2673,11 +2762,11 @@ function saveAmanah(dir) {
   const person = document.getElementById('amPerson').value.trim();
   const amount = Number(document.getElementById('amAmount').value);
   const note = document.getElementById('amNote').value.trim();
-  if (!person) { toast('اكتب اسم الشخص'); return; }
-  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
+  if (!person) { dlgErr('اكتب اسم الشخص'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
   if (dir === 'held') {
     const w = walletById(document.getElementById('amWallet').value);
-    if (!w) { toast('اختار محفظة'); return; }
+    if (!w) { dlgErr('اختار محفظة'); return; }
     w.balance += amount;
     addTx({type:'income', amount, walletId: w.id, note: 'أمانة من ' + person, category:'', src:'amanah'});
   }
@@ -2691,7 +2780,7 @@ function settleAmanah(id) {
     const w = walletById(wid);
     if (!w) return;
     if (a.dir === 'held') {
-      if (w.balance < a.amount && w.type !== 'credit') { toast('الرصيد مش كفاية'); return; }
+      if (w.balance < a.amount && w.type !== 'credit') { dlgErr('الرصيد مش كفاية'); return; }
       w.balance -= a.amount;
       addTx({type:'expense', amount: a.amount, walletId: w.id, note: 'رد أمانة لـ ' + a.person, category:'', src:'amanah'});
     } else {
@@ -2713,8 +2802,8 @@ function saveDebt(dir) {
   const person = document.getElementById('dbPerson').value.trim();
   const amount = Number(document.getElementById('dbAmount').value);
   const note = document.getElementById('dbNote').value.trim();
-  if (!person) { toast('اكتب اسم الشخص'); return; }
-  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
+  if (!person) { dlgErr('اكتب اسم الشخص'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
   data.debts.unshift({id: uid(), dir, person, amount, note, date: new Date().toISOString(), settled: false});
   save(); closeSheet(); render(); toast('تم الحفظ');
 }
@@ -2725,7 +2814,7 @@ function settleDebt(id) {
     const w = walletById(wid);
     if (!w) return;
     if (d.dir === 'owe') {
-      if (w.balance < d.amount && w.type !== 'credit') { toast('الرصيد مش كفاية'); return; }
+      if (w.balance < d.amount && w.type !== 'credit') { dlgErr('الرصيد مش كفاية'); return; }
       w.balance -= d.amount;
       addTx({type:'expense', amount: d.amount, walletId: w.id, note: 'سداد دين لـ ' + d.person, category:'', src:'debt'});
     } else {
@@ -2860,8 +2949,8 @@ function saveObligation(id) {
   const day = Math.min(31, Math.max(1, Number(document.getElementById('obDay').value) || 1));
   const category = document.getElementById('obCat').value;
   const walletId = document.getElementById('obWallet').value;
-  if (!name) { toast('اكتب الاسم'); return; }
-  if (!Number.isFinite(amount) || amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
+  if (!name) { dlgErr('اكتب الاسم'); return; }
+  if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
   if (id) {
     const o = data.obligations.find(x => x.id === id);
     Object.assign(o, {name, amount, day, category, walletId});
@@ -2870,9 +2959,9 @@ function saveObligation(id) {
   }
   save(); closeSheet(); render(); toast('تم الحفظ');
 }
-function deleteObligation(id) {
+async function deleteObligation(id) {
   const o = data.obligations.find(x => x.id === id);
-  if (!confirm('حذف التزام «' + o.name + '»؟')) return;
+  if (!(await dlgAsk({title:'حذف الالتزام', msg:'«' + o.name + '» هيتشال.', okLabel:'احذف'}))) return;
   data.obligations = data.obligations.filter(x => x.id !== id);
   save(); closeSheet(); render(); toast('تم الحذف');
 }
@@ -2893,9 +2982,9 @@ function payObligation(id) {
   }
   const w0 = walletById(o.walletId);
   const w = w0 || data.wallets[0];
-  if (!w) { toast('ضيف محفظة الأول'); return; }
-  if (!w0) toast('المحفظة اتشالت — هنسجل على ' + w.name);
-  if (w.balance < o.amount && w.type !== 'credit') { toast('الرصيد في ' + w.name + ' مش كفاية'); return; }
+  if (!w) { dlgErr('ضيف محفظة الأول'); return; }
+  if (!w0) dlgWarn('المحفظة اتشالت — هنسجل على ' + w.name, {title:'المحفظة اتشالت', okLabel:'تمام', cancelLabel:'تمام'});
+  if (w.balance < o.amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance -= o.amount;
   const tx = addTx({type:'expense', amount: o.amount, walletId: w.id, note: o.name, category: o.category || '', src:'obligation'});
   o.paid[mk] = tx.id;
@@ -2933,16 +3022,17 @@ function saveAsset(id) {
   const value = Number(document.getElementById('asValue').value);
   const kind = document.getElementById('asKind').value;
   const note = document.getElementById('asNote').value.trim();
-  if (!name) { toast('اكتب الاسم'); return; }
-  if (!Number.isFinite(value) || value < 0) { toast('اكتب القيمة'); return; }
+  if (!name) { dlgErr('اكتب الاسم'); return; }
+  if (!Number.isFinite(value) || value < 0) { dlgErr('اكتب القيمة'); return; }
   if (!Array.isArray(data.assets)) data.assets = [];
   if (id) { Object.assign(data.assets.find(x => x.id === id), {name, value, kind, note}); }
   else { data.assets.push({id: uid(), name, value, kind, note}); }
   save(); closeSheet(); render(); toast('تم الحفظ');
 }
-function deleteAsset(id) {
+async function deleteAsset(id) {
   const a = (data.assets || []).find(x => x.id === id);
-  if (!a || !confirm('حذف «' + a.name + '»؟')) return;
+  if (!a) return;
+  if (!(await dlgAsk({title:'حذف الأصل', msg:'«' + a.name + '» هيتشال من الأصول.', okLabel:'احذف'}))) return;
   data.assets = data.assets.filter(x => x.id !== id);
   save(); closeSheet(); render(); toast('تم الحذف');
 }
@@ -2970,15 +3060,15 @@ function viewCategories() {
 function addCategory() {
   const el = document.getElementById('newCat');
   const name = el.value.trim();
-  if (!name) { toast('اكتب اسم الفئة'); return; }
-  if (data.categories.some(c => c.name === name)) { toast('الفئة موجودة'); return; }
+  if (!name) { dlgErr('اكتب اسم الفئة'); return; }
+  if (data.categories.some(c => c.name === name)) { dlgErr('الفئة موجودة'); return; }
   data.categories.push({id: uid(), name});
   save(); render(); toast('تمت إضافة الفئة');
 }
-function deleteCategory(id) {
+async function deleteCategory(id) {
   const c = catById(id);
   if (!c) return;
-  if (!confirm('حذف فئة «' + c.name + '»؟')) return;
+  if (!(await dlgAsk({title:'حذف الفئة', msg:'«' + c.name + '» هتتشال، والعمليات اللي عليها هتفضل من غير فئة.', okLabel:'احذف'}))) return;
   data.categories = data.categories.filter(x => x.id !== id);
   data.transactions.forEach(t => { if (t.category === id) t.category = ''; });
   data.obligations.forEach(o => { if (o.category === id) o.category = ''; });
@@ -3033,8 +3123,8 @@ function saveName() {
 async function changePass() {
   const oldP = document.getElementById('stOld').value;
   const newP = document.getElementById('stNew').value;
-  if (newP.length < 4) { toast('كلمة السر الجديدة ٤ حروف على الأقل'); return; }
-  if (!(await verifyPass(oldP, data.settings.passHash))) { toast('كلمة السر الحالية غلط'); return; }
+  if (newP.length < 4) { dlgErr('كلمة السر الجديدة ٤ حروف على الأقل'); return; }
+  if (!(await verifyPass(oldP, data.settings.passHash))) { dlgErr('كلمة السر الحالية غلط'); return; }
   data.settings.passHash = await hashPass(newP);
   save(); toast('تم تغيير كلمة السر');
 }
@@ -3049,7 +3139,7 @@ function exportData() {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
     toast('اتنزلت النسخة الاحتياطية');
-  } catch (e) { toast('التنزيل مش متاح هنا'); }
+  } catch (e) { dlgErr('التنزيل مش متاح هنا'); }
 }
 function importData() {
   const inp = document.createElement('input');
@@ -3058,12 +3148,12 @@ function importData() {
     const f = inp.files && inp.files[0];
     if (!f) return;
     const r = new FileReader();
-    r.onload = () => {
+    r.onload = async () => {
       let obj = null;
-      try { obj = JSON.parse(String(r.result)); } catch (e) { toast('الملف مش مقروء'); return; }
+      try { obj = JSON.parse(String(r.result)); } catch (e) { dlgErr('الملف مش مقروء'); return; }
       const d = obj && obj.data ? obj.data : obj;
-      if (!d || !Array.isArray(d.wallets) || !Array.isArray(d.transactions)) { toast('الملف مش نسخة فلوسي'); return; }
-      if (!confirm('استرجاع النسخة دي؟ بياناتك الحالية هتتبدل باللي في الملف.')) return;
+      if (!d || !Array.isArray(d.wallets) || !Array.isArray(d.transactions)) { dlgErr('الملف مش نسخة فلوسي'); return; }
+      if (!(await dlgAsk({title:'استرجاع النسخة', msg:'بياناتك الحالية هتتبدل باللي في الملف.', okLabel:'استرجع'}))) return;
       const nm = data.settings.name, hh = data.settings.passHash, bb = data.settings.bioId;
       data = normalizeData(d);
       data.settings.name = data.settings.name || nm || '';
@@ -3074,9 +3164,9 @@ function importData() {
   };
   inp.click();
 }
-function resetAll() {
-  if (!confirm('مسح كل بيانات الحساب ده؟ المحافظ والعمليات والجمعيات والأمانة هتتمسح.')) return;
-  if (!confirm('تأكيد أخير: مفيش رجوع بعد المسح.')) return;
+async function resetAll() {
+  if (!(await dlgAsk({title:'مسح كل البيانات', msg:'المحافظ والعمليات والجمعيات والأمانة هتتمسح.', okLabel:'امسح'}))) return;
+  if (!(await dlgAsk({title:'تأكيد أخير', msg:'مفيش رجوع بعد المسح.', okLabel:'امسح كل حاجة'}))) return;
   const u = currentUser();
   data = blank();
   data.settings.name = u ? (u.name || '') : '';
@@ -3251,7 +3341,7 @@ function smsIngest(raw, sender, opts) {
   const hash = smsHash(text);
   data.smsInbox = data.smsInbox || [];
   const seen = data.smsInbox.filter(x => x.hash === hash)[0];
-  if (seen) { if (!quiet) toast('الرسالة دي اتسجلت قبل كده'); return {ok: false, reason: 'dup', rec: seen}; }
+  if (seen) { if (!quiet) dlgErr('الرسالة دي اتسجلت قبل كده'); return {ok: false, reason: 'dup', rec: seen}; }
   const p = parseSms(text);
   p.senderKey = smsSenderKey(sender || p.sender || '');
   const w = smsResolveAccount(p);
@@ -3299,20 +3389,20 @@ function clipRender() {
 }
 async function clipCheck(manual) {
   if (!state.unlocked) return;
-  if (!navigator.clipboard || !navigator.clipboard.readText) { if (manual) toast('المتصفح مش بيسمح بقراءة الكليب بورد'); return; }
+  if (!navigator.clipboard || !navigator.clipboard.readText) { if (manual) dlgErr('المتصفح مش بيسمح بقراءة الكليب بورد'); return; }
   let raw = '';
   try { raw = await navigator.clipboard.readText(); }
   catch (e) {
     clipArmed = true;
-    if (manual) toast('اسمح باللصق من الكليب بورد');
+    if (manual) dlgErr('اسمح باللصق من الكليب بورد');
     return;
   }
   clipArmed = false;
   raw = String(raw || '').trim();
   const p = raw ? clipBankLike(raw) : null;
-  if (!p) { if (manual) toast('مفيش رسالة بنك في الكليب بورد'); return; }
+  if (!p) { if (manual) dlgErr('مفيش رسالة بنك في الكليب بورد'); return; }
   const h = smsHash(raw);
-  if ((data.smsInbox || []).some(r => r.hash === h) || (data.clipSkip || []).indexOf(h) >= 0) { if (manual) toast('الرسالة دي اتسجلت قبل كده'); return; }
+  if ((data.smsInbox || []).some(r => r.hash === h) || (data.clipSkip || []).indexOf(h) >= 0) { if (manual) dlgErr('الرسالة دي اتسجلت قبل كده'); return; }
   const w = smsResolveAccount(p);
   clipState = {hash: h, raw: raw, p: p, wid: w ? w.id : '', label: w ? accountLabel(w) : ''};
   clipRender();
@@ -3321,7 +3411,7 @@ function clipSave() {
   const s = clipState; if (!s) return;
   clipState = null; clipRemove();
   const r = smsIngest(s.raw, s.p.sender || '', {quiet: true});
-  if (!r.ok) { toast(r.reason === 'dup' ? 'الرسالة دي اتسجلت قبل كده' : 'مش قادر أسجل الرسالة'); render(); return; }
+  if (!r.ok) { dlgErr(r.reason === 'dup' ? 'الرسالة دي اتسجلت قبل كده' : 'مش قادر أسجل الرسالة'); render(); return; }
   render();
   if (r.confident) toast('اتسجلت من الرسالة: ' + money(r.rec.amount) + ' ج.م');
   else smsReview(r.rec.id);
@@ -3402,15 +3492,15 @@ function smsConfirm(id) {
   const amount = Number((document.getElementById('smsRwAmount') || {}).value);
   const note = ((document.getElementById('smsRwNote') || {}).value || '').trim();
   const wid = ((document.getElementById('smsRwWallet') || {}).value || '');
-  if (!(amount > 0)) { toast('اكتب المبلغ'); return; }
-  if (!walletById(wid)) { toast('اختار الحساب'); return; }
-  if (!smsFile(rec, amount, note, wid)) { toast('مش عارف أسجلها'); return; }
+  if (!(amount > 0)) { dlgErr('اكتب المبلغ'); return; }
+  if (!walletById(wid)) { dlgErr('اختار الحساب'); return; }
+  if (!smsFile(rec, amount, note, wid)) { dlgErr('مش عارف أسجلها'); return; }
   closeSheet(); toast('اتسجلت من الرسالة');
 }
 function smsPasteGo() {
   const el = document.getElementById('smsPaste');
   const raw = el ? el.value : '';
-  if (!raw.trim()) { toast('الصق الرسالة الأول'); return; }
+  if (!raw.trim()) { dlgErr('الصق الرسالة الأول'); return; }
   const r = smsIngest(raw);
   if (!r.ok) return;
   if (el) el.value = '';
@@ -3425,7 +3515,7 @@ function smsBind(last4) {
 }
 function smsBindSave(last4) {
   const wid = (document.getElementById('smsBindW') || {}).value;
-  if (!walletById(wid)) { toast('اختار حساب'); return; }
+  if (!walletById(wid)) { dlgErr('اختار حساب'); return; }
   data.smsMap = data.smsMap || {cards: {}, senders: {}};
   data.smsMap.cards[last4] = wid;
   const w = walletById(wid);
@@ -3468,11 +3558,11 @@ function viewSms() {
 }
 function readSms() {
   const raw = document.getElementById('smsText').value;
-  if (!raw.trim()) { toast('الصق الرسالة الأول'); return; }
+  if (!raw.trim()) { dlgErr('الصق الرسالة الأول'); return; }
   const p = parseSms(raw);
   const matched = matchWallet(p);
   const w = matched || data.wallets[0];
-  if (!w) { toast('ضيف محفظة الأول'); return; }
+  if (!w) { dlgErr('ضيف محفظة الأول'); return; }
   state.sms = p;
   state.smsType = p.type || 'expense';
   const opts = data.wallets.map(x => `<option value="${x.id}" ${x.id === w.id ? 'selected' : ''}>${esc(x.name)}${x.last4 ? ' · ' + x.last4 : ''}</option>`).join('');
@@ -3513,8 +3603,8 @@ function applySms() {
   const w = walletById(document.getElementById('smsWallet').value);
   const amountEl = document.getElementById('smsAmount');
   const amount = amountEl.value === '' ? null : Number(amountEl.value);
-  if (!w) { toast('اختار محفظة'); return; }
-  if (p.balance == null && (!Number.isFinite(amount) || amount <= 0)) { toast('اكتب المبلغ'); return; }
+  if (!w) { dlgErr('اختار محفظة'); return; }
+  if (p.balance == null && (!Number.isFinite(amount) || amount <= 0)) { dlgErr('اكتب المبلغ'); return; }
   const before = w.balance;
   if (p.balance != null) w.balance = p.balance;
   else w.balance = before + (state.smsType === 'income' ? amount : -amount);

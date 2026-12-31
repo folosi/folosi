@@ -23,7 +23,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{margin:0;padding:0;background:var(--navy);}
-body{margin:0;padding:0;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 55% at 50% -8%,#fdf9f0 0%,rgba(253,249,240,0) 62%),radial-gradient(90% 40% at 50% 108%,#fbf6ec 0%,rgba(251,246,236,0) 60%),var(--paper);background-attachment:fixed,fixed,scroll;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0;min-height:100vh;min-height:100dvh;background:repeating-linear-gradient(135deg,rgba(201,164,92,.028) 0 1px,rgba(201,164,92,0) 1px 11px),radial-gradient(120% 55% at 50% -8%,#fdf9f0 0%,rgba(253,249,240,0) 62%),radial-gradient(90% 40% at 50% 108%,#fbf6ec 0%,rgba(251,246,236,0) 60%),var(--paper);background-attachment:fixed,fixed,fixed,scroll;}
 html.splashing,html.splashing body{overflow:hidden;overscroll-behavior:none;background:var(--navy)}
 /* no visible scrollbars anywhere; scrolling still works */
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}
@@ -167,7 +168,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .cpill:active{transform:scale(.97)}
 .msg.a b{font-weight:800}
 .chatin{display:flex;gap:7px;align-items:center;margin-top:6px}
-.chatin input{flex:1;padding:12px 14px;border-radius:var(--r-full);background:var(--surface);border:0;outline:none;font-size:14px;color:var(--ink)}
+.chatin input{flex:1;padding:12px 14px;border-radius:var(--r-full);background:var(--surface);border:0;outline:none;font-size:16px;color:var(--ink)}
 .chatin button{width:42px;height:42px;border-radius:var(--r-full);background:var(--navy);color:var(--paper);display:grid;place-items:center;flex:0 0 auto}
 .chatin button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ---- quick-add sheet skins (idea 3) ---- */
@@ -386,19 +387,83 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .face.nb.dk .fb-scheme,.face.nb.dk .typemark{color:#1b1a16}
 .face.nb.dk .schememark.sm-mc b{color:#1b1a16}
 .face.nb.dk .schememark.sm-mc i{color:rgba(27,26,22,.55)}
-/* الكاش = جيب جلد، مش كارت */
-.face.pkt{background:linear-gradient(158deg,#1d2b45 0%,#131f34 48%,#0a1322 100%)}
-.face.pkt .pktflap{position:absolute;left:0;right:0;top:0;height:27%;background:linear-gradient(180deg,#24334f,#16233a);border-bottom-left-radius:50% 66%;border-bottom-right-radius:50% 66%;box-shadow:0 7px 15px rgba(0,0,0,.28)}
-.face.pkt .pktstitch{position:absolute;inset:3.2% 3.2%;border:2px dashed rgba(243,234,214,.24);border-radius:16px}
-.face.pkt .pktstud{position:absolute;left:50%;top:23.4%;width:4.4%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#f8f1e0,#cdc1a6 58%,#8b8070);box-shadow:0 2px 5px rgba(0,0,0,.4)}
-.face.pkt .pktname{position:absolute;left:6%;top:7.2%;z-index:2;direction:rtl;text-align:left;color:#f7f0e0;max-width:62%}
-.face.pkt .pktname b{display:block;font-size:4.8cqw;font-weight:800;line-height:1.2}
-.face.pkt .pktname i{display:block;font-style:normal;font-size:2cqw;font-weight:700;letter-spacing:.16em;opacity:.6;margin-top:.6cqw;direction:ltr}
-.face.pkt .fb-bal{bottom:25%;left:0;right:0;text-align:center;direction:ltr}
-.face.pkt .fb-bal .lb{color:rgba(247,240,224,.6);font-size:3.2cqw}
-.face.pkt .fb-bal .amt{color:#faf4e6;font-size:8.6cqw;text-shadow:0 1px 5px rgba(0,0,0,.35)}
-.face.pkt .fb-bal .amt i{color:#faf4e6;opacity:.72}
-.face.pkt .folosi{position:absolute;right:6%;bottom:6.5%;font-size:2.4cqw;letter-spacing:.24em;font-weight:800;text-transform:uppercase;color:rgba(247,240,224,.4)}
+/* الكاش: أربع أشكال، مفيش كارت ومفيش شبكة ولا نوع */
+.face.pkt{overflow:hidden}
+.face.pkt .pktname{position:absolute;left:6%;bottom:6%;z-index:4;direction:rtl;text-align:left;max-width:60%;display:flex;align-items:baseline;gap:1.6cqw}
+.face.pkt .pktname b{font-size:4.4cqw;font-weight:800;line-height:1;color:var(--pki,#f7f0e0)}
+.face.pkt .pktname i{font-style:normal;font-size:2cqw;font-weight:700;letter-spacing:.16em;direction:ltr;color:var(--pki,#f7f0e0);opacity:.55}
+.face.pkt .fb-bal{bottom:21%;left:0;right:0;text-align:center;direction:ltr}
+.face.pkt .fb-bal .lb{font-size:3.2cqw;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.4cqw;color:var(--pki,#f7f0e0);opacity:.6}
+.face.pkt .fb-bal .amt{font-size:8.6cqw;font-weight:750;line-height:1.05;text-shadow:none;color:var(--pki,#faf4e6)}
+.face.pkt .fb-bal .amt i{font-size:4.2cqw;font-style:normal;opacity:.72;margin-left:1.2cqw}
+.face.pkt .folosi{position:absolute;right:6%;bottom:6%;font-size:2.4cqw;letter-spacing:.24em;font-weight:800;text-transform:uppercase;color:var(--pki,#f7f0e0);opacity:.42}
+
+/* 1. ظرف بجلاب مقلوب وخياطة */
+.face.pk-env{--pkb1:#1b2842;--pkb2:#0c1524;--pkf:#18263c;background:linear-gradient(158deg,var(--pkb1),var(--pkb2))}
+.face.pk-env .envart{position:absolute;inset:0;width:100%;height:100%}
+.face.pk-env .envstitch{position:absolute;inset:2.8% 2.6%;border:2px dashed rgba(243,234,214,.18);border-radius:14px}
+.face.pk-env .pktname{color:#f7f0e0}
+.face.pk-env .fb-bal{bottom:15%}
+.face.pk-env .fb-bal .lb{color:rgba(247,240,224,.58)}
+.face.pk-env .fb-bal .amt{color:#faf4e6}
+.face.pk-env .folosi{color:rgba(247,240,224,.4)}
+
+/* 2. رزمة فلوس ببند ورقي */
+.face.pk-bnd{--pkb1:#1d2b45;--pkb2:#0d1726;background:linear-gradient(158deg,var(--pkb1),var(--pkb2))}
+.face.pk-bnd .bndnote{position:absolute;left:7%;right:7%;top:24%;bottom:26%;border-radius:12px;transform:rotate(-1.2deg);
+  background:linear-gradient(160deg,#f7eed8,#e6d4ae 58%,#d8c298);
+  box-shadow:0 4px 0 #ccb68d,0 8px 0 #ddcaa2,0 12px 0 #c5af87,0 16px 0 #d6c49c,0 20px 0 #bda87f,0 24px 22px rgba(0,0,0,.32)}
+.face.pk-bnd .bndband{position:absolute;left:12%;top:21%;height:60%;width:7.5%;transform:rotate(-1.2deg);border-radius:3px;
+  background:linear-gradient(90deg,#fdf9ef,#efe5cf);box-shadow:0 0 0 1px rgba(120,100,70,.22),0 3px 10px rgba(0,0,0,.2);z-index:3}
+.face.pk-bnd .bndseal{position:absolute;left:12.5%;top:46%;width:6.5%;aspect-ratio:1;border-radius:50%;transform:rotate(-1.2deg);
+  background:radial-gradient(circle at 36% 30%,#f3dc9f,#c9a45c 60%,#9a7a3c);z-index:4;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.face.pk-bnd .pktname{color:#f7f0e0}
+.face.pk-bnd .fb-bal{top:37%;bottom:auto;left:16%;right:4%}
+.face.pk-bnd .fb-bal .lb{color:rgba(58,44,24,.55)}
+.face.pk-bnd .fb-bal .amt{color:#3b2d19}
+.face.pk-bnd .fb-bal .amt i{color:#3b2d19;opacity:.6}
+.face.pk-bnd .folosi{color:rgba(247,240,224,.4)}
+
+/* 3. محفظة جلد بخياطة ومشبك */
+.face.pk-lth{--pkb1:#6f573b;--pkb2:#4b3927;--pkb3:#32251a;background:linear-gradient(150deg,var(--pkb1),var(--pkb2) 58%,var(--pkb3))}
+.face.pk-lth .lthflap{position:absolute;left:0;right:0;top:0;height:35%;background:linear-gradient(180deg,var(--pkf),var(--pkb2));border-bottom-left-radius:50% 62%;border-bottom-right-radius:50% 62%;box-shadow:0 7px 15px rgba(0,0,0,.32)}
+.face.pk-lth .lthfold{position:absolute;left:0;right:0;top:62%;height:2px;background:rgba(0,0,0,.22);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.face.pk-lth .lthstitch{position:absolute;inset:3.6% 3.2%;border:2px dashed rgba(228,199,142,.42);border-radius:14px}
+.face.pk-lth .lthclasp{position:absolute;left:50%;top:29%;width:9%;height:13%;transform:translateX(-50%);border-radius:6px;z-index:3;
+  background:linear-gradient(150deg,#f4dda4,#c9a45c 55%,#94743a);box-shadow:0 3px 8px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.face.pk-lth .pktname{color:#f8eeda}
+.face.pk-lth .fb-bal .lb{color:rgba(248,238,218,.6)}
+.face.pk-lth .fb-bal .amt{color:#fcf5e6}
+.face.pk-lth .folosi{color:rgba(248,238,218,.45)}
+
+/* 4. جيب قماش بعملة طالعة */
+.face.pk-fab{--pkb1:#354860;--pkb2:#22303f;background:var(--pkb2)}
+.face.pk-fab .fabweave{position:absolute;inset:0;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,rgba(255,255,255,0) 2px 5px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 2px,rgba(0,0,0,0) 2px 5px),
+  linear-gradient(160deg,var(--pkb1),var(--pkb2) 62%,var(--pkb2))}
+.face.pk-fab .fabtop{position:absolute;left:-2%;right:-2%;top:-6%;height:33%;background:linear-gradient(180deg,var(--pkb1),var(--pkb2));border-bottom-left-radius:50% 70%;border-bottom-right-radius:50% 70%;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.face.pk-fab .fabstitch{position:absolute;inset:3.6% 3.2%;border:2px dashed rgba(243,234,214,.22);border-radius:14px}
+.face.pk-fab .fabcoin{position:absolute;right:13%;top:11%;width:13.5%;aspect-ratio:1;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 36% 30%,#f9e6b4,#dcb96f 55%,#a8863f);
+  box-shadow:0 4px 10px rgba(0,0,0,.38),inset 0 0 0 2px rgba(255,255,255,.28),inset 0 0 0 6px rgba(150,120,60,.22)}
+.face.pk-fab .pktname{color:#f4eee0}
+.face.pk-fab .fb-bal .lb{color:rgba(244,238,224,.6)}
+.face.pk-fab .fb-bal .amt{color:#fbf6ea}
+.face.pk-fab .folosi{color:rgba(244,238,224,.4)}
+/* الدهب: كارت دهب مش كارت بنك */
+.face.gld{background:linear-gradient(152deg,#f7e4a8 0%,#e8c775 44%,#d0aa52 100%)}
+.face.gld .gldsheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,.18) 62%,rgba(255,255,255,0) 80%)}
+.face.gld .gldline{position:absolute;left:0;right:0;top:0;height:2.6%;background:#a8802e}
+.face.gld .gldname{position:absolute;left:5%;top:8%;z-index:2;direction:rtl;text-align:left;color:#4a3612;max-width:64%}
+.face.gld .gldname b{display:block;font-size:4.5cqw;font-weight:800;line-height:1.2}
+.face.gld .gldname i{display:block;font-style:normal;font-size:2cqw;font-weight:700;letter-spacing:.15em;opacity:.55;margin-top:.7cqw;direction:ltr}
+.face.gld .fb-bal{bottom:calc(var(--fb-bottom,6%) + 19%);left:5%;right:5%;text-align:left;direction:ltr}
+.face.gld .fb-bal .lb{color:#4a3612;opacity:.6}
+.face.gld .fb-bal .amt{color:#3f2f10;text-shadow:none}
+.face.gld .fb-bal .amt i{color:#3f2f10;opacity:.7}
+.face.gld .gldsub{position:absolute;left:5%;bottom:calc(var(--fb-bottom,6%) + 9%);font-size:3.6cqw;color:#4a3612;opacity:.72;direction:rtl}
+.face.gld .folosi{position:absolute;right:5%;bottom:6%;font-size:2.4cqw;letter-spacing:.24em;font-weight:800;text-transform:uppercase;color:#4a3612;opacity:.45}
 .face.plain{background:var(--navy)}
 .face.plain .ring{position:absolute;width:70%;aspect-ratio:1;border-radius:var(--r-full);border:1px solid rgba(255,255,255,0.12);left:-18%;top:-30%;}
 .face.plain .brandmark{position:absolute;top:7%;left:5%;font-size:3.6cqw;letter-spacing:.34em;color:var(--paper);opacity:.85}
@@ -413,6 +478,29 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .wtools{display:flex;gap:6px;margin-top:8px}
 .wtools button{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-inner);padding:7px 4px;font-size:11.5px;color:var(--muted);}
 .wtools button.danger{color:var(--ink)}
+/* ترتيب المحافظ */
+.reorderbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-inner);padding:11px 13px;margin:12px 0 14px;box-shadow:var(--shadow)}
+.reorderbar b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.reorderbar button{background:var(--navy);color:#fff;border:0;border-radius:var(--r-full);padding:7px 16px;font-size:12.5px;font-weight:700}
+.wallets-grid.sorting .witem{outline:1.5px dashed rgba(16,27,44,.13);outline-offset:6px;border-radius:calc(var(--r-card) + 6px)}
+.wtools .rstep{flex:0 0 44px;font-size:13px;color:var(--ink);background:var(--paper)}
+.wtools .rstep:disabled{opacity:.3}
+.wtools .rgrip{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-inner);padding:8px 6px;font-size:11.5px;color:var(--muted);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.wtools .rgrip span{font-size:14px;letter-spacing:.06em}
+.witem.dragging{opacity:.86;transform:scale(.985);box-shadow:0 16px 32px rgba(16,27,44,.18);transition:none}
+.witem.dragging .rgrip{cursor:grabbing}
+.addbtn.ghost{border-style:solid;border-color:var(--line);color:var(--ink);margin-top:8px}
+.goldbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border-radius:var(--r-inner);padding:11px 13px;margin-bottom:12px}
+.goldbar b{display:block;font-size:14px}
+.goldbar small{font-size:11px;color:var(--muted)}
+.weye{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--surface);border:0;display:grid;place-items:center;color:var(--muted);padding:0}
+.weye svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.addbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.swatches{display:flex;gap:7px;flex-wrap:wrap;padding:2px 0}
+.swatch{width:30px;height:30px;border-radius:50%;border:0;padding:0;position:relative;background:transparent;box-shadow:inset 0 0 0 1px rgba(16,27,44,.14)}
+.swatch i{position:absolute;inset:3px;border-radius:50%;display:block}
+.swatch i.auto{background:linear-gradient(135deg,#101b2c 0 50%,#c9a45c 50% 100%)}
+.swatch.on{box-shadow:inset 0 0 0 1px rgba(16,27,44,.14),0 0 0 2px var(--paper),0 0 0 3.5px var(--navy)}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip .witem{flex:0 0 80%}
@@ -462,16 +550,17 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{border:1px solid var(--line);background:var(--paper);border-radius:var(--r-full);padding:8px 12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:var(--r-full);padding:8px 12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
 .chip.on{background:var(--navy);border-color:var(--navy);color:var(--paper);font-weight:700}
 .chip.on.gold{background:var(--navy);border-color:var(--navy);color:var(--paper);}
 .chip .x{font-size:13px;opacity:.55;padding:0 1px}
 
 /* ---------- sheets ---------- */
-.backdrop{position:fixed;inset:0;background:rgba(16,27,44,0.66);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0 0 var(--kb,0px)}
+.backdrop{position:fixed;inset:0;height:100dvh;background:rgba(16,27,44,0.66);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0 0 var(--kb,0px);overscroll-behavior:contain}
 .backdrop.show{display:flex}
-.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:var(--r-card) var(--r-card) 0 0;max-height:calc(92dvh - var(--kb,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:up .22s ease-out;scroll-padding-top:10px}
+.sheet{background:var(--paper);width:100%;max-width:520px;border-radius:var(--r-card) var(--r-card) 0 0;max-height:calc(100dvh - env(safe-area-inset-top) - 14px - var(--kb,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:up .22s ease-out;scroll-padding-top:14px;scroll-padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.reckey{direction:ltr;text-align:center;font-size:23px;font-weight:800;letter-spacing:2px;color:var(--navy);background:#fdf8ee;border:1px solid rgba(201,164,92,.38);border-radius:16px;padding:16px 10px;margin:6px 0 12px;font-family:ui-monospace,Menlo,monospace}
 .sheet .grab{width:38px;height:4px;border-radius:var(--r-full);background:var(--line);margin:6px auto 14px}
 .sheet h3{margin:0 0 4px;font-size:18px}
 .sheet .shsub{margin:0 0 14px;color:var(--muted);font-size:12.5px}
@@ -647,8 +736,8 @@ input,select,textarea{font-size:16px}
         <div class="tacts"><button class="tbtn" onclick="go('more')" aria-label="أكتر"><svg viewBox="0 0 24 24"><path d="M5.4 12h.01M12 12h.01M18.6 12h.01"/></svg></button></div>
       </div>
       <form class="qline" onsubmit="event.preventDefault();runQuick();">
-        <button class="go" type="submit" aria-label="سجّل"><svg viewBox="0 0 24 24"><path d="M19.5 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
-        <input id="qin" autocomplete="off" placeholder="اسأل: رصيدي كام؟ أو سجّل ٥٠ قهوة">
+        <button class="go" type="submit" aria-label="اسأل بنكك"><svg viewBox="0 0 24 24"><path d="M19.5 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+        <input id="qin" autocomplete="off" placeholder="اسأل بنكك: رصيدي كام؟">
         <button class="mic" type="button" onclick="voiceEntry()" aria-label="بالصوت"><svg viewBox="0 0 24 24"><rect x="9.2" y="3" width="5.6" height="10" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8V21"/></svg></button>
       </form>
     </div>
@@ -665,9 +754,30 @@ input,select,textarea{font-size:16px}
 /* ============================================================
    فلوسي — simple build
    ============================================================ */
-const APP_VERSION = '2.2.3';
+const APP_VERSION = '2.2.8';
+const APP_BUILD = '2026-12-31.1';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
+  {v: '2.2.8', d: '2026-12-31', items: [
+    'المساعد اسمه بقى «بنكك» — في العنوان، وفي أول رسالة، وفي شريط السؤال.',
+    'الشيتات بقت بحجمها الطبيعي على الآيفون: مفيش زوم لما تدوس على خانة، والمحتوى بيسكرول فوق الكيبورد، ومفيش حاجة بتغيب تحت شريط الحالة.',
+    'الخلفية البيضاء بقى فيها خطوط دهبية رفيعة جداً، بالعافية تتشاف.',
+    'نسيت كلمة السر؟ بقى فيه كود استرجاع بيظهر مرة واحدة وقت إنشاء الحساب: بيه تفتح حسابك وتعمل كلمة سر جديدة وكل بياناتك زي ما هي.',
+    'تغيير كلمة السر مش بيمسح أي حاجة، والمسح بقى خطوة لوحدها بتأكيد واضح.'
+  ]},
+  {v: '2.2.7', d: '2026-12-31', items: [
+    'محفظة دهب: كل قطعة باسمها ووزنها وعيارها وصنعتها، والقيمة بسعر السوق المصري.',
+    'سعر الدهب بيتحدث لوحده من الإنترنت، وفيه آخر تحديث، وتقدر تكتبه بنفسك.',
+    'Face ID: لو الجهاز أو المتصفح مش بيدعمه، التطبيق بيقولها بوضوح بدل زرار مش شغال.'
+  ]},
+  {v: '2.2.6', d: '2026-12-31', items: [
+    'تقدر تختار لون لكل محفظة من تعديل المحفظة، والكاش كمان.',
+    'الدخل بقى ليه نوع: مرتب، شغل حر، بيع حاجة، هدية، تاني — والتقرير بيفصل الدخل بنوعه.',
+    'تقدر تخفي أي محفظة بزر العين، ومش بتتحسب في الإجمالي، وترجعها من «المخفية».'
+  ]},
+  {v: '2.2.5', d: '2026-12-31', items: [
+    'تقدر ترتب المحافظ بنفسك: زرار «ترتيب المحافظ»، اسحب المحفظة من المقبض أو استخدم ▲▼، والترتيب بيتحفظ.'
+  ]},
   {v: '2.2.3', d: '2026-12-31', items: [
     'الكاش بقى جيب جلد مش كارت: مفيش شبكة ولا نوع ولا رقم ولا انتهاء.',
     'محافظ الخدمات (فودافون كاش وأورنج وانستاباي) بقت من غير شبكة ونوع برضه.',
@@ -739,6 +849,67 @@ const SERVICES = {
   instapay: {name: 'انستاباي',    short: 'انستاباي', en: 'InstaPay',     c1: '#5b2d8e', c2: '#3a1a60', tint: '#f3edf9', g: 'I'}
 };
 const SCHEMES = {visa:'Visa', mastercard:'Mastercard', meeza:'Meeza', none:'بدون'};
+/* ألوان يختارها لنفسه لكل محفظة */
+const WCOLORS = {
+  '':       {name:'افتراضي', c1:'',        c2:'',        tint:'',        ink:''},
+  navy:     {name:'كحلي',   c1:'#1b2842', c2:'#0c1524', tint:'#eceef1', ink:'#101b2c'},
+  black:    {name:'أسود',   c1:'#1c1c1e', c2:'#0a0a0b', tint:'#efeff1', ink:'#141416'},
+  graphite: {name:'رمادي',  c1:'#3f464c', c2:'#2a3035', tint:'#eef0f1', ink:'#2a3035'},
+  brown:    {name:'بني',    c1:'#6f573b', c2:'#4b3927', tint:'#f4ede4', ink:'#4b3927'},
+  green:    {name:'أخضر',   c1:'#0f7a45', c2:'#0a5b33', tint:'#e9f5ee', ink:'#0a5b33'},
+  maroon:   {name:'نبيتي',  c1:'#8a1c2b', c2:'#5f111c', tint:'#fbecee', ink:'#6d1420'},
+  denim:    {name:'جينز',   c1:'#33546f', c2:'#1f3749', tint:'#eaf1f6', ink:'#22405a'},
+  cream:    {name:'كريمي',  c1:'#d8c49a', c2:'#bda87c', tint:'#faf6ec', ink:'#6b5b3e', dark:true, light:true}
+};
+function defaultIncomeTypes() {
+  return [{id:'inc_salary', name:'مرتب'}, {id:'inc_free', name:'شغل حر'}, {id:'inc_sell', name:'بيع حاجة'},
+          {id:'inc_gift', name:'هدية'}, {id:'inc_other', name:'تاني'}];
+}
+const GOLD_XAU = 'https://api.gold-api.com/price/XAU';
+const GOLD_FX = 'https://open.er-api.com/v6/latest/USD';
+const OZ_G = 31.1034768;
+function isGold(w) { return !!w && w.type === 'gold'; }
+function goldPerGram(k) { const p24 = (data.gold && data.gold.egp24) || 0; return p24 * (Number(k) || 21) / 24; }
+function goldTotals(w) {
+  const items = (w && w.items) || [];
+  let grams = 0, value = 0;
+  items.forEach(it => {
+    const g = Number(it.grams) || 0;
+    grams += g;
+    value += g * goldPerGram(it.karat) + (Number(it.making) || 0);
+  });
+  return {grams: grams, value: value, count: items.length};
+}
+function walletBalance(w) { return isGold(w) ? goldTotals(w).value : (Number(w && w.balance) || 0); }
+function moneyWallets() { return data.wallets.filter(w => !isGold(w)); }
+function fmtG(n) { return Number(n || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+function goldAgeHours() { const at = data.gold && data.gold.at; if (!at) return 1e9; return (Date.now() - new Date(at).getTime()) / 36e5; }
+function goldStamp() {
+  const at = data.gold && data.gold.at;
+  if (!at) return 'لسه محتاج سعر';
+  const d = new Date(at);
+  const t = d.toLocaleString('en-GB', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+  return 'آخر تحديث ' + t + (data.gold.manual ? ' · سعر يدوي' : '');
+}
+async function refreshGoldPrice() {
+  const r1 = await fetch(GOLD_XAU, {cache: 'no-store'});
+  const j1 = await r1.json();
+  const oz = Number(j1 && j1.price);
+  const r2 = await fetch(GOLD_FX, {cache: 'no-store'});
+  const j2 = await r2.json();
+  const fx = Number(j2 && j2.rates && j2.rates.EGP);
+  if (!(oz > 0) || !(fx > 0)) throw new Error('bad price');
+  data.gold = {egp24: oz / OZ_G * fx, at: new Date().toISOString(), manual: false};
+  save(); render();
+  return data.gold;
+}
+async function maybeRefreshGold() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (!data.wallets.some(isGold)) return;
+  if (goldAgeHours() < 6) return;
+  try { await refreshGoldPrice(); } catch (e) {}
+}
+function incomeTypeById(id) { return (data.incomeTypes || []).filter(t => t.id === id)[0] || null; }
 /* الشبكة والنوع بيتعرضوا على أي محفظة، سواء مختار لها بنك أو «كاش / بدون بنك». */
 function walletMeta(w) {
   const svc = !!(w && w.bank && !BANKS[w.bank] && SERVICES[w.bank]);
@@ -778,6 +949,8 @@ function blank() {
       {id:uid(), name:'أكل'}, {id:uid(), name:'بنزين'}, {id:uid(), name:'إيجار'},
       {id:uid(), name:'فواتير'}, {id:uid(), name:'مواصلات'}
     ],
+    incomeTypes: defaultIncomeTypes(),
+    gold: {egp24: 0, at: '', manual: false},
     transactions: [],
     learned: {},
     smsInbox: [],
@@ -801,13 +974,19 @@ function currentUser() { return accounts.users.filter(u => u.id === accounts.cur
 function normalizeData(x) {
   const base = blank();
   x.settings = Object.assign({}, base.settings, x.settings || {});
-  ['categories','groups','amanah','debts','obligations','assets'].forEach(k => { if (!Array.isArray(x[k])) x[k] = []; });
+  ['categories','groups','amanah','debts','obligations','assets','incomeTypes'].forEach(k => { if (!Array.isArray(x[k])) x[k] = []; });
+  if (!x.incomeTypes.length) x.incomeTypes = defaultIncomeTypes();
+  if (!x.gold || typeof x.gold !== 'object') x.gold = {egp24: 0, at: '', manual: false};
+  x.gold.egp24 = Number(x.gold.egp24) || 0;
+  x.wallets.forEach(w => { if (w.type === 'gold' && !Array.isArray(w.items)) w.items = []; });
   x.wallets = x.wallets.filter(w => w && typeof w === 'object');
   x.wallets.forEach(w => {
     w.id = w.id || uid();
     w.bank = w.bank || ''; w.scheme = w.scheme || 'none'; w.type = w.type || 'debit';
     w.last4 = w.last4 || ''; w.exp = w.exp || ''; w.holder = w.holder || '';
     w.balance = Number(w.balance) || 0;
+    w.color = WCOLORS[w.color] ? w.color : '';
+    w.hidden = !!w.hidden;
   });
   x.transactions = x.transactions.filter(t => t && typeof t === 'object' && Number.isFinite(Number(t.amount)));
   x.learned = (x.learned && typeof x.learned === 'object' && !Array.isArray(x.learned)) ? x.learned : {};
@@ -831,6 +1010,7 @@ const state = {tab:'home', sub:null, hidden:false, month:new Date(), sms:null, u
 
 function save() {
   if (!accounts.current) return;
+  try { data = normalizeData(data); } catch (e) {}
   try { localStorage.setItem(DATA_KEY(accounts.current), JSON.stringify(data)); }
   catch (e) { dlgErr('المتصفح مش بيسمح بحفظ البيانات'); return; }
   const u = currentUser();
@@ -979,7 +1159,7 @@ function firstWalletId() { return data.wallets.length ? data.wallets[0].id : '';
 function sum(a) { return a.reduce((s, x) => s + nz(x), 0); }
 
 /* balances -------------------------------------------------- */
-function walletsTotal() { return sum(data.wallets.map(w => w.balance)); }
+function walletsTotal() { return sum(data.wallets.filter(w => !w.hidden).map(walletBalance)); }
 function amanahHeld() { return sum(data.amanah.filter(a => a.dir === 'held' && !a.settled).map(a => a.amount)); }
 function amanahWith() { return sum(data.amanah.filter(a => a.dir === 'with' && !a.settled).map(a => a.amount)); }
 function debtsOwe() { return sum(data.debts.filter(d => d.dir === 'owe' && !d.settled).map(d => d.amount)); }
@@ -1000,6 +1180,10 @@ function addTx(tx) {
   tx.date = tx.date || new Date().toISOString();
   data.transactions.unshift(tx);
   return tx;
+  if (tx.type === 'income' && !tx.incomeType) {
+    const other = (data.incomeTypes || []).filter(t => t.name === 'تاني')[0] || (data.incomeTypes || [])[0];
+    tx.incomeType = other ? other.id : '';
+  }
 }
 
 /* ---------------- auth ---------------- */
@@ -1072,6 +1256,17 @@ function bioSupported() {
       navigator.credentials.create && navigator.credentials.get && window.crypto && crypto.getRandomValues);
   } catch (e) { return false; }
 }
+let bioPlatform = null;
+async function bioProbe() {
+  try {
+    if (!bioSupported()) { bioPlatform = false; return; }
+    if (window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
+      bioPlatform = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+    } else { bioPlatform = true; }
+  } catch (e) { bioPlatform = false; }
+  try { if (state.tab === 'settings') render(); } catch (e) {}
+}
+function bioUsable() { return bioSupported() && bioPlatform !== false; }
 function bioErrMsg(e) {
   const n = e && e.name ? e.name : '';
   if (n === 'NotAllowedError') return 'Face ID اتلغى أو مش متاح دلوقتي. اكتب كلمة السر.';
@@ -1115,6 +1310,8 @@ async function bioUnlock() {
   return true;
 }
 let bioBusy = false, bioAutoTried = false;
+setTimeout(() => { try { bioProbe(); } catch (e) {} }, 300);
+if (typeof window !== 'undefined') window.addEventListener('online', () => { try { maybeRefreshGold(); } catch (e) {} });
 async function tryBioUnlock(auto) {
   if (bioBusy || !data.settings.bioId) return;
   bioBusy = true;
@@ -1155,7 +1352,7 @@ async function toggleBio() {
     save(); render(); toast('اتقفل الدخول بـ Face ID');
     return;
   }
-  if (!bioSupported()) { dlgErr('Face ID مش متاح على المتصفح ده'); return; }
+  if (!bioUsable()) { dlgErr('Face ID مش متاح على الجهاز أو المتصفح ده. الدخول بكلمة السر شغال عادي.', {title:'Face ID'}); return; }
   try {
     await bioRegister();
     render(); toast('تم تفعيل Face ID');
@@ -1233,8 +1430,11 @@ function renderAuth(mode) {
       data.settings.name = name;
       data.settings.passHash = h;
       data.settings.bioId = null;
+      const recCode = genRec();
+      data.settings.recHash = await hashPass(normRec(recCode));
+      state.pendingRec = recCode;
       save();
-      if (bioSupported()) renderAuth('bio'); else unlock();
+      if (bioUsable()) renderAuth('bio'); else unlock();
     };
     return;
   }
@@ -1251,7 +1451,43 @@ function renderAuth(mode) {
     return;
   }
 
-  const canBio = !!(cur && data.settings.bioId) && bioSupported();
+  if (mode === 'recover') {
+    const hasRec = !!(data.settings && data.settings.recHash);
+    auth.innerHTML = `
+      <div class="locklogo">${mark}</div>
+      <h2>استرجاع الحساب</h2>
+      <p class="lead">${hasRec
+        ? 'اكتب كود الاسترجاع اللي حفظته، واختار كلمة سر جديدة. محافظك وعملياتك هتفضل زي ما هي.'
+        : 'الحساب ده مش فيه كود استرجاع. ادخل بكلمة السر، وبعدها اعمل كود من الإعدادات.'}</p>
+      ${hasRec ? `<form id="authForm" autocomplete="off">
+        <div class="field"><label>كود الاسترجاع</label><input id="recCode" placeholder="XXXX-XXXX-XXXX" dir="ltr" style="text-align:left;letter-spacing:1.5px" autocomplete="off"></div>
+        <div class="field"><label>كلمة السر الجديدة</label><input id="auPass" type="password" placeholder="••••••" autocomplete="new-password"></div>
+        <div class="field"><label>تأكيد كلمة السر</label><input id="auPass2" type="password" placeholder="••••••" autocomplete="new-password"></div>
+        <button class="btn gold" type="submit">افتح الحساب</button>
+      </form>` : ''}
+      <div class="err" id="auErr"></div>
+      <div class="forgot" style="margin-top:10px"><button onclick="renderAuth('unlock')">رجوع</button></div>
+      <div class="forgot" style="margin-top:6px"><button onclick="wipeAccount()" style="color:#c8102e">مسح الحساب والبدء من جديد</button></div>
+      ${foot}`;
+    const rf = document.getElementById('authForm');
+    if (rf) rf.onsubmit = async e => {
+      e.preventDefault();
+      const err = document.getElementById('auErr');
+      const code = normRec(document.getElementById('recCode').value);
+      const np = document.getElementById('auPass').value;
+      if (code.length !== 12) { err.textContent = 'الكود ١٢ حرف بالظبط'; return; }
+      if (!np || np.length < 4) { err.textContent = 'كلمة السر الجديدة ٤ حروف على الأقل'; return; }
+      if (document.getElementById('auPass2').value !== np) { err.textContent = 'كلمتين السر مش زي بعض'; return; }
+      if (!(await verifyPass(code, data.settings.recHash))) { err.textContent = 'الكود مش صح. جرب تاني.'; return; }
+      data.settings.passHash = await hashPass(np);
+      save();
+      unlock();
+      toast('اتفتح الحساب — بياناتك زي ما هي');
+    };
+    return;
+  }
+
+  const canBio = !!(cur && data.settings.bioId) && bioUsable();
   auth.innerHTML = `
     <div class="locklogo">${mark}</div>
     <h2>أهلاً${cur && cur.name ? ' يا ' + esc(cur.name) : ''}</h2>
@@ -1294,9 +1530,11 @@ function unlock() {
   try { sessionStorage.setItem('folosi_unlocked', '1'); } catch (e) {}
   try { flushPendingChat(); } catch (e) {}
   try { flushPendingLinks(); } catch (e) {}
+  try { flushPendingRec(); } catch (e) {}
   document.getElementById('auth').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   render();
+  try { maybeRefreshGold(); } catch (e) {}
 }
 function signOut() {
   if (accounts.current) save();
@@ -1307,10 +1545,49 @@ function signOut() {
   data = blank();
   renderAuth('picker');
 }
-async function forgotPass() {
+/* ---------------- recovery code ---------------- */
+const REC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genRec() {
+  let t = '';
+  const a = crypto.getRandomValues(new Uint8Array(12));
+  for (let i = 0; i < 12; i++) t += REC_ABC[a[i] % REC_ABC.length];
+  return t.slice(0, 4) + '-' + t.slice(4, 8) + '-' + t.slice(8, 12);
+}
+function normRec(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function showRecCode(code) {
+  openSheet(`<h3>كود الاسترجاع</h3>
+  <p class="shsub">الكود ده بيظهر مرة واحدة. لو نسيت كلمة السر، بيه بتفتح حسابك وكل بياناتك تفضل زي ما هي.</p>
+  <div class="reckey" id="recKey">${esc(code)}</div>
+  <div class="hint" style="font-size:11.5px;color:var(--muted);line-height:1.8">احفظه في مكان آمن أو صوّره. مش بنقدر نطلعه تاني، ولو ضاع تعمل كود جديد من الإعدادات.</div>
+  <div class="actions"><button class="btn line" onclick="copyRec()">انسخ الكود</button><button class="btn" onclick="closeSheet()">حفظته</button></div>`);
+}
+async function copyRec() {
+  const el = document.getElementById('recKey');
+  const t = el ? el.textContent.trim() : '';
+  if (!t) return;
+  try { await navigator.clipboard.writeText(t); toast('اتنسخ'); }
+  catch (e) { dlgErr('المتصفح مش بيسمح بالنسخ — صوّر الكود أو اكتبه.'); }
+}
+async function newRecCode() {
+  const has = !!(data.settings && data.settings.recHash);
+  if (!(await dlgAsk({title: has ? 'كود استرجاع جديد؟' : 'كود الاسترجاع', msg: has ? 'الكود القديم هيبقى مش شغال. الكود الجديد هيظهر مرة واحدة بس.' : 'كود بيظهر مرة واحدة، بيه تفتح حسابك لو نسيت كلمة السر — وكل بياناتك تفضل زي ما هي.', okLabel: has ? 'اعمل كود جديد' : 'اعمل الكود'}))) return;
+  const code = genRec();
+  data.settings.recHash = await hashPass(normRec(code));
+  save();
+  showRecCode(code);
+}
+function flushPendingRec() {
+  const c = state.pendingRec;
+  if (!c) return;
+  state.pendingRec = null;
+  setTimeout(() => { try { showRecCode(c); } catch (e) {} }, 900);
+}
+
+async function forgotPass() { renderAuth('recover'); }
+async function wipeAccount() {
   const u = currentUser();
-  if (!(await dlgAsk({title:'نسيت كلمة السر؟', msg:'مفيش استرجاع لكلمة السر. مسح الحساب معناه إن بياناته كلها هتتمسح.', okLabel:'امسح الحساب'}))) return;
-  if (!(await dlgAsk({title:'تأكيد أخير', msg:'مسح الحساب وكل العمليات والبداية من جديد؟', okLabel:'امسح' }))) return;
+  if (!(await dlgAsk({title:'مسح الحساب؟', msg:'ده بيمسح كل حاجة — المحافظ والعمليات والدهب. مفيش رجوع. الاسترجاع بكود الاسترجاع مش بيمسح حاجة.', okLabel:'امسح كل حاجة'}))) return;
+  if (!(await dlgAsk({title:'تأكيد أخير', msg:'متأكد؟ البيانات هتتمسح خالص.', okLabel:'امسح' }))) return;
   if (u) {
     accounts.users = accounts.users.filter(x => x.id !== u.id);
     try { localStorage.removeItem(DATA_KEY(u.id)); } catch (e) {}
@@ -1333,24 +1610,69 @@ function mixHex(a, b, t) {
   const A = p(a), B = p(b);
   return '#' + A.map((v, i) => Math.max(0, Math.min(255, Math.round(v + (B[i] - v) * t))).toString(16).padStart(2, '0')).join('');
 }
-function cashFaceHTML(w) {
-  const bal = state.hidden ? '••••••' : money(w.balance);
-  const label = (w.name && w.name.trim()) || 'كاش';
-  return `<div class="face pkt" data-layout="cash">
-    <div class="pktflap"></div>
-    <div class="pktstitch"></div>
-    <div class="pktstud"></div>
-    <div class="pktname"><b>${esc(label)}</b><i>CASH</i></div>
+const EYE_ON = '<svg viewBox="0 0 24 24"><path d="M2.7 12S6.1 5.9 12 5.9 21.3 12 21.3 12 17.9 18.1 12 18.1 2.7 12 2.7 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M2.7 12S6.1 5.9 12 5.9c1.9 0 3.6.7 5 1.6"/><path d="M20.2 10.4c.7 1 1.1 1.6 1.1 1.6S17.9 18.1 12 18.1c-1.4 0-2.7-.4-3.8-1"/><path d="M4.2 4.2 19.8 19.8"/></svg>';
+function eyeHTML(w) {
+  return `<button class="weye" onclick="event.stopPropagation();toggleWalletHidden('${w.id}')" aria-label="${w.hidden ? 'إظهار' : 'إخفاء'} المحفظة">${w.hidden ? EYE_OFF : EYE_ON}</button>`;
+}
+function toggleWalletHidden(id) {
+  const w = walletById(id);
+  if (!w) return;
+  w.hidden = !w.hidden;
+  save(); render();
+  toast(w.hidden ? 'المحفظة اتخفت' : 'المحفظة ظهرت');
+}
+function openHiddenWallets() {
+  const hid = data.wallets.filter(w => w.hidden);
+  openSheet(`<h3>المخفية (${hid.length})</h3><p class="shsub">دوس «إظهار» ترجّعها لمحافظي وللإجمالي.</p>
+  <div class="menu">${hid.length ? hid.map(w => `<button onclick="toggleWalletHidden('${w.id}')">
+    <div class="mi">▣</div><div class="mt"><b>${esc(w.name)}</b><small>${money(w.balance)} ج.م</small></div><span class="chev">إظهار</span></button>`).join('')
+    : '<div class="empty" style="padding:16px">مفيش محافظ مخفية.</div>'}</div>
+  <div class="actions"><button class="btn line" onclick="closeSheet()">إغلاق</button></div>`);
+}
+function goldFaceHTML(w) {
+  const g = goldTotals(w);
+  const val = state.hidden ? '••••••' : money(g.value);
+  const label = (w.name || 'دهب').trim();
+  return `<div class="face gld" data-layout="gold">
+    <div class="gldsheen"></div><div class="gldline"></div>
+    <div class="gldname"><b>${esc(label)}</b><i>GOLD</i></div>
     <div class="body">
-      <div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div>
+      <div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${val}<i>ج.م</i></span></div>
+      <div class="gldsub">${fmtG(g.grams)} جرام · ${g.count} ${g.count === 1 ? 'قطعة' : 'قطع'}</div>
       <span class="folosi">FOLOSI</span>
     </div>
   </div>`;
 }
+function cashFaceHTML(w) {
+  const bal = state.hidden ? '••••••' : money(w.balance);
+  const label = (w.name && w.name.trim()) || 'كاش';
+  const style = state.cashStyle || 'env';
+  const cw = w.color ? WCOLORS[w.color] : null;
+  const cvars = cw ? ` style="--pkb1:${cw.c1};--pkb2:${cw.c2};--pkf:${mixHex(cw.c1, '#000000', 0.14)};--pki:${cw.dark ? '#3a2e1c' : '#f7f0e0'}"` : '';
+  const head = `<div class="pktname"><b>${esc(label)}</b><i>CASH</i></div>`;
+  const body = `<div class="body"><div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div><span class="folosi">FOLOSI</span></div>`;
+  let art = '';
+  if (style === 'bnd') {
+    art = `<div class="bndnote"></div><div class="bndband"></div><div class="bndseal"></div>`;
+  } else if (style === 'lth') {
+    art = `<div class="lthflap"></div><div class="lthfold"></div><div class="lthstitch"></div><div class="lthclasp"></div>`;
+  } else if (style === 'fab') {
+    art = `<div class="fabweave"></div><div class="fabtop"></div><div class="fabstitch"></div><div class="fabcoin"></div>`;
+  } else {
+    art = `<svg class="envart" viewBox="0 0 800 504" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 H800 L400,292 Z" fill="var(--pkf,#18263c)"/>
+      <path d="M0,0 H800 L400,292 Z" fill="none" stroke="rgba(243,234,214,.22)" stroke-width="3"/>
+      <path d="M0,0 L400,292 L800,0" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
+    </svg><div class="envstitch"></div>`;
+  }
+  return `<div class="face pkt pk-${style}"${cvars} data-layout="cash">${art}${head}${body}</div>`;
+}
 function faceHTML(w) {
   const bank = w.bank ? BANKS[w.bank] : null;
   const svc = (w.bank && !bank) ? (SERVICES[w.bank] || null) : null;
-  /* كاش: جيب. محفظة إلكترونية: كارت من غير شبكة ولا نوع. */
+  /* دهب، كاش، ومحافظ الخدمات: كل واحد ليه شكله */
+  if (isGold(w)) return goldFaceHTML(w);
   if (!bank && !svc) return cashFaceHTML(w);
   const bal = state.hidden ? '••••••' : money(w.balance);
   const num = w.last4 ? '•••• •••• •••• ' + esc(w.last4) : '•••• •••• •••• ••••';
@@ -1360,9 +1682,13 @@ function faceHTML(w) {
     : svc ? {c1: svc.c1, c2: svc.c2, tint: svc.tint || '#f1f1f2', dark: !!svc.dark, ink: svc.ink || null}
     : {c1: '#101b2c', c2: '#0a1320', tint: '#eceef1', dark: false, ink: '#101b2c'};
   /* اللون بقاله هادي: الحقل نفسه فاتح، واللون الحقيقي بقى شريط رفيع فوق وحدّ الكارت */
+  const cw = w.color ? WCOLORS[w.color] : null;
   const pal = {c1: raw.c1, c2: raw.c2, tint: raw.tint, dark: raw.dark,
     ink: raw.ink || mixHex(raw.c2, '#0b1220', 0.34),
     sc1: mixHex(raw.c1, '#ffffff', 0.86), sc2: mixHex(raw.c2, '#ffffff', 0.92)};
+  /* لو اختار لون للمحفظة، اللون ده بيكسب لون البنك */
+  if (cw) { pal.c1 = cw.c1; pal.c2 = cw.c2; pal.tint = cw.tint; pal.ink = cw.ink; pal.dark = !!cw.dark;
+    pal.sc1 = mixHex(cw.c1, '#ffffff', 0.86); pal.sc2 = mixHex(cw.c2, '#ffffff', 0.92); }
   const title = bank ? bank.name : svc ? svc.name : (w.name || 'كاش');
   const sub = bank ? (bank.en || '') : svc ? (svc.en || '') : ((w.scheme && w.scheme !== 'none') ? 'CARD' : 'CASH');
   const art = `<div class="nbline"></div><div class="nbf"></div><div class="nbt"></div><div class="gloss"></div><div class="bkname"><b${title.length > 15 ? ' class="sm"' : ''}>${esc(title)}</b><i>${esc(sub)}</i></div><span class="folosi">FOLOSI</span>`;
@@ -1481,7 +1807,7 @@ function viewHome() {
   const inc = sum(txs.filter(t => t.type === 'income').map(t => t.amount));
   const exp = sum(txs.filter(t => t.type === 'expense').map(t => t.amount));
 
-  const wallets = data.wallets.map(w => `
+  const wallets = data.wallets.filter(w => !w.hidden).map(w => `
     <div class="witem" onclick="editWallet('${w.id}')">
       ${faceHTML(w)}
       <div class="wcap"><b>${esc(w.name)}</b><div class="meta">${walletMetaHTML(w)}</div></div>
@@ -1592,26 +1918,93 @@ function toggleHide() { state.hidden = !state.hidden; render(); }
 
 /* ---------------- wallets ---------------- */
 function viewWallets() {
+  const rg = !!state.reorder;
+  const vis = data.wallets.filter(w => !w.hidden);
+  const hidCount = data.wallets.length - vis.length;
   return `
-  <section class="greet"><h1>محافظي</h1><p>${data.wallets.length} محفظة · إجمالي ${state.hidden ? '••••' : money(walletsTotal())} ج.م</p></section>
-  <div class="wallets-grid">
-    ${data.wallets.map(w => `
-      <div class="witem">
+  <section class="greet"><h1>محافظي</h1><p>${vis.length} محفظة · إجمالي ${state.hidden ? '••••' : money(walletsTotal())} ج.م</p></section>
+  ${rg ? `<div class="reorderbar"><b>اسحب المحفظة من المقبض، أو استخدم ▲▼</b><button onclick="endReorder()">تم</button></div>` : ''}
+  <div class="wallets-grid${rg ? ' sorting' : ''}">
+    ${vis.map((w, i) => `
+      <div class="witem" data-id="${w.id}">
         ${faceHTML(w)}
         <div class="wcap"><b>${esc(w.name)}</b>
           <div class="meta">
             ${walletMetaHTML(w)}
-          </div></div>
-        <div class="wtools">
+          </div>${eyeHTML(w)}</div>
+        ${rg ? `<div class="wtools">
+          <button class="rstep" ${i === 0 ? 'disabled' : ''} onclick="moveWallet('${w.id}',-1)" aria-label="فوق">▲</button>
+          <button class="rstep" ${i === vis.length - 1 ? 'disabled' : ''} onclick="moveWallet('${w.id}',1)" aria-label="تحت">▼</button>
+          <button class="rgrip" onpointerdown="gripDown(event,'${w.id}')"><span>⠿</span> اسحب</button>
+        </div>` : isGold(w) ? `<div class="wtools">
+          <button onclick="openGoldItems('${w.id}')">القطع</button>
+          <button onclick="openGoldPrice()">السعر</button>
+          <button onclick="renameWallet('${w.id}')">الاسم</button>
+        </div>` : `<div class="wtools">
           <button onclick="editWallet('${w.id}')">تعديل</button>
           <button onclick="openTransaction('expense','${w.id}')">مصروف</button>
           <button onclick="openTransaction('income','${w.id}')">دخل</button>
-        </div>
+        </div>`}
       </div>`).join('')}
   </div>
-  <button class="addbtn" onclick="openWalletForm()">＋ إضافة محفظة</button>
+  ${rg ? '' : `<button class="addbtn" onclick="openWalletForm()">＋ إضافة محفظة</button>
+  ${vis.length > 1 ? `<button class="addbtn ghost" onclick="startReorder()">⇅ ترتيب المحافظ</button>` : ''}
+  ${hidCount ? `<button class="addbtn ghost" onclick="openHiddenWallets()">${EYE_OFF} المخفية (${hidCount})</button>` : ''}`}
   <div class="note mt16"><b>الكروت:</b> اختار البنك وانت بتضيف المحفظة، وهتلاقي كارت البنك نفسه والرصيد عليه.</div>`;
 }
+
+/* ---------------- ترتيب المحافظ ---------------- */
+let rgDrag = null;
+function startReorder() { state.reorder = true; render(); }
+function endReorder() { state.reorder = false; render(); }
+function moveWallet(id, dir) {
+  const i = data.wallets.findIndex(w => w.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= data.wallets.length) return;
+  const t = data.wallets[i]; data.wallets[i] = data.wallets[j]; data.wallets[j] = t;
+  save(); render();
+}
+function gripDown(e, id) {
+  const grip = e.currentTarget;
+  const item = grip.closest('.witem');
+  if (!item) return;
+  e.preventDefault();
+  try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+  rgDrag = {id: id, item: item, grip: grip};
+  item.classList.add('dragging');
+  grip.addEventListener('pointermove', gripMove);
+  grip.addEventListener('pointerup', gripUp);
+  grip.addEventListener('pointercancel', gripUp);
+}
+function gripMove(e) {
+  if (!rgDrag) return;
+  const y = e.clientY;
+  const items = [...document.querySelectorAll('#view .wallets-grid .witem')];
+  for (const it of items) {
+    if (it === rgDrag.item) continue;
+    const r = it.getBoundingClientRect();
+    if (y >= r.top && y <= r.bottom) {
+      const after = y > r.top + r.height / 2;
+      it.parentNode.insertBefore(rgDrag.item, after ? it.nextSibling : it);
+      break;
+    }
+  }
+}
+function gripUp(e) {
+  if (!rgDrag) return;
+  const grip = rgDrag.grip, item = rgDrag.item;
+  grip.removeEventListener('pointermove', gripMove);
+  grip.removeEventListener('pointerup', gripUp);
+  grip.removeEventListener('pointercancel', gripUp);
+  item.classList.remove('dragging');
+  const ids = [...document.querySelectorAll('#view .wallets-grid .witem')].map(it => it.dataset.id);
+  const byId = {}; data.wallets.forEach(w => { byId[w.id] = w; });
+  const next = ids.map(i => byId[i]).filter(Boolean);
+  rgDrag = null;
+  if (next.length === data.wallets.length) { data.wallets = next; save(); }
+  render();
+}
+
 
 /* ---------------- quick entry, voice, quick add ---------------- */
 const QI = {
@@ -1884,12 +2277,13 @@ function quickAdd4() {
 
 const CHAT = [];
 function chatOpen(pre) {
-  openSheet(`<h3>المساعد</h3><p class="shsub">اكتب أو اسأل زي ما بتحكي.</p>
+  openSheet(`<h3>بنكك</h3><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
   <div class="chat" id="chatBox"></div>
   <div class="chatin">
-    <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
-    <button onclick="chatSend()" aria-label="ابعت"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></button>
+    <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" aria-label="اكتب لبنكك" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
+    <button onclick="chatSend()" aria-label="ابعت لبنكك"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></button>
   </div>`);
+  if (!CHAT.length) chatPush('a', 'أهلاً — أنا <b>بنكك</b>. اسألني عن رصيدك، أو اكتب «صرفت ٥٠ قهوة» وأنا أسجلها.');
   chatPaint();
   if (pre) setTimeout(chatSend, 60);
   else setTimeout(() => { const i = document.getElementById('chatIn'); if (i) i.focus(); }, 80);
@@ -2314,7 +2708,7 @@ function askAnswer(raw) {
   const mk = monthKey(now);
 
   if (/^(السلام|سلام|ازيك|إزيك|هاي|اهلا|أهلا|صباح|مساء)/.test(t)) {
-    return {text: 'أهلاً ' + esc(displayName(data.settings.name) || '') + ' — اسألني عن فلوسك.', chips: ['رصيدي كام', 'كام صرفت الشهر ده']};
+    return {text: 'أهلاً ' + esc(displayName(data.settings.name) || '') + ' — أنا بنكك، اسألني عن فلوسك.', chips: ['رصيدي كام', 'كام صرفت الشهر ده']};
   }
   if (/(اعلي|اكبر|اكتر|اغلي)/.test(t) && /(مصروف|مصاريف|عمليه|فئه|فئات|حاجه)/.test(t)) {
     if (/(فئه|فئات|على ايه|فين)/.test(t)) {
@@ -2472,6 +2866,14 @@ if (window.visualViewport) {
 }
 window.addEventListener('resize', syncViewport);
 window.addEventListener('orientationchange', () => setTimeout(syncViewport, 120));
+if (window.visualViewport) {
+  try {
+    visualViewport.addEventListener('resize', () => {
+      const a = document.activeElement;
+      if (a && a.closest && a.closest('#sheet')) setTimeout(() => { try { a.scrollIntoView({block: 'center'}); } catch (x) {} }, 90);
+    });
+  } catch (e) {}
+}
 document.addEventListener('focusin', (e) => {
   const t = e.target;
   if (!t || !t.closest || !t.closest('#sheet')) return;
@@ -2491,14 +2893,17 @@ function backdropClose(e) { if (e.target.id === 'backdrop') closeSheet(); }
 /* ---------------- transactions ---------------- */
 function openTransaction(type, walletId, pre) {
   if (!data.wallets.length) { dlgErr('ضيف محفظة الأول'); return; }
-  const opts = '<option value="">اختار الحساب</option>' + data.wallets.map(w => `<option value="${w.id}" ${w.id === (walletId || '') ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
+  const opts = '<option value="">اختار الحساب</option>' + moneyWallets().map(w => `<option value="${w.id}" ${w.id === (walletId || '') ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
   const cats = data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  state.selIncomeType = (pre && pre.incomeType) || (data.incomeTypes && data.incomeTypes[0] ? data.incomeTypes[0].id : '');
   openSheet(`<h3>${type === 'income' ? 'إضافة دخل' : 'إضافة مصروف'}</h3>
   <p class="shsub">سجّل العملية على المحفظة اللي تختارها.</p>
   <div class="field"><label>المبلغ (ج.م)</label><input id="txAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="مثال: 250" value="${pre && pre.amount != null ? pre.amount : ''}"></div>
   <div class="field"><label>المحفظة</label><select id="txWallet">${opts}</select></div>
   <div class="field"><label>البيان</label><input id="txNote" maxlength="60" placeholder="${type === 'income' ? 'مثال: مرتب' : 'مثال: مشتريات'}" value="${pre && pre.note ? esc(pre.note) : ''}"></div>
-  ${type === 'expense' ? `<div class="field"><label>الفئة</label><select id="txCat"><option value="">بدون فئة</option>${cats}</select></div>` : ''}
+  ${type === 'expense'
+    ? `<div class="field"><label>الفئة</label><select id="txCat"><option value="">بدون فئة</option>${cats}</select></div>`
+    : `<div class="field"><label>نوع الدخل</label><div class="chips" id="incomeChips">${(data.incomeTypes || []).map(t => `<button type="button" class="chip ${state.selIncomeType === t.id ? 'on gold' : ''}" data-inc="${t.id}" onclick="pickIncomeType('${t.id}')">${esc(t.name)}</button>`).join('')}</div></div>`}
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveTransaction('${type}')">حفظ</button></div>`);
   setTimeout(() => { const el = document.getElementById('txAmount'); if (el) el.focus(); }, 140);
 }
@@ -2513,57 +2918,129 @@ function saveTransaction(type) {
   const isCredit = w.type === 'credit';
   if (type === 'expense' && !isCredit && w.balance < amount) { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance += type === 'income' ? amount : -amount;
-  addTx({type, amount, walletId: w.id, note: note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? category : ''});
+  addTx({type, amount, walletId: w.id, note: note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? category : '', incomeType: type === 'income' ? (state.selIncomeType || '') : ''});
   save(); closeSheet(); render(); toast('تم تسجيل العملية');
 }
 
 /* ---------------- wallet form ---------------- */
-function editWallet(id) { openWalletForm(id); }
+function editWallet(id) { const w = walletById(id); if (isGold(w)) { openGoldItems(id); return; } openWalletForm(id); }
+function renameWallet(id) {
+  const w = walletById(id);
+  if (!w) return;
+  openSheet(`<h3>اسم المحفظة</h3><div class="field"><label>الاسم</label><input id="rnName" maxlength="30" value="${esc(w.name)}"></div>
+  <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveRename('${id}')">حفظ</button></div>`);
+}
+function saveRename(id) {
+  const w = walletById(id);
+  const v = (document.getElementById('rnName').value || '').trim();
+  if (!w) return;
+  if (!v) { dlgErr('اكتب الاسم'); return; }
+  w.name = v; save(); closeSheet(); render(); toast('تم الحفظ');
+}
 function openWalletForm(id) {
   const w = id ? walletById(id) : null;
   state.editId = id || null;
   state.selBank = w ? (w.bank || '') : '';
   state.selScheme = w ? (w.scheme || 'none') : 'visa';
   state.selType = w ? (w.type || 'debit') : 'debit';
+  state.selColor = w ? (w.color || '') : '';
+  state.selKarat = 21;
   const bankChips = Object.keys(BANKS).map(k =>
-    `<button class="chip ${state.selBank === k ? 'on' : ''}" data-bank="${k}" onclick="pickBank('${k}')">${esc(BANKS[k].short)}</button>`).join('')
+    `<button type="button" class="chip ${state.selBank === k ? 'on' : ''}" data-bank="${k}" onclick="pickBank('${k}')">${esc(BANKS[k].short)}</button>`).join('')
     + Object.keys(SERVICES).map(k =>
-      `<button class="chip ${state.selBank === k ? 'on' : ''}" data-bank="${k}" onclick="pickBank('${k}')">${esc(SERVICES[k].short)}</button>`).join('')
-    + `<button class="chip ${state.selBank === '' ? 'on' : ''}" data-bank="" onclick="pickBank('')">كاش / بدون بنك</button>`;
+      `<button type="button" class="chip ${state.selBank === k ? 'on' : ''}" data-bank="${k}" onclick="pickBank('${k}')">${esc(SERVICES[k].short)}</button>`).join('')
+    + `<button type="button" class="chip ${state.selBank === '' ? 'on' : ''}" data-bank="" onclick="pickBank('')">كاش / بدون بنك</button>`
+    + `<button type="button" class="chip ${state.selBank === '__gold' ? 'on' : ''}" data-bank="__gold" onclick="pickBank('__gold')">دهب</button>`;
   const schemeChips = Object.keys(SCHEMES).map(k =>
-    `<button class="chip ${state.selScheme === k ? 'on gold' : ''}" data-scheme="${k}" onclick="pickScheme('${k}')">${SCHEMES[k]}</button>`).join('');
+    `<button type="button" class="chip ${state.selScheme === k ? 'on gold' : ''}" data-scheme="${k}" onclick="pickScheme('${k}')">${SCHEMES[k]}</button>`).join('');
   const typeChips = Object.keys(KINDS).map(k =>
-    `<button class="chip ${state.selType === k ? 'on gold' : ''}" data-kind="${k}" onclick="pickType('${k}')">${KINDS[k]}</button>`).join('');
+    `<button type="button" class="chip ${state.selType === k ? 'on gold' : ''}" data-kind="${k}" onclick="pickType('${k}')">${KINDS[k]}</button>`).join('');
   openSheet(`<h3>${w ? 'تعديل المحفظة' : 'محفظة جديدة'}</h3>
   <p class="shsub">اختار الشبكة والنوع والبنك، وبعدها اسم المحفظة والرصيد.</p>
+  <div id="wfCard" class="vcard" style="position:static;margin:2px 0 12px"></div>
   <div id="cardFields">
   <div class="field"><label>الشبكة</label><div class="chips" id="schemeChips">${schemeChips}</div></div>
   <div class="field"><label>النوع</label><div class="chips" id="typeChips">${typeChips}</div></div>
   </div>
   <div class="field"><label>البنك</label><div class="chips" id="bankChips">${bankChips}</div>
     <div class="hint">لو كاش أو محفظة إلكترونية اختار «كاش / بدون بنك».</div></div>
-  <div class="field"><label>اسم المحفظة</label><input id="wfName" maxlength="30" placeholder="مثال: البنك الأهلي" value="${esc(w ? w.name : '')}"></div>
+  <div class="field"><label>اسم المحفظة</label><input id="wfName" maxlength="30" placeholder="مثال: البنك الأهلي" value="${esc(w ? w.name : '')}" oninput="renderWfCard()"></div>
+  <div id="goldFields" style="display:none">
+    <div class="f2">
+      <div class="field"><label>الوزن (جرام)</label><input id="wfGrams" type="number" inputmode="decimal" min="0" step="0.01" placeholder="12.5"></div>
+      <div class="field"><label>الصنعة (ج.م) اختياري</label><input id="wfMaking" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="field"><label>العيار</label><div class="chips" id="karatChips">${[24,21,18].map(k => `<button type="button" class="chip ${state.selKarat === k ? 'on gold' : ''}" data-karat="${k}" onclick="pickKarat(${k})">${k}</button>`).join('')}</div></div>
+    <div class="hint">الدهب بيتقيّم بسعر السوق، وتقدر تضيف قطع تانية بعد كده من الكارت.</div>
+  </div>
+  <div id="colorField"><div class="field"><label>لون المحفظة</label>
+    <div class="swatches" id="colorChips">${Object.keys(WCOLORS).map(k => `<button type="button" class="swatch ${state.selColor === k ? 'on' : ''}" data-color="${k}" onclick="pickColor('${k}')" aria-label="${WCOLORS[k].name}"><i class="${k ? '' : 'auto'}"${k ? ` style="background:linear-gradient(150deg,${WCOLORS[k].c1},${WCOLORS[k].c2})"` : ''}></i></button>`).join('')}</div>
+    <div class="hint">«افتراضي» معناها لون البنك أو الكاش الكحلي.</div>
+  </div></div>
   <div id="cardFields2">
   <div class="f2">
-    <div class="field"><label>آخر ٤ أرقام</label><input id="wfLast4" inputmode="numeric" maxlength="4" placeholder="1234" value="${esc(w ? w.last4 : '')}"></div>
+    <div class="field"><label>آخر ٤ أرقام</label><input id="wfLast4" inputmode="numeric" maxlength="4" placeholder="1234" value="${esc(w ? w.last4 : '')}" oninput="renderWfCard()"></div>
     <div class="field"><label>الانتهاء</label><input id="wfExp" inputmode="numeric" maxlength="5" placeholder="MM/YY" value="${esc(w ? w.exp : '')}" oninput="maskExp(this)"></div>
   </div>
-  <div class="field"><label>الاسم على الكارت</label><input id="wfHolder" maxlength="26" placeholder="ABDELRAHMAN NASSER" value="${esc(w ? w.holder : '')}" style="text-transform:uppercase"></div>
+  <div class="field"><label>الاسم على الكارت</label><input id="wfHolder" maxlength="26" placeholder="ABDELRAHMAN NASSER" value="${esc(w ? w.holder : '')}" style="text-transform:uppercase" oninput="renderWfCard()"></div>
   </div>
-  <div class="field"><label>الرصيد الحالي (ج.م)</label><input id="wfBalance" type="number" inputmode="decimal" min="0" step="0.01" value="${w ? w.balance : 0}"></div>
+  <div id="balField"><div class="field"><label>الرصيد الحالي (ج.م)</label><input id="wfBalance" type="number" inputmode="decimal" min="0" step="0.01" value="${w ? w.balance : 0}"></div></div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveWallet()">${w ? 'حفظ' : 'إضافة'}</button></div>
   ${w ? `<div class="dangerzone"><button onclick="deleteWallet('${w.id}')">حذف المحفظة</button></div>` : ''}`);
   if (w) setTimeout(() => { const n = document.getElementById('wfName'); if (n) n.focus(); }, 140);
   syncCardFields();
+  renderWfCard();
 }
 /* الشبكة والنوع وآخر الأرقام مالهاش لازمة في الكاش ولا في محفظة إلكترونية */
 function syncCardFields() {
   const isBank = !!BANKS[state.selBank];
+  const isGoldSel = state.selBank === '__gold';
   ['cardFields', 'cardFields2'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = isBank ? '' : 'none';
   });
+  const gf = document.getElementById('goldFields');
+  if (gf) gf.style.display = isGoldSel ? '' : 'none';
+  const bf = document.getElementById('balField');
+  if (bf) bf.style.display = isGoldSel ? 'none' : '';
+  const cf = document.getElementById('colorField');
+  if (cf) cf.style.display = isGoldSel ? 'none' : '';
   if (!isBank) { state.selScheme = 'none'; state.selType = 'debit'; }
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const b = t.closest('#sheet [data-scheme],#sheet [data-kind],#sheet [data-bank],#sheet [data-karat],#sheet [data-color],#sheet [data-inc]');
+  if (!b) return;
+  const d = b.dataset;
+  try {
+    if (d.scheme !== undefined) pickScheme(d.scheme);
+    else if (d.kind !== undefined) pickType(d.kind);
+    else if (d.bank !== undefined) pickBank(d.bank);
+    else if (d.karat !== undefined) pickKarat(Number(d.karat));
+    else if (d.color !== undefined) pickColor(d.color);
+    else if (d.inc !== undefined) pickIncomeType(d.inc);
+  } catch (x) {}
+}, true);
+
+function renderWfCard() {
+  const box = document.getElementById('wfCard');
+  if (!box) return;
+  const val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+  if (!BANKS[state.selBank]) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  const bank = BANKS[state.selBank];
+  const nm = (val('wfName') || '').trim() || (bank ? bank.short : 'محفظة');
+  const l4 = (val('wfLast4') || '').replace(/\D/g, '').slice(0, 4);
+  const ex = (val('wfExp') || '').trim();
+  const hd = (val('wfHolder') || '').trim();
+  box.innerHTML = '<div class="cw"><span>' + esc(nm) + '</span><span>' + esc(SCHEMES[state.selScheme] || '') + '</span></div>'
+    + '<div class="ca">' + (l4 ? '\u2022\u2022\u2022\u2022 ' + esc(l4) : '\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022') + '</div>'
+    + '<div class="cb"><span>' + esc(hd || '\u2014') + '</span><span><b>' + esc(KINDS[state.selType] || '') + '</b>' + (ex ? ' \u00b7 ' + esc(ex) : '') + '</span></div>';
+}
+function pickKarat(k) {
+  state.selKarat = k;
+  document.querySelectorAll('#karatChips .chip').forEach(b => { const on = Number(b.dataset.karat) === k; b.classList.toggle('on', on); b.classList.toggle('gold', on); });
 }
 function maskExp(el) {
   let v = el.value.replace(/[^\d]/g, '').slice(0, 4);
@@ -2583,11 +3060,38 @@ function pickBank(k) {
     if (generic) n.value = b ? b.name : 'كاش';
   }
   syncCardFields();
+  renderWfCard();
 }
-function pickScheme(k) { state.selScheme = k; document.querySelectorAll('#schemeChips .chip').forEach(b => b.classList.toggle('on gold', b.dataset.scheme === k)); }
-function pickType(k) { state.selType = k; document.querySelectorAll('#typeChips .chip').forEach(b => b.classList.toggle('on gold', b.dataset.kind === k)); }
+function pickIncomeType(id) {
+  state.selIncomeType = id;
+  document.querySelectorAll('#incomeChips .chip').forEach(b => { const on = b.dataset.inc === id; b.classList.toggle('on', on); b.classList.toggle('gold', on); });
+}
+function pickColor(k) {
+  state.selColor = k;
+  document.querySelectorAll('#colorChips .swatch').forEach(b => b.classList.toggle('on', b.dataset.color === k));
+}
+function pickScheme(k) {
+  state.selScheme = k;
+  document.querySelectorAll('#schemeChips .chip').forEach(b => { const on = b.dataset.scheme === k; b.classList.toggle('on', on); b.classList.toggle('gold', on); });
+  renderWfCard();
+}
+function pickType(k) {
+  state.selType = k;
+  document.querySelectorAll('#typeChips .chip').forEach(b => { const on = b.dataset.kind === k; b.classList.toggle('on', on); b.classList.toggle('gold', on); });
+  renderWfCard();
+}
 function saveWallet() {
   const name = document.getElementById('wfName').value.trim();
+  if (state.selBank === '__gold') {
+    if (!name) { dlgErr('اكتب اسم المحفظة'); return; }
+    const grams = Number((document.getElementById('wfGrams') || {}).value || 0);
+    const making = Number((document.getElementById('wfMaking') || {}).value || 0);
+    const items = grams > 0 ? [{id: uid(), name: name, grams: grams, karat: state.selKarat || 21, making: making}] : [];
+    data.wallets.push({id: uid(), name: name, type: 'gold', bank: '', scheme: 'none', last4: '', exp: '', holder: '', items: items, color: '', hidden: false});
+    save(); closeSheet(); render(); toast('تمت إضافة المحفظة');
+    maybeRefreshGold();
+    return;
+  }
   const balance = Number(document.getElementById('wfBalance').value || 0);
   const last4 = document.getElementById('wfLast4').value.replace(/\D/g, '').slice(0, 4);
   const exp = document.getElementById('wfExp').value.trim();
@@ -2596,9 +3100,9 @@ function saveWallet() {
   if (!Number.isFinite(balance) || (balance < 0 && state.selType !== 'credit')) { dlgErr('الرصيد ميقدرش يكون سالب في محفظة Debit'); return; }
   if (state.editId) {
     const w = walletById(state.editId);
-    Object.assign(w, {name, balance, last4, exp, holder, bank: state.selBank, scheme: state.selScheme, type: state.selType});
+    Object.assign(w, {name, balance, last4, exp, holder, bank: state.selBank, scheme: state.selScheme, type: state.selType, color: state.selColor || ''});
   } else {
-    data.wallets.push({id: uid(), name, balance, last4, exp, holder, bank: state.selBank, scheme: state.selScheme, type: state.selType});
+    data.wallets.push({id: uid(), name, balance, last4, exp, holder, bank: state.selBank, scheme: state.selScheme, type: state.selType, color: state.selColor || ''});
   }
   const wasEdit = !!state.editId;
   save(); closeSheet(); render(); toast(wasEdit ? 'تم تعديل المحفظة' : 'تمت إضافة المحفظة');
@@ -2613,12 +3117,97 @@ async function deleteWallet(id) {
   save(); closeSheet(); render(); toast('تم حذف المحفظة');
 }
 
+/* ---------------- الدهب ---------------- */
+function openGoldItems(id) {
+  const w = walletById(id);
+  if (!w || !isGold(w)) return;
+  const g = goldTotals(w);
+  const items = w.items || [];
+  const p21 = goldPerGram(21);
+  openSheet(`<h3>${esc(w.name)}</h3>
+  <p class="shsub">${fmtG(g.grams)} جرام · ${g.count} ${g.count === 1 ? 'قطعة' : 'قطع'} · ${money(g.value)} ج.م</p>
+  <div class="goldbar">
+    <div><b>${p21 ? money(p21) + ' ج.م' : 'محتاج سعر'}</b><small>سعر الجرام عيار ٢١ · ${goldStamp()}</small></div>
+    <button class="btn sm line" onclick="openGoldPrice()">السعر</button>
+  </div>
+  <div class="menu">${items.length ? items.map(it => `<button onclick="openGoldItem('${w.id}','${it.id}')">
+    <div class="mi">◆</div>
+    <div class="mt"><b>${esc(it.name || 'قطعة')}</b><small>${fmtG(it.grams)} جرام · عيار ${it.karat}${Number(it.making) ? ' · صنعة ' + money(it.making) : ''}</small></div>
+    <span class="amt">${money(Number(it.grams || 0) * goldPerGram(it.karat) + (Number(it.making) || 0))}</span></button>`).join('')
+    : '<div class="empty" style="padding:16px"><b>لسه مفيش قطع</b>ضيف خاتم أو سلسلة أو أي حاجة عندك.</div>'}</div>
+  <div class="actions"><button class="btn line" onclick="openGoldItem('${w.id}','')">＋ قطعة</button><button class="btn" onclick="closeSheet()">تم</button></div>
+  <div class="note mt12">القيمة بتتحسب بسعر السوق الحالي. الصنعة بتتضاف على قيمة القطعة.</div>`);
+}
+function openGoldItem(wid, iid) {
+  const w = walletById(wid);
+  if (!w || !isGold(w)) return;
+  const it = iid ? (w.items || []).filter(x => x.id === iid)[0] : null;
+  state.goldWid = wid; state.goldIid = iid || null;
+  state.selKarat = it ? (Number(it.karat) || 21) : 21;
+  openSheet(`<h3>${it ? 'تعديل قطعة' : 'قطعة جديدة'}</h3><p class="shsub">اسمها ووزنها وعيارها.</p>
+  <div class="field"><label>الاسم</label><input id="giName" maxlength="24" placeholder="مثال: خاتم" value="${esc(it ? it.name : '')}"></div>
+  <div class="f2">
+    <div class="field"><label>الوزن (جرام)</label><input id="giGrams" type="number" inputmode="decimal" min="0" step="0.01" value="${it ? it.grams : ''}" placeholder="4.5"></div>
+    <div class="field"><label>الصنعة (ج.م)</label><input id="giMaking" type="number" inputmode="decimal" min="0" step="1" value="${it && it.making ? it.making : ''}" placeholder="اختياري"></div>
+  </div>
+  <div class="field"><label>العيار</label><div class="chips" id="karatChips">${[24,21,18].map(k => `<button type="button" class="chip ${state.selKarat === k ? 'on gold' : ''}" data-karat="${k}" onclick="pickKarat(${k})">${k}</button>`).join('')}</div></div>
+  <div class="actions"><button class="btn line" onclick="openGoldItems('${wid}')">رجوع</button><button class="btn" onclick="saveGoldItem()">حفظ</button></div>
+  ${it ? `<div class="dangerzone"><button onclick="deleteGoldItem('${wid}','${iid}')">حذف القطعة</button></div>` : ''}`);
+}
+function saveGoldItem() {
+  const w = walletById(state.goldWid);
+  if (!w || !isGold(w)) return;
+  const name = (document.getElementById('giName').value || '').trim();
+  const grams = Number(document.getElementById('giGrams').value || 0);
+  const making = Number(document.getElementById('giMaking').value || 0);
+  if (!name) { dlgErr('اكتب اسم القطعة'); return; }
+  if (!(grams > 0)) { dlgErr('اكتب الوزن بالجرام'); return; }
+  if (!Array.isArray(w.items)) w.items = [];
+  if (state.goldIid) {
+    const it = w.items.filter(x => x.id === state.goldIid)[0];
+    if (it) Object.assign(it, {name: name, grams: grams, karat: state.selKarat, making: making});
+  } else {
+    w.items.push({id: uid(), name: name, grams: grams, karat: state.selKarat, making: making});
+  }
+  save(); render(); openGoldItems(w.id); toast('تم الحفظ');
+}
+async function deleteGoldItem(wid, iid) {
+  const w = walletById(wid);
+  if (!w) return;
+  const it = (w.items || []).filter(x => x.id === iid)[0];
+  if (!it) return;
+  if (!(await dlgAsk({title: 'حذف القطعة', msg: '«' + (it.name || 'قطعة') + '» هتتشال من المحفظة.', okLabel: 'احذف'}))) return;
+  w.items = (w.items || []).filter(x => x.id !== iid);
+  save(); render(); openGoldItems(wid); toast('تم الحذف');
+}
+function openGoldPrice() {
+  const p21 = goldPerGram(21);
+  openSheet(`<h3>سعر الدهب</h3><p class="shsub">سعر الجرام في السوق المصري بالجنيه.</p>
+  <div class="kv"><span>عيار ٢١</span><b>${p21 ? money(p21) : '—'}</b></div>
+  <div class="kv"><span>عيار ٢٤</span><b>${goldPerGram(24) ? money(goldPerGram(24)) : '—'}</b></div>
+  <div class="kv"><span>عيار ١٨</span><b>${goldPerGram(18) ? money(goldPerGram(18)) : '—'}</b></div>
+  <div class="hint" style="margin-top:6px">${goldStamp()}</div>
+  <div class="field" style="margin-top:14px"><label>اكتب سعر الجرام عيار ٢١ بنفسك</label><input id="gp21" type="number" inputmode="decimal" min="1" step="0.01" value="${p21 ? Math.round(p21 * 100) / 100 : ''}" placeholder="مثال: 5800"></div>
+  <div class="actions"><button class="btn line" onclick="closeSheet()">إغلاق</button><button class="btn" onclick="saveGoldPriceManual()">حفظ السعر</button></div>
+  <button class="btn line" style="margin-top:9px;width:100%" onclick="refreshGoldFromNet()">تحديث من الإنترنت</button>`);
+}
+function saveGoldPriceManual() {
+  const p21 = Number(document.getElementById('gp21').value || 0);
+  if (!(p21 > 0)) { dlgErr('اكتب سعر صحيح'); return; }
+  data.gold = {egp24: p21 * 24 / 21, at: new Date().toISOString(), manual: true};
+  save(); render(); closeSheet(); toast('تم حفظ السعر');
+}
+async function refreshGoldFromNet() {
+  try { await refreshGoldPrice(); closeSheet(); toast('تم تحديث السعر'); }
+  catch (e) { dlgErr('معرفتش أجيب السعر دلوقتي. اكتبه بنفسك.', {title: 'سعر الدهب'}); }
+}
+
 /* ---------------- wallet picker ---------------- */
 function askWallet(title, hint, cb) {
   if (!data.wallets.length) { dlgErr('ضيف محفظة الأول'); return; }
   state.pendingWallet = cb;
   openSheet(`<h3>${esc(title)}</h3><p class="shsub">${esc(hint || 'اختار المحفظة')}</p>
-  <div class="menu">${data.wallets.map(w => `<button onclick="pickWalletFor('${w.id}')">
+  <div class="menu">${moneyWallets().map(w => `<button onclick="pickWalletFor('${w.id}')">
     <div class="mi">▣</div><div class="mt"><b>${esc(w.name)}</b><small>${money(w.balance)} ج.م</small></div><span class="chev">›</span></button>`).join('')}</div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button></div>`);
 }
@@ -2658,7 +3247,7 @@ function openGroupForm() {
   <div class="field"><label>اسم الجمعية</label><input id="gfName" maxlength="30" placeholder="مثال: جمعية الشغل"></div>
   <div class="f2">
     <div class="field"><label>المبلغ الشهري (ج.م)</label><input id="gfAmount" type="number" inputmode="decimal" min="1" step="1" placeholder="1000"></div>
-    <div class="field"><label>محفظة الدفع</label><select id="gfWallet">${data.wallets.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div>
+    <div class="field"><label>محفظة الدفع</label><select id="gfWallet">${moneyWallets().map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div>
   </div>
   <div class="field"><label>الأعضاء</label><div id="memberList"></div>
     <button class="btn line sm mt8" style="width:100%" onclick="addMemberRow()">＋ إضافة عضو</button>
@@ -2822,7 +3411,7 @@ function openAmanahForm(dir) {
   <div class="field"><label>${heldDir ? 'صاحب الفلوس' : 'اللي معاه فلوسك'}</label><input id="amPerson" maxlength="30" placeholder="اسم الشخص"></div>
   <div class="field"><label>المبلغ (ج.م)</label><input id="amAmount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="500"></div>
   <div class="field"><label>ملاحظة</label><input id="amNote" maxlength="50" placeholder="مثال: فلوس شنطة"></div>
-  ${heldDir ? `<div class="field"><label>الفلوس دي في أي محفظة؟</label><select id="amWallet">${data.wallets.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
+  ${heldDir ? `<div class="field"><label>الفلوس دي في أي محفظة؟</label><select id="amWallet">${moneyWallets().map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>
     <div class="hint">هتتضاف للمحفظة دي، وبعدها تتخصم من إجمالي رصيدك لأنها مش بتاعتك.</div></div>` : ''}
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveAmanah('${dir}')">حفظ</button></div>`);
 }
@@ -2943,6 +3532,10 @@ function viewReport() {
   const exp = sum(txs.filter(t => t.type === 'expense').map(t => t.amount));
   const cats = catTotals(d);
   const max = cats.length ? Math.max(...cats.map(c => c.total)) : 0;
+  const incBy = {};
+  txs.filter(t => t.type === 'income').forEach(t => { const k = t.incomeType || ''; incBy[k] = (incBy[k] || 0) + nz(t.amount); });
+  const incRows = Object.keys(incBy).map(k => { const it = incomeTypeById(k); return {name: it ? it.name : 'بدون نوع', total: incBy[k]}; }).sort((a, b) => b.total - a.total);
+  const incMax = incRows.length ? Math.max(...incRows.map(r => r.total)) : 0;
   const byWallet = {};
   txs.filter(t => t.type === 'expense').forEach(t => { byWallet[t.walletId] = (byWallet[t.walletId] || 0) + nz(t.amount); });
   const wkeys = Object.keys(byWallet).sort((a, b) => byWallet[b] - byWallet[a]);
@@ -2955,6 +3548,14 @@ function viewReport() {
     <div class="stat"><span>دخل</span><b class="plus">${money(inc)}</b></div>
     <div class="stat"><span>مصروف</span><b class="minus">${money(exp)}</b></div>
     <div class="stat"><span>الصافي</span><b class="${inc - exp >= 0 ? 'plus' : 'minus'}">${money(inc - exp)}</b></div>
+  </div>
+  <div class="sec"><h2>الدخل بالنوع</h2><span class="subtle">${money(inc)} ج.م</span></div>
+  <div class="panel">
+    ${incRows.length ? incRows.map(r => `<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(r.name)}</span>
+        <b style="direction:ltr">${money(r.total)} <span class="subtle">${inc ? Math.round(r.total / inc * 100) : 0}%</span></b></div>
+      <div class="bar g"><i style="width:${Math.max(3, Math.round(r.total / (incMax || 1) * 100))}%"></i></div>
+    </div>`).join('') : '<div class="empty">مفيش دخل الشهر ده.</div>'}
   </div>
   <div class="sec"><h2>المصاريف بالفئة</h2><span class="subtle">${txs.length} عملية</span></div>
   <div class="panel">
@@ -3007,7 +3608,7 @@ function openObligationForm(id) {
     <div class="field"><label>يوم الاستحقاق</label><input id="obDay" type="number" inputmode="numeric" min="1" max="31" value="${o ? o.day : 1}"></div>
   </div>
   <div class="field"><label>الفئة</label><select id="obCat"><option value="">بدون فئة</option>${data.categories.map(c => `<option value="${c.id}" ${o && o.category === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
-  <div class="field"><label>بتتسدد من محفظة</label><select id="obWallet">${data.wallets.map(w => `<option value="${w.id}" ${o && o.walletId === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></div>
+  <div class="field"><label>بتتسدد من محفظة</label><select id="obWallet">${moneyWallets().map(w => `<option value="${w.id}" ${o && o.walletId === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveObligation('${id || ''}')">حفظ</button></div>
   ${o ? `<div class="dangerzone"><button onclick="deleteObligation('${o.id}')">حذف الالتزام</button></div>` : ''}`);
 }
@@ -3123,6 +3724,14 @@ function viewCategories() {
       <button class="btn sm" style="flex:0 0 auto;padding:0 16px" onclick="addCategory()">إضافة</button></div>
     </div>
   </div>
+  <div class="panel mt12">
+    <b style="font-size:13.5px">أنواع الدخل</b>
+    <div class="chips" style="margin-top:10px">${(data.incomeTypes || []).map(t => `<span class="chip">${esc(t.name)}<button class="x" onclick="deleteIncomeType('${t.id}')">×</button></span>`).join('') || '<span class="subtle">مفيش أنواع</span>'}</div>
+    <div class="field" style="margin-top:14px"><label>نوع دخل جديد</label>
+      <div style="display:flex;gap:8px"><input id="newIncType" maxlength="18" placeholder="مثال: بونص" onkeydown="if(event.key==='Enter')addIncomeType()">
+      <button class="btn sm" style="flex:0 0 auto;padding:0 16px" onclick="addIncomeType()">إضافة</button></div>
+    </div>
+  </div>
   <div class="note mt16">لما تحذف فئة، العمليات القديمة بتفضل في السجل باسم «بدون فئة».</div>`;
 }
 function addCategory() {
@@ -3132,6 +3741,22 @@ function addCategory() {
   if (data.categories.some(c => c.name === name)) { dlgErr('الفئة موجودة'); return; }
   data.categories.push({id: uid(), name});
   save(); render(); toast('تمت إضافة الفئة');
+}
+function addIncomeType() {
+  const el = document.getElementById('newIncType');
+  const name = el.value.trim();
+  if (!name) { dlgErr('اكتب اسم النوع'); return; }
+  if ((data.incomeTypes || []).some(t => t.name === name)) { dlgErr('النوع موجود'); return; }
+  data.incomeTypes.push({id: uid(), name: name});
+  save(); render(); toast('تمت إضافة النوع');
+}
+async function deleteIncomeType(id) {
+  const t = incomeTypeById(id);
+  if (!t) return;
+  if (!(await dlgAsk({title:'حذف نوع الدخل', msg:'«' + t.name + '» هيتشال، والدخل اللي عليه هيفضل من غير نوع.', okLabel:'احذف'}))) return;
+  data.incomeTypes = data.incomeTypes.filter(x => x.id !== id);
+  data.transactions.forEach(x => { if (x.incomeType === id) x.incomeType = ''; });
+  save(); render(); toast('تم الحذف');
 }
 async function deleteCategory(id) {
   const c = catById(id);
@@ -3156,11 +3781,19 @@ function viewSettings() {
     <div class="field"><label>كلمة السر الجديدة</label><input id="stNew" type="password" placeholder="••••••"></div>
     <button class="btn line" onclick="changePass()">تغيير كلمة السر</button>
   </div>
+  <div class="sec"><h2>الاسترجاع</h2></div>
+  <div class="panel">
+    <div class="kv"><span>كود الاسترجاع</span><b>${data.settings.recHash ? 'مفعّل' : 'مش متفعّل'}</b></div>
+    <button class="btn line" style="margin-top:12px" onclick="newRecCode()">${data.settings.recHash ? 'اعمل كود جديد' : 'اعمل كود استرجاع'}</button>
+    <div class="hint" style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.8">لو نسيت كلمة السر، الكود ده بيفتح حسابك وكل بياناتك تفضل زي ما هي. تغيير كلمة السر مش بيمسح أي حاجة.</div>
+  </div>
   <div class="sec"><h2>الأمان</h2></div>
   <div class="panel">
-    <div class="kv"><span>الدخول بـ Face ID</span><b>${data.settings.bioId ? 'مفعّل' : 'مقفول'}</b></div>
-    <button class="btn ${data.settings.bioId ? 'line' : 'gold'}" style="margin-top:12px" onclick="toggleBio()">${data.settings.bioId ? 'إلغاء Face ID' : 'تفعيل Face ID'}</button>
-    <div class="hint" style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.7">لو Face ID مش متاح على الجهاز أو المتصفح، الدخول بكلمة السر زي ما هو.</div>
+    <div class="kv"><span>الدخول بـ Face ID</span><b>${!bioUsable() ? 'مش متاح' : data.settings.bioId ? 'مفعّل' : 'مقفول'}</b></div>
+    ${!bioUsable()
+      ? `<div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">Face ID مش متاح على الجهاز أو المتصفح ده. الدخول بكلمة السر شغال عادي.</div>`
+      : `<button class="btn ${data.settings.bioId ? 'line' : 'gold'}" style="margin-top:12px" onclick="toggleBio()">${data.settings.bioId ? 'إلغاء Face ID' : 'تفعيل Face ID'}</button>
+    <div class="hint" style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.7">بعد التفعيل، التطبيق بيفتح بوشّك على طول. كلمة السر بتفضل بديل لو Face ID ما اشتغلش.</div>`}
   </div>
   <div class="sec"><h2>البيانات</h2></div>
   <div class="panel">
@@ -3179,7 +3812,7 @@ function viewSettings() {
   <div class="actions"><button class="btn line" onclick="signOut()">خروج</button></div>
   <div class="sec"><h2>عن التطبيق</h2></div>
   <div class="panel">
-    <div class="kv"><span>الإصدار</span><b>${esc(APP_VERSION)}</b></div>
+    <div class="kv"><span>الإصدار</span><b>${esc(APP_VERSION)} · ${esc(APP_BUILD)}</b></div>
     <button class="btn line mt12" onclick="sub('changelog')">الجديد في التطبيق</button>
   </div>
   <div class="note mt16">مفيش استرجاع لكلمة السر. لو نسيتها، الطريقة الوحيدة هي مسح البيانات.</div>`;
@@ -3694,8 +4327,24 @@ const SEQ_MS = 2800;       /* the sequence itself */
 const HOLD_MS = 1900;      /* still, fully drawn, before the handover */
 const SPLASH_MS = SEQ_MS + HOLD_MS;
 let splashActive = false; const splashQueue = [];
+let __swReloaded = false;
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (__swReloaded) return;
+    __swReloaded = true;
+    location.reload();
+  });
+  addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'});
+      try { await reg.update(); } catch (e) {}
+      setTimeout(() => { try { reg.update(); } catch (e) {} }, 1500);
+    } catch (e) {}
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    try { navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); } catch (e) {}
+  });
 }
 /* deep link ?chat=1 / ?add=... handled after the splash */
 function splashReady(cb) { if (!splashActive) { setTimeout(cb, 0); return; } splashQueue.push(cb); }

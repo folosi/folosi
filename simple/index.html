@@ -162,6 +162,9 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .msg{max-width:82%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.7}
 .msg.u{align-self:flex-start;background:var(--navy);color:var(--paper);border-bottom-left-radius:6px}
 .msg.a{align-self:flex-end;background:var(--surface);color:var(--ink);border-bottom-right-radius:6px}
+.chatpills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.cpill{font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid rgba(16,27,44,.10);border-radius:999px;padding:8px 13px;cursor:pointer}
+.cpill:active{transform:scale(.97)}
 .msg.a b{font-weight:800}
 .chatin{display:flex;gap:7px;align-items:center;margin-top:6px}
 .chatin input{flex:1;padding:12px 14px;border-radius:var(--r-full);background:var(--surface);border:0;outline:none;font-size:14px;color:var(--ink)}
@@ -598,7 +601,8 @@ const CHANGELOG = [
     'المصدر بيبان في كل عملية وفي تقرير «صرفت منين» على الرئيسية.',
     'رسايل البنك والمحافظ: الصقها أو ابعت اختصار ومعاه نص الرسالة، والتطبيق يقرأ المبلغ والنوع والكارت والتاريخ ويسجلها لوحده.',
     'ربط الكارت بالحساب مرة واحدة، والرسالة المتكررة مش بتتسجل مرتين، واللي مش واضح بيروح للمراجعة.',
-    'الشيت بقى بيتحرك مع الكيبورد: المحتوى بيسكرول جوّه، والمبلغ والزرار بيفضلوا ظاهرين.'
+    'الشيت بقى بيتحرك مع الكيبورد: المحتوى بيسكرول جوّه، والمبلغ والزرار بيفضلوا ظاهرين.',
+    'المساعد بقى يسأل «دفعت منين؟» بأزرار الحسابات قبل ما يسجل، ومبيسجلش حاجة قبل ما تختار.'
   ]},
   {v: '2.1.0', d: '2026-12-31', items: [
     'الشريط العلوي بقى عايم لوحده بحواف من كل ناحية زي الشريط اللي تحت، من غير حدود ولا ظل.',
@@ -1545,7 +1549,11 @@ function qaParse(text) {
     });
     hits.sort((a, b) => a.pos - b.pos);
     if (hits.length >= 2) { wi = hits[0].i; w2i = hits[1].i; }
-    else if (hits.length === 1) { w2i = hits[0].i; if (wi === w2i) wi = -1; }
+    else if (hits.length === 1) {
+      const before = t.slice(Math.max(0, hits[0].pos - 9), hits[0].pos);
+      if (/(^|\s)من\s*$/.test(before)) wi = hits[0].i; else w2i = hits[0].i;
+      if (wi === w2i) wi = -1;
+    }
   }
   return {type: type, amt: amt, cat: cat, catName: catName, matched: wi >= 0, wi: wi < 0 ? QA.wi : wi, w2i: w2i};
 }
@@ -1696,8 +1704,53 @@ function chatSend() {
   const r = chatReply(raw);
   chatPush('a', r);
 }
+let pendingTx = null;
+function chatAskWallet(pt, excl) {
+  const list = data.wallets.filter(w => w.id !== excl);
+  if (!list.length) return 'محتاج تضيف حساب الأول.';
+  let head;
+  if (pt.kind === 'transfer') {
+    head = `تحويل <b>${money(pt.amount)}</b> ج.م — ${pt.from ? 'وحوّلت على فين؟' : 'حولت منين؟'}`;
+  } else {
+    const c = pt.cat ? catById(pt.cat) : null;
+    const cn = c ? c.name : (pt.catName || '');
+    head = `${pt.kind === 'income' ? 'دخل' : 'مصروف'} <b>${money(pt.amount)}</b> ج.م${cn ? ' على ' + esc(cn) : ''} — دفعت منين؟`;
+  }
+  return `${head}<div class="chatpills">${list.map(w => `<button class="cpill" onclick="chatPush('a', chatPickW('${w.id}'))">${esc(accountLabel(w))}</button>`).join('')}</div>`;
+}
+function chatPickW(id) {
+  const pt = pendingTx;
+  if (!pt) return 'اختار العملية الأول.';
+  const w = walletById(id);
+  if (!w) return 'الحساب ده مش موجود.';
+  if (pt.kind === 'transfer') {
+    if (!pt.from) pt.from = w.id;
+    else if (!pt.to) pt.to = w.id;
+    if (!pt.from || !pt.to) return chatAskWallet(pt, pt.from || '');
+    const a = walletById(pt.from), b = walletById(pt.to);
+    if (!a || !b) { pendingTx = null; return 'مش لاقي الحسابين.'; }
+    a.balance -= pt.amount; b.balance += pt.amount;
+    addTx({type: 'transfer', amount: pt.amount, walletId: a.id, note: 'تحويل إلى ' + b.name, category: ''});
+    pendingTx = null; save(); render();
+    return `سجّلت تحويل <b>${money(pt.amount)}</b> ج.م من ${esc(a.name)} إلى ${esc(b.name)}.`;
+  }
+  const type = pt.kind;
+  if (type === 'expense' && w.balance < pt.amount && w.type !== 'credit') {
+    return `الرصيد في ${esc(w.name)} مش كفاية (${money(w.balance)} ج.م).<br>اختار حساب تاني:` + chatAskWallet(pt, '');
+  }
+  w.balance += type === 'income' ? pt.amount : -pt.amount;
+  const c = pt.cat ? catById(pt.cat) : null;
+  addTx({type: type, amount: pt.amount, walletId: w.id, note: pt.note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? pt.cat : ''});
+  pendingTx = null; save(); render();
+  return `سجّلت ${type === 'income' ? 'دخل' : 'مصروف'} <b>${money(pt.amount)}</b> ج.م${c ? ' على ' + esc(c.name) : ''} من ${esc(w.name)}.<br><span class="subtle">لو غلط اكتب «الغي» أو «خليها ٦٠».</span>`;
+}
 function chatReply(raw) {
   const t = normAr(raw);
+  if (pendingTx && /(الغي|امسح|الغاء|تراجع|بلاش|سيبه)/.test(t)) { pendingTx = null; return 'ماشي، مسجلتش حاجة.'; }
+  if (pendingTx && !/\d/.test(t)) {
+    const hit = data.wallets.filter(w => { const n = normAr(w.name); return n && t.indexOf(n) >= 0; })[0];
+    if (hit) return chatPickW(hit.id);
+  }
   if (/(الغي|امسح|الغاء|تراجع)/.test(t)) {
     const last = data.transactions[0];
     if (!last) return 'مفيش حاجة ألغيها.';
@@ -1737,8 +1790,19 @@ function chatReply(raw) {
   if (/مدخرات|دهب/.test(t)) return `مدخراتك <b>${money(assetsTotal())}</b> ج.م، وصافي ثروتك <b>${money(netWorth())}</b> ج.م.`;
   const p = qaParse(raw);
   if (p.amt > 0) {
-    const cashIx = data.wallets.findIndex(x => walletGroup(x) === 'cash');
-    const w = data.wallets[p.matched ? p.wi : (cashIx >= 0 ? cashIx : 0)] || data.wallets[0];
+    if (!data.wallets.length) return 'محتاج تضيف محفظة الأول.';
+    if (p.type === 'transfer') {
+      const src = p.matched ? data.wallets[p.wi] : null;
+      const dst = p.w2i >= 0 ? data.wallets[p.w2i] : null;
+      if (!src || !dst) {
+        pendingTx = {kind: 'transfer', amount: p.amt, from: src ? src.id : null, to: dst ? dst.id : null};
+        return chatAskWallet(pendingTx, src ? src.id : '');
+      }
+    } else if (!p.matched) {
+      pendingTx = {kind: p.type, amount: p.amt, note: (QA.name || '').trim(), cat: p.cat, catName: p.catName};
+      return chatAskWallet(pendingTx, '');
+    }
+    const w = data.wallets[p.matched ? p.wi : 0] || data.wallets[0];
     if (!w) return 'محتاج تضيف محفظة الأول.';
     if (p.type === 'transfer') {
       const w2 = data.wallets.filter((x, i) => i !== p.wi)[p.w2i] || data.wallets.filter((x, i) => i !== p.wi)[0];

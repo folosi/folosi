@@ -7,13 +7,13 @@
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>فلوسي | Folosi</title>
+<title>فكة | Fakka</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-32.png?v=6" sizes="32x32" type="image/png">
 <link rel="icon" href="icon-192.png?v=6" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=6">
-<meta name="apple-mobile-web-app-title" content="فلوسي">
-<meta name="description" content="فلوسي — محافظك ودخلك ومصاريفك في مكان واحد، على جهازك.">
+<meta name="apple-mobile-web-app-title" content="فكة">
+<meta name="description" content="فكة — محافظك ودخلك ومصاريفك في مكان واحد، على جهازك.">
 <style>
 :root{color-scheme:light;
  --paper:#ffffff;--surface:#f7f6f2;--ink:#1b2534;--muted:#8b929c;--line:#e9e6de;--gold:#c9a45c;--navy:#101b2c;
@@ -966,13 +966,13 @@ input,select,textarea{font-size:16px}
     <div class="sp-line" aria-hidden="true"><i></i></div>
     <div class="sp-hi" id="spHi"></div>
     <div class="sp-name" id="spName"></div>
-    <div class="sp-tag">فلوسي · على جهازك</div>
+    <div class="sp-tag">فكة · على جهازك</div>
   </div>
 </div>
 
 <div class="updbar" id="updbar" aria-live="polite">
   <span class="ui"><svg viewBox="0 0 24 24"><path d="M12 4.4v10.2"/><path d="M8.2 8.2 12 4.4l3.8 3.8"/><path d="M4.8 15.4v2.6a1.6 1.6 0 0 0 1.6 1.6h11.2a1.6 1.6 0 0 0 1.6-1.6v-2.6"/></svg></span>
-  <span class="ut">فيه نسخة جديدة من فلوسي<small>اضغط تحديث ويفتح على النسخة الجديدة</small></span>
+  <span class="ut">فيه نسخة جديدة من فكة<small>اضغط تحديث ويفتح على النسخة الجديدة</small></span>
   <button class="ub" onclick="applyUpdate()">تحديث</button>
   <button class="ux" onclick="dismissUpdate()" aria-label="بعدين">×</button>
 </div>
@@ -982,13 +982,13 @@ input,select,textarea{font-size:16px}
       <div class="trow">
         <button class="who" onclick="openAccount()" aria-label="حسابك">
           <span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14.6" r="7.1" fill="currentColor"/><ellipse cx="20" cy="36" rx="13.2" ry="9.4" fill="currentColor"/></svg></span>
-          <span class="whotx"><i id="whoHi">مساء الخير</i><b id="whoName">فلوسي</b></span>
+          <span class="whotx"><i id="whoHi">مساء الخير</i><b id="whoName">فكة</b></span>
         </button>
         <div class="tacts"><button class="tbtn" onclick="go('more')" aria-label="أكتر"><svg viewBox="0 0 24 24"><path d="M3.9 12h.01M12 12h.01M20.1 12h.01"/></svg></button></div>
       </div>
       <form class="qline" onsubmit="event.preventDefault();runQuick();">
-        <button class="go" type="submit" aria-label="اسأل بنكك"><svg viewBox="0 0 24 24"><path d="M19.5 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
-        <input id="qin" autocomplete="off" placeholder="اسأل بنكك: رصيدي كام؟">
+        <button class="go" type="submit" aria-label="اسأل مليم"><svg viewBox="0 0 24 24"><path d="M19.5 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+        <input id="qin" autocomplete="off" placeholder="اسأل مليم: رصيدي كام؟">
         <button class="mic" type="button" onclick="voiceEntry()" aria-label="بالصوت"><svg viewBox="0 0 24 24"><rect x="9.2" y="3" width="5.6" height="10" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8V21"/></svg></button>
       </form>
     </div>
@@ -996,7 +996,7 @@ input,select,textarea{font-size:16px}
   <div class="ans" id="ans"></div>
   <main id="view"></main>
   <nav class="tabbar" id="tabbar"></nav>
-  <button class="chatfab" id="chatfab" aria-label="بنكك" onclick="chatOpen('')"><svg viewBox="0 0 24 24"><path d="M20.4 12.6c0 3.6-3.8 6.5-8.4 6.5-1 0-2-.1-2.9-.4L4 20.4l1.2-3.3C3.9 16 3 14.4 3 12.6 3 9 6.8 6.1 11.4 6.1s9 2.9 9 6.5Z"/><path d="M8.5 12.4h.01M11.5 12.4h.01M14.5 12.4h.01"/></svg></button>
+  <button class="chatfab" id="chatfab" aria-label="مليم" onclick="chatOpen('')"><svg viewBox="0 0 24 24"><path d="M20.4 12.6c0 3.6-3.8 6.5-8.4 6.5-1 0-2-.1-2.9-.4L4 20.4l1.2-3.3C3.9 16 3 14.4 3 12.6 3 9 6.8 6.1 11.4 6.1s9 2.9 9 6.5Z"/><path d="M8.5 12.4h.01M11.5 12.4h.01M14.5 12.4h.01"/></svg></button>
 </div>
 
 <div class="backdrop" id="backdrop" onclick="backdropClose(event)"><div class="sheet" id="sheet"></div></div>
@@ -1004,12 +1004,19 @@ input,select,textarea{font-size:16px}
 <div class="dlgw" id="dlgw" data-kind="info" aria-hidden="true"><div class="dlgc" role="dialog" aria-modal="true"><div class="dlgi" id="dlgi"></div><b class="dlgt" id="dlgt"></b><p class="dlgm" id="dlgm"></p><div class="dlgb" id="dlgb"></div></div></div>
 <script>
 /* ============================================================
-   فلوسي — simple build
+   فكة (Fakka) — simple build
    ============================================================ */
-const APP_VERSION = '2.3.1';
-const APP_BUILD = '2027-01-01.21';
+const APP_VERSION = '2.3.3';
+const APP_BUILD = '2027-01-01.23';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
+  {v: '2.3.3', d: '2027-01-01', items: [
+    'المساعد اسمه بقى «مليم».',
+    'مليم بقى يجاوب على حسب السؤال من بياناتك: رصيدك، صرفت كام وعلى ايه، أكتر حاجة بتصرف فيها، مقارنة بالشهر اللي فات، مين مديون لك واللي عليك، الأمانات، الالتزامات، الجمعيات، آخر عملية، وصافي ثروتك. ولو مش فاهم سؤالك بيسألك سؤال واحد بس بدل ما يخترع إجابة.'
+  ]},
+  {v: '2.3.2', d: '2027-01-01', items: [
+    'التطبيق اسمه بقى «فكة» — في العنوان، وعلى شاشة البداية، وفي الإعدادات، وفي صفحة الشروط والخصوصية.'
+  ]},
   {v: '2.3.1', d: '2027-01-01', items: [
     'لما تخفي الفلوس، تفضل مخفية لحد ما تفتحها بنفسك: مش بتظهر تاني لو قفلت التطبيق وفتحته، ولا لو اتحدث، وبتختفي في كل شاشة (الرصيد، المحافظ، الكاش، التقارير، العمليات، الأمانات، الجميعات، المدخرات).'
   ]},
@@ -1584,11 +1591,11 @@ async function bioRegister() {
   if (!bioSupported()) throw new Error('unsupported');
   const cred = await navigator.credentials.create({ publicKey: {
     challenge: crypto.getRandomValues(new Uint8Array(32)),
-    rp: { name: 'فلوسي Folosi' },
+    rp: { name: 'فكة Fakka' },
     user: {
       id: crypto.getRandomValues(new Uint8Array(16)),
       name: (data.settings.name || 'folosi').slice(0, 24) || 'folosi',
-      displayName: data.settings.name || 'Folosi'
+      displayName: data.settings.name || 'Fakka'
     },
     pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
     authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
@@ -1682,7 +1689,7 @@ function renderAuth(mode) {
     else mode = 'picker';
   }
   authMode = mode;
-  const foot = `<div class="foot">فلوسي · بياناتك محفوظة على جهازك بس</div>`;
+  const foot = `<div class="foot">فكة · بياناتك محفوظة على جهازك بس</div>`;
   const mark = MARK_SVG;
 
   if (mode === 'picker') {
@@ -1706,7 +1713,7 @@ function renderAuth(mode) {
   if (mode === 'signup') {
     auth.innerHTML = `
     <div class="locklogo">${mark}</div>
-    <h2>${accounts.users.length ? 'حساب جديد' : 'أهلاً بيك في فلوسي'}</h2>
+    <h2>${accounts.users.length ? 'حساب جديد' : 'أهلاً بيك في فكة'}</h2>
     <p class="lead">${accounts.users.length
       ? 'اسم وكلمة سر، وكل حساب بيبقى ليه محافظه وعملياته لوحده.'
       : 'دي أول مرة تفتح التطبيق. اختار اسم وكلمة سر، وبعد كده هتحتاجهم كل مرة تفتح فيها.'}</p>
@@ -1751,7 +1758,7 @@ function renderAuth(mode) {
     auth.innerHTML = `
     <div class="locklogo">${mark}</div>
     <h2>خلّي الدخول أسرع</h2>
-    <p class="lead">فعّل الدخول بـ Face ID، وبعد كده هتفتح فلوسي بوشّك من غير ما تكتب كلمة السر. كلمة السر هتفضل موجودة كخطة بديلة.</p>
+    <p class="lead">فعّل الدخول بـ Face ID، وبعد كده هتفتح فكة بوشّك من غير ما تكتب كلمة السر. كلمة السر هتفضل موجودة كخطة بديلة.</p>
     <button class="btn gold" onclick="bioEnable()">فعّل Face ID</button>
     <button class="btn line" style="margin-top:9px" onclick="bioLater()">مش دلوقتي</button>
     <div class="err" id="auErr"></div>
@@ -2184,7 +2191,7 @@ function render() {
   try { chatFabUpdate(); } catch (e) {}
   const whoName = document.getElementById('whoName'), whoHi = document.getElementById('whoHi');
   if (whoHi) whoHi.textContent = greeting();
-  if (whoName) { const _u = currentUser(); whoName.textContent = (_u && _u.name) || data.settings.name || 'فلوسي'; }
+  if (whoName) { const _u = currentUser(); whoName.textContent = (_u && _u.name) || data.settings.name || 'فكة'; }
   const view = document.getElementById('view');
   if (state.tab === 'home') view.innerHTML = viewHome();
   else if (state.tab === 'wallets') view.innerHTML = viewWallets();
@@ -2527,7 +2534,7 @@ function quickAdd2() {
   const c = QA.cat ? catById(QA.cat) : null;
   const amt = QA.amount ? money(Number(QA.amount) || 0, true) + ' ج.م' : '—';
   openSheet(`<div class="rcpt">
-    <div class="rh">فلوسي · ${QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف'}</div>
+    <div class="rh">فكة · ${QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف'}</div>
     <div class="rr"><span>المبلغ</span><b>${amt}</b></div>
     <div class="rr"><span>الاسم</span><b>${esc(QA.name || '—')}</b></div>
     <div class="rr"><span>التصنيف</span><b>${esc(c ? c.name : '—')}</b></div>
@@ -2825,13 +2832,13 @@ function quickAdd4() {
 
 const CHAT = [];
 function chatOpen(pre) {
-  openSheet(`<h3>بنكك</h3><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
+  openSheet(`<h3>مليم</h3><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
   <div class="chat" id="chatBox"></div>
   <div class="chatin">
-    <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" aria-label="اكتب لبنكك" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
-    <button onclick="chatSend()" aria-label="ابعت لبنكك"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></button>
+    <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" aria-label="اكتب لمليم" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
+    <button onclick="chatSend()" aria-label="ابعت لمليم"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></button>
   </div>`);
-  if (!CHAT.length) chatPush('a', 'أهلاً — أنا <b>بنكك</b>. اسألني عن رصيدك، أو اكتب «صرفت ٥٠ قهوة» وأنا أسجلها.');
+  if (!CHAT.length) chatPush('a', 'أهلاً' + (displayName(data.settings.name) ? ' يا ' + esc(displayName(data.settings.name)) : '') + ' — أنا <b>مليم</b>. اسألني عن فلوسك، أو اكتب «صرفت ٥٠ قهوة» وأنا أسجلها.', ['رصيدي كام', 'صرفت كام الشهر ده', 'راحت فين فلوسي', 'مين مديون لي']);
   chatPaint();
   if (pre) setTimeout(chatSend, 60);
   else setTimeout(() => { const i = document.getElementById('chatIn'); if (i) i.focus(); }, 80);
@@ -2839,18 +2846,26 @@ function chatOpen(pre) {
 function chatPaint() {
   const box = document.getElementById('chatBox');
   if (!box) return;
-  box.innerHTML = CHAT.map(m => `<div class="msg ${m.w}">${m.t}</div>`).join('');
+  box.innerHTML = CHAT.map((m, i) => `<div class="msg ${m.w}">${m.t}${m.chips && m.chips.length
+    ? `<div class="chatpills">${m.chips.map(c => `<button class="cpill" onclick="chatChipAt(${i},'${esc(c).replace(/'/g, '&#39;')}')">${esc(c)}</button>`).join('')}</div>`
+    : ''}</div>`).join('');
   box.scrollTop = box.scrollHeight;
 }
-function chatPush(w, t) { CHAT.push({w: w, t: t}); chatPaint(); }
+function chatPush(w, t, chips) { CHAT.push({w: w, t: t, chips: chips || null}); chatPaint(); }
+function chatChipAt(i, q) {
+  const el = document.getElementById('chatIn');
+  if (el) el.value = q;
+  chatSend();
+}
 function chatSend() {
   const el = document.getElementById('chatIn');
   const raw = ((el && el.value) || '').trim();
   if (!raw) return;
   if (el) el.value = '';
   chatPush('u', esc(raw));
+  chatChips = null;
   const r = chatReply(raw);
-  chatPush('a', r);
+  chatPush('a', r, chatChips);
 }
 let pendingTx = null;
 function chatAskWallet(pt, excl) {
@@ -2922,20 +2937,13 @@ function chatReply(raw) {
       return `ظبطتها على ${money(v)} ج.م.`;
     }
   }
-  const wm = data.wallets.filter(w => { const n = normAr(w.name); return n && t.indexOf(n) >= 0; })[0];
-  if (/(رصيدي|معايا|فاضل|باقي|عندي)/.test(t) && wm) return `في ${esc(wm.name)} عندك <b>${money(wm.balance)}</b> ج.م.`;
-  if (/(رصيدي|فلوسي|معايا كام)/.test(t)) {
-    return `رصيدك <b>${money(netBalance())}</b> ج.م${amanahHeld() ? ' (بعد خصم أمانة ' + money(amanahHeld()) + ')' : ''}.<br>${data.wallets.map(w => esc(w.name) + ': ' + money(w.balance)).join(' · ')}`;
+  /* anything that reads as a question is answered from his own data first,
+     so a question that happens to contain a number is never recorded as one */
+  const isQ = /(كام|ايه|فين|مين|هل|ليه|ازاي|قد ايه|قدايه|باقي|فاضل|رصيد|مصاريف|مصروف|صرفت|دخل|عندي|عليا|ليا|مديون|امانه|التزام|جمعيه|راحت|اكتر|اكبر|اعلي|قارن|مقارنه|اخر)/.test(t) || /[?؟]/.test(raw);
+  if (isQ) {
+    const a = askAnswer(raw);
+    if (a) { chatChips = a.chips || null; return a.text; }
   }
-  if (/(صرفت|مصاريف)/.test(t) && /(الشهر|ده|كام)/.test(t)) {
-    const txs = txsInMonth(new Date()).filter(x => x.type === 'expense');
-    return `صرفت الشهر ده <b>${money(sum(txs.map(x => x.amount)))}</b> ج.م في ${txs.length} عملية.`;
-  }
-  if (/(دخل|قبضت|كسبت)/.test(t) && /(الشهر|كام)/.test(t)) {
-    const txs = txsInMonth(new Date()).filter(x => x.type === 'income');
-    return `دخلك الشهر ده <b>${money(sum(txs.map(x => x.amount)))}</b> ج.م في ${txs.length} عملية.`;
-  }
-  if (/مدخرات|دهب/.test(t)) return `مدخراتك <b>${money(assetsTotal())}</b> ج.م، وصافي ثروتك <b>${money(netWorth())}</b> ج.م.`;
   const p = qaParse(raw);
   if (p.amt > 0) {
     if (!data.wallets.length) return 'محتاج تضيف محفظة الأول.';
@@ -2967,8 +2975,13 @@ function chatReply(raw) {
     save(); render();
     return `سجّلت ${p.type === 'income' ? 'دخل' : 'مصروف'} <b>${money(p.amt)}</b> ج.م${c ? ' على ' + esc(c.name) : ''} من ${esc(w.name)}.<br><span class="subtle">لو غلط اكتب «الغي» أو «خليها ٦٠».</span>`;
   }
-  return `مش متأكد إني فهمت. <b>تقصد كده؟</b> اكتب المبلغ في الجملة زي «قهوة ٢٥» أو «رصيدي كام؟».`;
+  const a2 = askAnswer(raw);
+  if (a2) { chatChips = a2.chips || null; return a2.text; }
+  chatChips = ['رصيدي كام', 'صرفت كام الشهر ده', 'راحت فين فلوسي'];
+  return 'مش فهمت قصدك بالظبط. تقصد رصيدك، ولا مصاريف الشهر، ولا عايز تسجل حاجة؟';
 }
+let _vIx = 0;
+let chatChips = null;
 let pendingChat = null;
 let pendingSms = null;
 function smsFromLink() {
@@ -3255,8 +3268,86 @@ function askAnswer(raw) {
   const inc = sum(incT.map(x => x.amount));
   const mk = monthKey(now);
 
+  const _first = (displayName(data.settings.name) || '').split(/\s+/)[0] || '';
+  const ya = () => (_first ? ' يا ' + esc(_first) : '');
+  const pick = arr => { _vIx = (_vIx + 1) % 9973; return arr[_vIx % arr.length]; };
+
+  if (/^(شكرا|متشكر|تسلم|شكرًا|ميرسي|ثانكس)/.test(t))
+    return {text: pick(['العفو' + ya() + '.', 'تحت أمرك' + ya() + '.', 'أي وقت' + ya() + '.']), chips: ['رصيدي كام', 'صرفت كام الشهر ده']};
+
+  if (/(انت مين|اسمك ايه|بتعمل ايه|بتعرف تعمل|ساعدني|ازاي استخدمك|مين انت)/.test(t))
+    return {text: 'أنا <b>مليم</b>، بجاوب من بياناتك اللي انت سجلتها وبس. اسألني عن رصيدك، مصاريفك، اللي ليك واللي عليك، أو التزاماتك.', chips: ['رصيدي كام', 'مين مديون لي', 'فاضل كام التزامات']};
+
+  if (/(انا مديون|عليا فلوس|مستحق عليا|عليا كام|عليا حاجه|عليا حاجة)/.test(t)) {
+    const mine = data.debts.filter(d => d.dir === 'owe' && !d.settled);
+    const held = data.amanah.filter(x => x.dir === 'held' && !x.settled);
+    const all = mine.concat(held);
+    if (!all.length) return {text: 'مفيش حاجة عليك مسجلة' + ya() + '.', chips: ['مين مديون لي', 'رصيدي كام']};
+    return {text: 'عليك <b>' + money(sum(all.map(x => x.amount))) + '</b> ج.م: ' + all.map(x => esc(x.person || 'حد') + ' ' + money(x.amount)).join(' · '), chips: ['رصيدي كام', 'فاضل كام التزامات']};
+  }
+
+  if (/امانه|أمانه/.test(t)) {
+    const h = amanahHeld(), wv = amanahWith();
+    if (!h && !wv) return {text: 'مفيش أمانة مسجلة دلوقتي.', chips: ['مين مديون لي', 'رصيدي كام']};
+    return {text: 'معاك أمانة <b>' + money(h) + '</b> ج.م، وأمانتك عند ناس <b>' + money(wv) + '</b> ج.م.', chips: ['مين مديون لي', 'رصيدي كام']};
+  }
+
+  if (/(باقي كام يوم|باقي في الشهر|كم يوم باقي|اصرف كام في اليوم|معدل الصرف)/.test(t)) {
+    const d = now.getDate(), lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), left = lastDay - d;
+    const perDay = d > 0 ? exp / d : 0;
+    return {text: 'فاضل ' + left + ' يوم في الشهر. صرفت بمعدل <b>' + money(perDay) + '</b> ج.م في اليوم' + (perDay > 0 ? '، ولو كملت كده توصل <b>' + money(perDay * lastDay) + '</b> ج.م آخر الشهر.' : '.'), chips: ['صرفت كام الشهر ده', 'أكتر فئة']};
+  }
+
+  const aff = t.match(/(?:اقدر|ينفع|ممكن|هقدر)\s*(?:اصرف|ادفع|اشترى|اشتري|اسحب)?\s*(\d+(?:[.,]\d{1,2})?)/);
+  if (aff) {
+    const v = parseFloat(aff[1].replace(',', '.'));
+    const bal = netBalance();
+    if (v > 0) return {text: v <= bal
+      ? 'أيوه، معاك <b>' + money(bal) + '</b> ج.م، وبعدها يفضل <b>' + money(bal - v) + '</b> ج.م.'
+      : 'ده أكبر من اللي معاك. رصيدك <b>' + money(bal) + '</b> ج.م، وناقص <b>' + money(v - bal) + '</b> ج.م.', chips: ['رصيدي كام']};
+  }
+
+  if (/(الشهر اللي فات|الشهر الماضي|مقارنه|قارن|زي الشهر)/.test(t)) {
+    const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const pexp = sum(txsInMonth(prev).filter(x => x.type === 'expense').map(x => x.amount));
+    if (!pexp && !exp) return {text: 'مفيش بيانات كفاية للمقارنة لسه.', chips: ['صرفت كام الشهر ده']};
+    const diff = exp - pexp, pct = pexp ? Math.round(Math.abs(diff) / pexp * 100) : 0;
+    const tail = diff === 0 ? 'زي بعض بالظبط.' : (diff > 0 ? 'أكتر' : 'أقل') + ' بـ <b>' + money(Math.abs(diff)) + '</b> ج.م' + (pexp ? ' (' + pct + '%)' : '') + '.';
+    return {text: 'الشهر ده صرفت <b>' + money(exp) + '</b> ج.م، والشهر اللي فات <b>' + money(pexp) + '</b> ج.م. ' + tail, chips: ['أكتر فئة', 'صرفت كام الشهر ده']};
+  }
+
+  if (/(راحت فين|فين فلوسي|على ايه|توزيع|تفصيل|اكتر فئه|اكتر فئة|اعلي فئه)/.test(t)) {
+    const cs = catTotals(now);
+    if (!cs.length) return {text: 'مفيش مصاريف مسجلة الشهر ده.', chips: ['صرفت كام الشهر ده']};
+    const rows = cs.slice(0, 4).map((c, i) => (i + 1) + '. ' + esc(c.name) + ' <b>' + money(c.total) + '</b>').join('<br>');
+    const pctTop = exp ? Math.round(cs[0].total / exp * 100) : 0;
+    return {text: 'الشهر ده صرفت <b>' + money(exp) + '</b> ج.م:<br>' + rows + '<br><span class="subtle">أكتر حاجة ' + esc(cs[0].name) + '، ' + pctTop + '% من صرفك.</span>', chips: ['أكبر مصروف', 'قارن بالشهر اللي فات']};
+  }
+
+  if (/(اخر عمليه|اخر عملية|اخر حاجه|اخر مصروف|اخر حاجة)/.test(t)) {
+    const last = data.transactions.slice().sort((x, y) => new Date(y.date) - new Date(x.date))[0];
+    if (!last) return {text: 'لسه مسجلتش أي عملية.', chips: ['رصيدي كام']};
+    const w = walletById(last.walletId);
+    const lbl = last.note || (last.type === 'income' ? 'دخل' : last.type === 'transfer' ? 'تحويل' : 'مصروف');
+    return {text: 'آخر عملية: <b>' + esc(lbl) + '</b> ' + money(last.amount) + ' ج.م' + (w ? ' على ' + esc(w.name) : '') + ' (' + dayLabel(last.date) + ').', chips: ['رصيدي كام', 'صرفت كام الشهر ده']};
+  }
+
+  if (/(كام عمليه|عدد العمليات|كام حاجه سجلت)/.test(t))
+    return {text: 'سجلت ' + arCount(txs.length, 'عملية واحدة', 'عمليتين', 'عمليات', 'عملية') + ' الشهر ده.', chips: ['صرفت كام الشهر ده', 'رصيدي كام']};
+
+  if (/(صافي|ثروتي|مدخرات|دهب|كل فلوسي)/.test(t))
+    return {text: 'صافي ثروتك <b>' + money(netWorth()) + '</b> ج.م: رصيدك ' + money(netBalance()) + '، ومدخراتك ' + money(assetsTotal()) + '، واللي ليك عند الناس ' + money(owedToMe()) + '.', chips: ['رصيدي كام', 'مين مديون لي']};
+
+  if (/(جمعيه|جمعيات|دوري|الدور)/.test(t)) {
+    if (!data.groups.length) return {text: 'مفيش جمعيات مسجلة.', chips: ['رصيدي كام']};
+    const g = data.groups[0], r = currentRound(g);
+    if (r === -1) return {text: 'جمعية <b>' + esc(g.name) + '</b> خلصت كل أدوارها.', chips: ['رصيدي كام']};
+    const turn = g.members[r];
+    return {text: 'جمعية <b>' + esc(g.name) + '</b>: الدور ' + (r + 1) + ' من ' + g.members.length + '، والمستلم ' + (turn && turn.me ? 'انت' : esc(turn ? turn.name : 'حد')) + '.', chips: ['رصيدي كام', 'فاضل كام التزامات']};
+  }
+
   if (/^(السلام|سلام|ازيك|إزيك|هاي|اهلا|أهلا|صباح|مساء)/.test(t)) {
-    return {text: 'أهلاً ' + esc(displayName(data.settings.name) || '') + ' — أنا بنكك، اسألني عن فلوسك.', chips: ['رصيدي كام', 'كام صرفت الشهر ده']};
+    return {text: 'أهلاً ' + esc(displayName(data.settings.name) || '') + ' — أنا مليم، اسألني عن فلوسك.', chips: ['رصيدي كام', 'كام صرفت الشهر ده']};
   }
   if (/(اعلي|اكبر|اكتر|اغلي)/.test(t) && /(مصروف|مصاريف|عمليه|فئه|فئات|حاجه)/.test(t)) {
     if (/(فئه|فئات|على ايه|فين)/.test(t)) {
@@ -4549,7 +4640,7 @@ function importData() {
       let obj = null;
       try { obj = JSON.parse(String(r.result)); } catch (e) { dlgErr('الملف مش مقروء'); return; }
       const d = obj && obj.data ? obj.data : obj;
-      if (!d || !Array.isArray(d.wallets) || !Array.isArray(d.transactions)) { dlgErr('الملف مش نسخة فلوسي'); return; }
+      if (!d || !Array.isArray(d.wallets) || !Array.isArray(d.transactions)) { dlgErr('الملف مش نسخة فكة'); return; }
       if (!(await dlgAsk({title:'استرجاع النسخة', msg:'بياناتك الحالية هتتبدل باللي في الملف.', okLabel:'استرجع'}))) return;
       const nm = data.settings.name, hh = data.settings.passHash, bb = data.settings.bioId;
       data = normalizeData(d);
@@ -4590,7 +4681,7 @@ function restoreBackup() {
       let obj = null;
       try { obj = JSON.parse(String(r.result)); } catch (e) { dlgErr('الملف مش مقروء — اتأكد إنه ملف النسخة زي ما نزّلته.'); return; }
       const raw = obj && obj.data ? obj.data : obj;
-      if (!raw || !Array.isArray(raw.wallets) || !Array.isArray(raw.transactions)) { dlgErr('الملف ده مش نسخة فلوسي.'); return; }
+      if (!raw || !Array.isArray(raw.wallets) || !Array.isArray(raw.transactions)) { dlgErr('الملف ده مش نسخة فكة.'); return; }
       let d;
       try { d = normalizeData(JSON.parse(JSON.stringify(raw))); } catch (e) { dlgErr('النسخة مش سليمة.'); return; }
       const nm = ((d.settings && d.settings.name) || '').trim() || 'حساب';
@@ -5072,7 +5163,7 @@ const LEGAL = {
       title: 'شروط الاستخدام',
       sub: 'باختصار: أداة على جهازك، مش بنك ومش نصيحة مالية.',
       body: [
-        '<b>١. التطبيق إيه.</b> «فلوسي» أداة شخصية لتسجيل فلوسك، بتشتغل على جهازك انت ومحتاجة انت اللي تسجل أو توافق على كل عملية.',
+        '<b>١. التطبيق إيه.</b> «فكة» أداة شخصية لتسجيل فلوسك، بتشتغل على جهازك انت ومحتاجة انت اللي تسجل أو توافق على كل عملية.',
         '<b>٢. مش خدمة مالية.</b> احنا مش بنك ومش شركة تحويل فلوس، ومش بنقدم نصيحة مالية ولا استثمارية ولا ضريبية. الأرقام والتحليلات اللي بتشوفها ناتجة عن اللي انت سجلته بنفسك.',
         '<b>٣. رسايل البنك.</b> التطبيق بيقرا نص رسالة البنك اللي بتوصله (من الحافظة أو من الاختصار اللي انت عملته). هو مش متوصل بأي بنك، ومش بيبعت ولا بيستقبل حاجة من البنك، والرصيد المكتوب في الرسالة مش بيتحقق منه. راجع تطبيق البنك دايماً قبل أي قرار.',
         '<b>٤. انت المسؤول.</b> صحة اللي بتسجله ومراجعته مسؤوليتك. التطبيق بيسأل لما مش متأكد، وبيوقف أي مصروف من غير تصنيف، بس القرار الأخير ليك.',
@@ -5086,7 +5177,7 @@ const LEGAL = {
       title: 'Terms of use',
       sub: 'Short version: a tool on your own device. Not a bank, not financial advice.',
       body: [
-        '<b>1. What this is.</b> Folosi is a personal money-tracking tool that runs on your device. You record or confirm every entry yourself.',
+        '<b>1. What this is.</b> Fakka is a personal money-tracking tool that runs on your device. You record or confirm every entry yourself.',
         '<b>2. Not a financial service.</b> We are not a bank or a money-transfer service, and we do not give financial, investment or tax advice. Every number and total you see comes from what you entered.',
         '<b>3. Bank messages.</b> The app reads the text of a bank message you hand it (from the clipboard or from a shortcut you set up). It is not connected to any bank, sends nothing to a bank and receives nothing from one, and the balance written in a message is not verified. Always check your bank app before acting.',
         '<b>4. You are responsible</b> for what you record and for reviewing it. The app asks when it is unsure and refuses an expense with no category, but the final decision is yours.',
@@ -5281,7 +5372,7 @@ function startSplash() {
   const nm = (u && u.name) || (data && data.settings && data.settings.name) || '';
   const hi = document.getElementById('spHi'), nn = document.getElementById('spName'), sq = document.getElementById('spSq');
   if (hi) hi.textContent = greeting().replace(/\s*؟\s*$/, '') + ' يا';
-  if (nn) nn.textContent = nm || 'فلوسي';
+  if (nn) nn.textContent = nm || 'فكة';
   if (sq) { let h = ''; for (let i = 0; i < 15; i++) h += '<i style="--i:' + i + '"></i>'; sq.innerHTML = h; }
   splashActive = true;
   el.classList.remove('out');

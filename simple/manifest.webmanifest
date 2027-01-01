@@ -1,6 +1,6 @@
 {
-  "name": "فلوسي — محافظك ودخلك ومصاريفك",
-  "short_name": "فلوسي",
+  "name": "فكة — محافظك ودخلك ومصاريفك",
+  "short_name": "فكة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,19 +11,19 @@
   "theme_color": "#101b2c",
   "icons": [
     {
-      "src": "icon-192.png?v=6",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png?v=6",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png?v=6",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

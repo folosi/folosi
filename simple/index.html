@@ -264,6 +264,18 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .qa-chips{display:flex;flex-wrap:wrap;gap:6px}
 .qa-chip{border:0;border-radius:999px;background:#f4f1ea;color:#6b6250;font-size:11.5px;font-weight:700;padding:6px 11px}
 .qa-chip.on{background:#101b2c;color:#f6efe0}
+.catadd{display:flex;gap:6px;align-items:center;margin-top:7px}
+ol.steps{list-style:none;counter-reset:st;margin:10px 0 0;padding:0}
+ol.steps li{counter-increment:st;position:relative;padding:0 34px 0 0;margin:0 0 11px;font-size:12.8px;line-height:1.65;color:#2b3442}
+ol.steps li:before{content:counter(st);position:absolute;right:0;top:1px;width:23px;height:23px;border-radius:999px;background:#101b2c;color:#f6efe0;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps i.en{font-style:normal;color:#8b929c;font-size:11.5px;white-space:nowrap}
+ol.steps b{font-weight:800}
+.catadd input{flex:1;min-width:0;border:0;border-radius:12px;background:#f4f1ea;padding:9px 12px;font-size:12.5px;font-family:inherit;color:#101b2c}
+.catadd input::placeholder{color:#a39c8c}
+.catadd .catgo{border:0;border-radius:12px;background:#101b2c;color:#f6efe0;font-size:12px;font-weight:800;padding:9px 14px;font-family:inherit;flex:0 0 auto}
+.sheet.kb .catadd{margin-top:5px}
+.sheet.kb .catadd input{padding:7px 11px}
+.sheet.kb .catadd .catgo{padding:7px 12px}
 .qa-empty{font-size:12px;color:#8b929c;padding:8px 2px}
 #sheet.vs3 .vcard{padding:10px 14px 9px}
 #sheet.vs3 .vcard .ca{font-size:27px;margin-top:7px}
@@ -368,8 +380,8 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 
 /* ---------- tabbar ---------- */
 .chatfab{position:fixed;right:16px;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 26px);z-index:40;width:46px;height:46px;border-radius:50%;
-  background:linear-gradient(160deg,#182a44,#0b1628 78%);color:#e9c77f;display:grid;place-items:center;border:1px solid rgba(233,199,127,.26);
-  box-shadow:0 12px 26px -12px rgba(11,22,40,.6),0 3px 9px -6px rgba(11,22,40,.35);
+  background:linear-gradient(160deg,#1d3352,#0b1628 78%);color:#f0d29a;display:grid;place-items:center;border:1px solid rgba(233,199,127,.5);
+  box-shadow:0 12px 26px -12px rgba(11,22,40,.65),0 0 0 3px rgba(246,239,224,.55),0 3px 9px -6px rgba(11,22,40,.35);
   opacity:0;transform:translateY(10px) scale(.92);pointer-events:none;
   transition:opacity .3s ease,transform .34s cubic-bezier(.22,.61,.36,1)}
 .chatfab.show{opacity:1;transform:none;pointer-events:auto}
@@ -701,6 +713,8 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .field .hint{font-size:11px;color:var(--muted);margin-top:5px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions{display:flex;gap:9px;margin-top:18px;position:sticky;bottom:0;background:var(--paper);padding-top:10px;padding-bottom:2px}
+.trfoot{position:sticky;bottom:0;background:var(--paper);padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 14px -10px rgba(16,27,44,.16);margin-top:10px}
+.trfoot .kv{padding:3px 0}
 .actions .btn{flex:1}
 .dangerzone{margin-top:10px}
 .dangerzone button{width:100%;padding:12px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px}
@@ -782,6 +796,18 @@ html.dlgopen{overflow:hidden}
 .auth .forgot button{color:var(--muted);font-weight:700;font-size:12.5px}
 .auth .err{color:var(--ink);font-size:12.5px;margin-top:9px;min-height:16px}
 .auth .foot{margin-top:auto;padding-top:24px;text-align:center;color:var(--muted);font-size:11px}
+.auth .legal{margin-top:14px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8}
+.auth .legal button{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.sheet.rws .field{margin-bottom:8px}
+.sheet.rws .field label{margin-bottom:4px}
+.sheet.rws .field input{padding:10px 12px}
+.sheet.rws .qa-row{margin-top:7px}
+.sheet.rws .actions{margin-top:12px}
+.lgwrap[dir="ltr"]{text-align:left}
+.lgwrap[dir="ltr"] h3,.lgwrap[dir="ltr"] .shsub{text-align:left}
+.lgtext p{font-size:12.8px;line-height:1.8;margin:0 0 11px;color:#2b3442}
+.lgtext p b{font-weight:800;color:#101b2c}
+.lgtext .who{display:block;margin-top:14px;padding-top:12px;border-top:1px solid #eceae3;color:#8b929c;font-size:11.5px;line-height:1.8}
 .auth form{width:100%}
 .auth .orline{display:flex;align-items:center;gap:10px;margin:16px 0 6px;color:var(--muted);font-size:11.5px}
 .auth .orline::before,.auth .orline::after{content:"";height:1px;background:var(--line);flex:1}
@@ -980,10 +1006,24 @@ input,select,textarea{font-size:16px}
 /* ============================================================
    فلوسي — simple build
    ============================================================ */
-const APP_VERSION = '2.2.8';
-const APP_BUILD = '2026-12-31.17';
+const APP_VERSION = '2.3.1';
+const APP_BUILD = '2027-01-01.21';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
+  {v: '2.3.1', d: '2027-01-01', items: [
+    'لما تخفي الفلوس، تفضل مخفية لحد ما تفتحها بنفسك: مش بتظهر تاني لو قفلت التطبيق وفتحته، ولا لو اتحدث، وبتختفي في كل شاشة (الرصيد، المحافظ، الكاش، التقارير، العمليات، الأمانات، الجميعات، المدخرات).'
+  ]},
+  {v: '2.3.0', d: '2027-01-01', items: [
+    'التطبيق بيفتح على طول من غير شاشة دخول: الجلسة بتفضل محفوظة على الجهاز، ومش بتتأثر بتحديث التطبيق. شاشة الدخول بتظهر بس لو مسحت بيانات الموقع أو عملت خروج.',
+    'Face ID مش بيحاول يفتح لوحده من غير ما تدوس، لأن آيفون كان بيعرض الطلب ويقفله في نفس اللحظة.'
+  ]},
+  {v: '2.2.9', d: '2027-01-01', items: [
+    'رسالة البنك بتتحول لعملية لوحدها: الاختصار بينسخ نص الرسالة، وأول ما تفتح التطبيق بيسألك «أسجلها؟» بالمبلغ والحساب. وفيه صفحة جوه التطبيق بتشرح إضافة الاختصار خطوة خطوة.',
+    'تحويل بين الحسابات: من حساب لحساب، والكاش مقصد حقيقي. التحويل بيتسجل بطرفيه ومش بيتحسب مصروف.',
+    'في خانة تكتب فيها التصنيف بنفسك جوه شيت الإضافة والمراجعة: اللي تكتبه بيتضاف للفئات ويتختار لوحده، ولو الاسم موجود بيختاره بدل ما يكرره.',
+    'مفيش مصروف بيتسجل من غير تصنيف، ومفيش مبلغ بيخرج من غير ما يتسجل راح فين.',
+    'شروط الاستخدام وسياسة الخصوصية جوه التطبيق، بالإنجليزي كمان.'
+  ]},
   {v: '2.2.8', d: '2026-12-31', items: [
     'المساعد اسمه بقى «بنكك» — في العنوان، وفي أول رسالة، وفي شريط السؤال.',
     'الشيتات بقت بحجمها الطبيعي على الآيفون: مفيش زوم لما تدوس على خانة، والمحتوى بيسكرول فوق الكيبورد، ومفيش حاجة بتغيب تحت شريط الحالة.',
@@ -1180,7 +1220,7 @@ const uid = () => Date.now().toString(36).slice(-5) + (_uidSeq++).toString(36) +
 function blank() {
   return {
     v: 1,
-    settings: {name:'', passHash:null},
+    settings: {name:'', passHash:null, hidden:false},
     assets: [],
     wallets: [
       {id:uid(), name:'المحفظة الرئيسية', bank:'', scheme:'none', type:'debit', last4:'', exp:'', holder:'', balance:0},
@@ -1212,6 +1252,24 @@ function loadAccounts() {
   return null;
 }
 function saveAccounts() { try { localStorage.setItem(USERS_KEY, JSON.stringify(accounts)); } catch (e) {} }
+/* A session that survives closing the app, so the login screen only shows when
+   there is no session or he signed out on purpose. */
+const SESSION_KEY = 'folosi_session_v1';
+const SESSION_DAYS = 180;
+function sessionSet(uid) {
+  if (!uid) return;
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify({uid: uid, at: Date.now(), exp: Date.now() + SESSION_DAYS * 864e5})); } catch (e) {}
+}
+function sessionGet() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    if (!s || !s.uid || !s.exp || Number(s.exp) < Date.now()) return null;
+    if (!accounts.users.some(u => u.id === s.uid)) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function sessionClear() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+function sessionRenew() { const s = sessionGet(); if (s) sessionSet(s.uid); }
 function currentUser() { return accounts.users.filter(u => u.id === accounts.current)[0] || null; }
 function normalizeData(x) {
   const base = blank();
@@ -1290,6 +1348,7 @@ function useUser(id) {
   data.settings.passHash = u.passHash;
   data.settings.bioId = u.bioId || null;
   bioAutoTried = false;
+  state.hidden = !!data.settings.hidden;
   state.tab = 'home'; state.sub = null;
   saveAccounts();
 }
@@ -1318,7 +1377,10 @@ function displayName(raw) {
   return s;
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function money(n) { return Number(n || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function money(n, raw) {
+  const v = Number(n || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  return (raw || !state.hidden) ? v : '••••';
+}
 function nz(n) { return Number(n) || 0; }
 function monthKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function monthLabel(d) {
@@ -1636,6 +1698,7 @@ function renderAuth(mode) {
     </div>
     <button class="btn line" onclick="newAccount()">＋ حساب جديد</button>
     <button class="btn line" style="margin-top:9px" onclick="restoreBackup()">استرجاع نسخة احتياطية</button>
+    <div class="legal">بالمتابعة، انت موافق على <button onclick="openLegal('terms')">شروط الاستخدام</button> و<button onclick="openLegal('privacy')">سياسة الخصوصية</button>.</div>
     ${foot}`;
     return;
   }
@@ -1656,6 +1719,7 @@ function renderAuth(mode) {
     <div class="err" id="auErr"></div>
     ${accounts.users.length ? `<div class="forgot"><button onclick="backToPicker()">رجوع للحسابات</button></div>` : ''}
     <div class="forgot" style="margin-top:6px"><button onclick="restoreBackup()">عندك نسخة احتياطية؟ استرجعها</button></div>
+    <div class="legal">بالمتابعة، انت موافق على <button onclick="openLegal('terms')">شروط الاستخدام</button> و<button onclick="openLegal('privacy')">سياسة الخصوصية</button>.</div>
     ${foot}`;
     document.getElementById('authForm').onsubmit = async e => {
       e.preventDefault();
@@ -1755,15 +1819,15 @@ function renderAuth(mode) {
     await upgradePass(pass);
     unlock();
   };
-  if (canBio && !bioAutoTried) {
-    bioAutoTried = true;
-    splashReady(() => setTimeout(() => { tryBioUnlock(true); }, 700));
-  }
+  /* deliberately no automatic Face ID attempt: iOS shows the passkey sheet and
+     then drops it when the request is not started by a tap, which is what made
+     the sheet appear and vanish. The button is the only way in. */
 }
 function pickUser(id) { useUser(id); renderAuth('unlock'); }
 function newAccount() { accounts.current = null; data = blank(); saveAccounts(); renderAuth('signup'); }
 function backToPicker() {
   if (accounts.current) save();
+  sessionClear();
   accounts.current = null;
   saveAccounts();
   data = blank();
@@ -1771,6 +1835,7 @@ function backToPicker() {
 }
 function unlock() {
   state.unlocked = true;
+  sessionSet(accounts.current);
   try { sessionStorage.setItem('folosi_unlocked', '1'); } catch (e) {}
   try { flushPendingChat(); } catch (e) {}
   try { flushPendingLinks(); } catch (e) {}
@@ -1782,6 +1847,7 @@ function unlock() {
 }
 function signOut() {
   if (accounts.current) save();
+  sessionClear();
   state.unlocked = false;
   state.tab = 'home'; state.sub = null;
   accounts.current = null;
@@ -2077,12 +2143,10 @@ function barPathD(W, H) {
 }
 function chatFabUpdate() {
   const fab = document.getElementById('chatfab');
-  const tw = document.querySelector('.topwrap');
-  if (!fab || !tw) return;
-  const r = tw.getBoundingClientRect();
-  const gone = r.bottom <= 6;
-  const busy = !state.unlocked || document.getElementById('backdrop').classList.contains('show');
-  fab.classList.toggle('show', gone && !busy);
+  if (!fab) return;
+  const bd = document.getElementById('backdrop');
+  const busy = !state.unlocked || !!(bd && bd.classList.contains('show'));
+  fab.classList.toggle('show', !busy);
 }
 function paintBar() {
   const bar = document.getElementById('tabbar'), svg = document.getElementById('barfx');
@@ -2217,7 +2281,8 @@ function viewHome() {
     <div class="quick">
       <button onclick="openTransaction('income')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> دخل</button>
       <button class="ghost" onclick="openTransaction('expense')"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg> مصروف</button>
-      <button class="ghost" onclick="sub('sms')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg> رسالة بنك</button>
+      <button class="ghost" onclick="openTransfer()"><svg viewBox="0 0 24 24"><path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/></svg> تحويل</button>
+      <button class="ghost" onclick="sub('sms')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg> رسالة</button>
     </div>
   </section>
 
@@ -2246,12 +2311,20 @@ function homeRow(id, title, sub) {
 function txRow(t) {
   const c = t.category ? catById(t.category) : null;
   const _w = walletById(t.walletId);
+  const _to = t.toWalletId ? walletById(t.toWalletId) : null;
   const w = _w ? accountLabel(_w) : (t.walletName || '');
+  const isTr = t.type === 'transfer';
+  const sub = isTr
+    ? `${esc(w)} ← ${esc(_to ? accountLabel(_to) : 'حساب مش معروف')}`
+    : `${esc(w)}${c ? ' · ' + esc(c.name) : ''}`;
+  const ico = isTr ? '⇄' : t.type === 'income' ? '↙' : '↗';
+  const amtCls = isTr ? '' : t.type === 'income' ? 'plus' : 'minus';
+  const sign = isTr ? '' : t.type === 'income' ? '+' : '−';
   return `<div class="row">
-    <div class="ico">${t.type === 'income' ? '↙' : '↗'}</div>
-    <div class="rowmain"><b>${esc(t.note || (t.type === 'income' ? 'دخل' : 'مصروف'))}</b>
-      <small>${esc(w)}${c ? ' · ' + esc(c.name) : ''} · ${dayLabel(t.date)}</small></div>
-    <div class="amt ${t.type === 'income' ? 'plus' : 'minus'}">${t.type === 'income' ? '+' : '−'}${money(t.amount)}</div>
+    <div class="ico">${ico}</div>
+    <div class="rowmain"><b>${esc(t.note || (isTr ? 'تحويل' : t.type === 'income' ? 'دخل' : 'مصروف'))}</b>
+      <small>${sub} · ${dayLabel(t.date)}</small></div>
+    <div class="amt ${amtCls}">${sign}${money(t.amount)}</div>
   </div>`;
 }
 
@@ -2277,7 +2350,11 @@ function catTotals(d) {
     .sort((a, b) => b.total - a.total);
 }
 
-function toggleHide() { state.hidden = !state.hidden; render(); }
+function toggleHide() {
+  state.hidden = !state.hidden;
+  try { data.settings.hidden = state.hidden; save(); } catch (e) {}
+  render();
+}
 
 /* ---------------- wallets ---------------- */
 function viewWallets() {
@@ -2432,7 +2509,7 @@ function qaBankRow() {
     <span class="qt"><b>الصق رسالة بنك</b></span><span class="qchev">‹</span></button>`;
 }
 function quickAdd1() {
-  const amt = QA.amount ? money(Number(QA.amount) || 0) : '0';
+  const amt = QA.amount ? money(Number(QA.amount) || 0, true) : '0';
   openSheet(`<div class="c1amt">${amt}<i>ج.م</i></div>
   <div class="c1t">
     <button class="${QA.type === 'expense' ? 'on' : ''}" onclick="qaType1('expense')">مصروف</button>
@@ -2448,7 +2525,7 @@ function qaType1(t) { QA.type = t; quickAdd1(); }
 function quickAdd2() {
   const w = data.wallets[QA.wi] || data.wallets[0];
   const c = QA.cat ? catById(QA.cat) : null;
-  const amt = QA.amount ? money(Number(QA.amount) || 0) + ' ج.م' : '—';
+  const amt = QA.amount ? money(Number(QA.amount) || 0, true) + ' ج.م' : '—';
   openSheet(`<div class="rcpt">
     <div class="rh">فلوسي · ${QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف'}</div>
     <div class="rr"><span>المبلغ</span><b>${amt}</b></div>
@@ -2612,11 +2689,49 @@ function qaSegHtml() {
   const t = QA.type;
   return `<div class="qa-seg"><button class="${t === 'expense' ? 'on' : ''}" onclick="qaSetType('expense')">مصروف</button><button class="${t === 'income' ? 'on' : ''}" onclick="qaSetType('income')">دخل</button><button class="${t === 'transfer' ? 'on' : ''}" onclick="qaSetType('transfer')">تحويل</button></div>`;
 }
+function catAddHtml(inputId, draft, commit) {
+  return `<div class="catadd"><input id="${inputId}" autocomplete="off" autocapitalize="off" enterkeyhint="done" maxlength="18" placeholder="أو اكتب تصنيف جديد" value="${esc(draft || '')}" oninput="QA.catDraft=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();${commit}}"><button class="catgo" onclick="${commit}">ضيف</button></div>`;
+}
+function catAddFrom(inputId, draftKey, onPick) {
+  const el = document.getElementById(inputId);
+  const raw = (el ? el.value : (QA[draftKey] || '')).trim().replace(/\s+/g, ' ');
+  if (!raw) { if (el) el.focus(); return null; }
+  const name = raw.slice(0, 18);
+  let c = catByName(name);
+  const fresh = !c;
+  if (!c) { c = {id: uid(), name: name}; data.categories.push(c); save(); }
+  if (el) el.value = '';
+  if (draftKey) QA[draftKey] = '';
+  if (onPick) onPick(c, fresh);
+  return c;
+}
+function qaAfterCat() {
+  const p = document.getElementById('vsPick'); if (p) p.innerHTML = qaPickHtml();
+  const okAmt = Number(QA.amount) > 0 && QA.wi >= 0;
+  const ok = okAmt && (QA.type !== 'expense' || !!(QA.cat || QA.catName));
+  const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(okAmt);
+  const sm = document.getElementById('vsSum'); if (sm) sm.innerHTML = qaSumHtml(okAmt);
+  const b = document.getElementById('vsBtn'); if (b) b.disabled = !ok;
+}
+function qaCatAdd() {
+  catAddFrom('vsCatIn', 'catDraft', function (c, fresh) {
+    QA.cat = c.id; QA.catName = ''; QA.catDraft = '';
+    qaAfterCat();
+    if (fresh) toast('اتضافت فئة «' + c.name + '» واتختارت');
+  });
+}
+function rwCatAdd() {
+  catAddFrom('rwCatIn', '', function (c, fresh) {
+    state.rw.cat = c.id;
+    const box = document.getElementById('rwCat'); if (box) box.innerHTML = rwChips(c.id);
+    if (fresh) toast('اتضافت فئة «' + c.name + '» واتختارت');
+  });
+}
 function qaCatChips() {
   const cur = QA.cat || '';
   const known = data.categories.some(c => c.id === cur);
   const pending = !cur ? (QA.catName || '') : ((!known && cur) ? ((catById(cur) || {}).name || QA.catName || '') : '');
-  return `<button class="qa-chip ${(!cur && !pending) ? 'on' : ''}" onclick="qaSetCat('')">بدون تصنيف</button>` +
+  return `<button class="qa-chip" onclick="qaSetCat('')">بدون تصنيف</button>` +
     (pending ? `<button class="qa-chip on" onclick="qaSetCatName('${esc(pending)}')">${esc(pending)}</button>` : '') +
     data.categories.map(c => `<button class="qa-chip ${cur === c.id ? 'on' : ''}" onclick="qaSetCat('${c.id}')">${esc(c.name)}</button>`).join('');
 }
@@ -2624,7 +2739,7 @@ function qaPickHtml() {
   return `<div class="qa-row qa-type"><div class="qa-lab">النوع</div>${qaSegHtml()}</div>
   <div class="qa-row"><div class="qa-lab">${QA.type === 'transfer' ? 'من حساب' : 'الحساب'}</div><div class="qa-grid" id="vsAcct">${qaAcctGrid()}</div></div>
   ${QA.type === 'transfer' ? `<div class="qa-row"><div class="qa-lab">إلى حساب</div><div class="qa-grid">${qaAcctGrid2()}</div></div>` : ''}
-  ${QA.type === 'expense' ? `<div class="qa-row"><div class="qa-lab">التصنيف</div><div class="qa-chips" id="vsCat">${qaCatChips()}</div></div>` : ''}`;
+  ${QA.type === 'expense' ? `<div class="qa-row"><div class="qa-lab">التصنيف${(QA.cat || QA.catName) ? '' : ' · لازم'}</div><div class="qa-chips" id="vsCat">${qaCatChips()}</div>${catAddHtml('vsCatIn', QA.catDraft, 'qaCatAdd()')}</div>` : ''}`;
 }
 function qaFactsHtml() { return qaPickHtml(); }
 function qaCardHtml(ok) {
@@ -2636,7 +2751,7 @@ function qaCardHtml(ok) {
   const w2 = QA.type === 'transfer' ? (data.wallets.filter((x, i) => i !== QA.wi)[QA.ti] || null) : null;
   const who = w ? (accountLabel(w) + (w2 ? ' \u2190 ' + accountLabel(w2) : '')) : 'اختار الحساب';
   return `<div class="cw"><span>${t}${cn && QA.type === 'expense' ? ' · ' + esc(cn) : ''}</span><span>${esc(who)}</span></div>
-  <div class="ca">${ok ? money(Number(QA.amount)) : '0.00'}<i>ج.م</i></div>
+  <div class="ca">${ok ? money(Number(QA.amount), true) : '0.00'}<i>ج.م</i></div>
   <div class="cb"><span>الرصيد بعد العملية</span><b>${w ? money(after) + ' ج.م' : '—'}</b></div>`;
 }
 function qaSumHtml(ok) {
@@ -2653,15 +2768,16 @@ function qaFastRender() {
   QA.catName = p.catName || '';
   QA.auto = classifyCategory(QA.name || '');
   QA.wi = p.wi;
-  const ok = Number(QA.amount) > 0 && QA.wi >= 0;
+  const okAmt = Number(QA.amount) > 0 && QA.wi >= 0;
+  const ok = okAmt && (QA.type !== 'expense' || !!(QA.cat || QA.catName));
   const _sh0 = document.getElementById('sheet');
   const _st = _sh0 ? _sh0.scrollTop : 0;
   openSheet(`<div class="vx">
-  <div class="vcard" id="vsCard">${qaCardHtml(ok)}</div>
+  <div class="vcard" id="vsCard">${qaCardHtml(okAmt)}</div>
   <div class="vin"><input id="qaFast" autocomplete="off" placeholder="اكتب زي ما بتقول: قهوة ٢٥" value="${esc(QA.name || '')}" oninput="qaFastType(this.value)"></div>
   <div id="vsPick">${qaPickHtml()}</div>
   ${QA.pad ? qaPad() : ''}
-  <div class="vfoot"><div class="vsum" id="vsSum">${qaSumHtml(ok)}</div><button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button></div>
+  <div class="vfoot"><div class="vsum" id="vsSum">${qaSumHtml(okAmt)}</div><button class="vs" id="vsBtn" ${ok ? '' : 'disabled'} onclick="qaFastSave()">سجّل</button></div>
   <div class="vb" onclick="closeSheet();sub('sms')">الصق رسالة بنك</div>
   </div>`);
   const sh = document.getElementById('sheet');
@@ -2672,26 +2788,27 @@ function qaFastType(v) {
   const p = qaParse(v);
   QA.amount = p.amt ? String(p.amt) : ''; QA.type = p.type; QA.cat = p.cat; QA.wi = p.wi;
   QA.catName = p.catName || ''; QA.auto = classifyCategory(QA.name || '');
-  const ok = Number(QA.amount) > 0;
+  const okAmt = Number(QA.amount) > 0 && QA.wi >= 0;
   const _sh = document.getElementById('sheet'); const _st = _sh ? _sh.scrollTop : 0;
   const k = document.getElementById('vsPick'); if (k) k.innerHTML = qaPickHtml();
   if (_sh && _st) _sh.scrollTop = _st;
-  const a = document.getElementById('vsAmt'); if (a) a.innerHTML = (ok ? money(Number(QA.amount)) : '0.00') + '<i>ج.م</i>';
-  const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(ok && QA.wi >= 0);
-  const sm = document.getElementById('vsSum'); if (sm) sm.innerHTML = qaSumHtml(ok && QA.wi >= 0);
-  const b = document.getElementById('vsBtn'); if (b) b.disabled = !(Number(QA.amount) > 0 && QA.wi >= 0);
+  const a = document.getElementById('vsAmt'); if (a) a.innerHTML = (ok ? money(Number(QA.amount), true) : '0.00') + '<i>ج.م</i>';
+  const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(okAmt);
+  const sm = document.getElementById('vsSum'); if (sm) sm.innerHTML = qaSumHtml(okAmt);
+  const b = document.getElementById('vsBtn'); if (b) b.disabled = !(Number(QA.amount) > 0 && QA.wi >= 0 && (QA.type !== 'expense' || !!(QA.cat || QA.catName)));
 }
 function qaFastSave() {
   const p = qaParse(QA.name || ''); if (p.amt) QA.amount = String(p.amt);
   if (!(Number(QA.amount) > 0)) { dlgErr('اكتب المبلغ'); return; }
   if (QA.wi < 0) { const st = document.getElementById('vsAcct'); if (st) st.scrollIntoView({block: 'nearest', inline: 'nearest'}); dlgErr('اختار الحساب الأول'); return; }
+  if (QA.type === 'expense' && !QA.cat && !QA.catName) { dlgErr('اختار التصنيف — لازم نعرف المبلغ راح فين'); return; }
   qaSave();
 }
-function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.auto = ''; QA.pad = false; QA.pick = false; QA.wi = -1; qaFastRender(); }
+function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.catDraft = ''; QA.auto = ''; QA.pad = false; QA.pick = false; QA.wi = -1; qaFastRender(); }
 function quickAdd4() {
   const w = data.wallets[QA.wi] || data.wallets[0];
   const c = QA.cat ? catById(QA.cat) : null;
-  const amt = QA.amount ? money(Number(QA.amount) || 0) : '0';
+  const amt = QA.amount ? money(Number(QA.amount) || 0, true) : '0';
   openSheet(`<div class="stack">
     <button class="sc ${QA.type === 'expense' ? 'on' : ''}" style="transform:translateY(0) scale(1)" onclick="qaType1('expense');quickAdd4()">
       <span class="nm">مصروف</span><span class="am">${amt}<i>ج.م</i></span><span class="nm">${esc(c ? c.name : 'اختار تصنيف')} · ${esc(w ? w.name : '')}</span></button>
@@ -2898,16 +3015,16 @@ function quickAddOld() {
   </div>
   <button class="btn line" style="margin-top:10px" onclick="closeSheet();sub('sms')">الصق رسالة بنك</button>`);
 }
-const QA = {type: 'expense', amount: '', name: '', cat: '', catName: '', auto: '', wi: -1, ti: 1, pick: false};
+const QA = {type: 'expense', amount: '', name: '', cat: '', catName: '', catDraft: '', auto: '', wi: -1, ti: 1, pick: false};
 function qaOpen() {
-  QA.type = 'expense'; QA.amount = ''; QA.name = ''; QA.cat = ''; QA.wi = 0; QA.ti = 1;
+  QA.type = 'expense'; QA.amount = ''; QA.name = ''; QA.cat = ''; QA.catDraft = ''; QA.wi = 0; QA.ti = 1;
   qaRender();
 }
 function qaRender() {
   const w = data.wallets[QA.wi] || data.wallets[0];
   const w2 = data.wallets.filter((x, i) => i !== QA.wi)[QA.ti] || data.wallets.filter((x, i) => i !== QA.wi)[0];
   const cats = data.categories.slice(0, 8);
-  const amt = QA.amount ? money(Number(QA.amount) || 0) : '0';
+  const amt = QA.amount ? money(Number(QA.amount) || 0, true) : '0';
   const isT = QA.type === 'transfer';
   const SK = window.__qaSkin || 1;
   openSheet(`<div class="qawrap s${SK}">${SK === 3 ? `<div class="qprev"><span class="pchip">${isT ? 'تحويل' : QA.type === 'income' ? 'دخل' : 'مصروف'}</span><div class="pwl">${esc(w ? w.name : '')}</div><div class="pv">${amt}<i>ج.م</i></div><div class="pl">${isT ? 'إلى ' + esc(w2 ? w2.name : '') : 'المبلغ اللي هيتسجل'}</div></div>` : ''}<div class="qseg">
@@ -2943,7 +3060,7 @@ function qaKey(k) {
 }
 function qaDel() { QA.amount = QA.amount.slice(0, -1); qaRefresh(); }
 function qaRefresh() {
-  const html = (QA.amount ? money(Number(QA.amount) || 0) : '0') + '<i>ج.م</i>';
+  const html = (QA.amount ? money(Number(QA.amount) || 0, true) : '0') + '<i>ج.م</i>';
   const el = document.querySelector('.qamt .val') || document.querySelector('.qprev .pv');
   if (el) el.innerHTML = html;
 }
@@ -2960,7 +3077,7 @@ function qaSave() {
     if (!w2) { dlgErr('محتاج محفظتين'); return; }
     if (w.balance < amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
     w.balance -= amount; w2.balance += amount;
-    addTx({type: 'transfer', amount: amount, walletId: w.id, note: 'تحويل إلى ' + w2.name, category: ''});
+    addTx({type: 'transfer', amount: amount, walletId: w.id, toWalletId: w2.id, note: 'تحويل إلى ' + w2.name, category: ''});
   } else {
     if (QA.type === 'expense' && w.balance < amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
     w.balance += QA.type === 'income' ? amount : -amount;
@@ -3328,12 +3445,14 @@ document.addEventListener('focusin', (e) => {
 function openSheet(html) {
   document.getElementById('sheet').innerHTML = '<div class="grab"></div>' + html;
   document.getElementById('backdrop').classList.add('show');
+  try { chatFabUpdate(); } catch (e) {}
 }
 function closeSheet() {
   document.getElementById('backdrop').classList.remove('show');
   const _sh = document.getElementById('sheet'); if (_sh) _sh.className = 'sheet';
   document.getElementById('sheet').innerHTML = '';
   state.editId = null; state.sms = null; state.sheetKind = null;
+  try { chatFabUpdate(); } catch (e) {}
 }
 function backdropClose(e) { if (e.target.id === 'backdrop') closeSheet(); }
 /* ---------------- transactions ---------------- */
@@ -3353,6 +3472,71 @@ function openTransaction(type, walletId, pre) {
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveTransaction('${type}')">حفظ</button></div>`);
   setTimeout(() => { const el = document.getElementById('txAmount'); if (el) el.focus(); }, 140);
 }
+/* ---------------- تحويل بين الحسابات ---------------- */
+function cashWallet() { return moneyWallets().filter(w => walletGroup(w) === 'cash')[0] || null; }
+function openTransfer(pre) {
+  const ws = moneyWallets();
+  if (ws.length < 2) { dlgErr('محتاج محفظتين على الأقل'); return; }
+  const cw = cashWallet();
+  state.tr = {
+    from: (pre && pre.from) || '',
+    to: (pre && pre.to) || (cw ? cw.id : ''),
+    amount: (pre && pre.amount) || '',
+    note: (pre && pre.note) || ''
+  };
+  if (state.tr.from === state.tr.to) state.tr.from = '';
+  renderTransfer();
+}
+function trTiles(which) {
+  const cur = state.tr[which];
+  return moneyWallets().map(w => {
+    const sub = qaAcctSub(w);
+    return `<button class="qa-tile ${cur === w.id ? 'on' : ''}" onclick="trPick('${which}','${w.id}')">
+      <span class="qa-hd">${qaAcctMark(w)}${sub ? `<i class="qa-sub">${esc(sub)}</i>` : ''}</span>
+      <u class="qa-bal">${state.hidden ? '••••' : money(w.balance)}</u></button>`;
+  }).join('');
+}
+function trPick(which, id) {
+  if (which === 'from' && state.tr.to === id) state.tr.to = '';
+  if (which === 'to' && state.tr.from === id) state.tr.from = '';
+  state.tr[which] = id;
+  renderTransfer();
+}
+function trSum() {
+  const s = state.tr, from = walletById(s.from), to = walletById(s.to), amt = Number(s.amount) || 0;
+  const el = document.getElementById('trSum');
+  if (!el) return;
+  if (!from || !to || !(amt > 0)) { el.innerHTML = '<span class="subtle">اختار الحسابين والمبلغ</span>'; return; }
+  el.innerHTML = `<div class="kv"><span>${esc(accountLabel(from))} بعد التحويل</span><b>${money(nz(from.balance) - amt)} ج.م</b></div>
+    <div class="kv"><span>${esc(accountLabel(to))} بعد التحويل</span><b>${money(nz(to.balance) + amt)} ج.م</b></div>`;
+}
+function renderTransfer() {
+  const s = state.tr;
+  const cash = cashWallet();
+  openSheet(`<h3>تحويل بين الحسابات</h3>
+  <p class="shsub">من حساب لحساب — والسحب الكاش تحويل لحساب الكاش.</p>
+  <div class="qa-row" style="margin-top:6px"><div class="qa-lab">من حساب</div><div class="qa-grid">${trTiles('from')}</div></div>
+  <div class="qa-row"><div class="qa-lab">إلى حساب${cash ? ` <button class="link" style="font-size:11.5px" onclick="trPick('to','${cash.id}')">سحب كاش</button>` : ''}</div><div class="qa-grid">${trTiles('to')}</div></div>
+  <div class="field" style="margin-top:12px"><label>المبلغ (ج.م)</label>
+    <input id="trAmt" type="number" inputmode="decimal" step="0.01" value="${s.amount || ''}" placeholder="مثال: 500" oninput="state.tr.amount=this.value;trSum()"></div>
+  <div class="trfoot"><div id="trSum"></div>
+  <div class="actions" style="margin-top:8px;position:static"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="saveTransfer()">حوّل</button></div></div>`);
+  trSum();
+}
+function saveTransfer() {
+  const s = state.tr || {};
+  const from = walletById(s.from), to = walletById(s.to);
+  const amt = Number(s.amount);
+  if (!from) { dlgErr('اختار الحساب اللي هتسحب منه'); return; }
+  if (!to) { dlgErr('اختار الحساب اللي الفلوس رايحة له'); return; }
+  if (from.id === to.id) { dlgErr('الحسابين نفس الحساب'); return; }
+  if (!Number.isFinite(amt) || amt <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
+  if (from.type !== 'credit' && nz(from.balance) < amt) { dlgErr('الرصيد في ' + from.name + ' مش كفاية'); return; }
+  from.balance = nz(from.balance) - amt;
+  to.balance = nz(to.balance) + amt;
+  addTx({type: 'transfer', amount: amt, walletId: from.id, toWalletId: to.id, note: s.note || ('تحويل إلى ' + to.name), category: ''});
+  save(); closeSheet(); render(); toast('اتحوّل ' + money(amt) + ' ج.م إلى ' + to.name);
+}
 function saveTransaction(type) {
   const amount = Number(document.getElementById('txAmount').value);
   const w = walletById(document.getElementById('txWallet').value);
@@ -3361,6 +3545,7 @@ function saveTransaction(type) {
   const category = catEl ? catEl.value : '';
   if (!Number.isFinite(amount) || amount <= 0) { dlgErr('اكتب مبلغ صحيح'); return; }
   if (!w) { dlgErr('اختار الحساب اللي دفعت منه'); return; }
+  if (type === 'expense' && !category) { dlgErr('اختار التصنيف — كل مبلغ بيطلع لازم يتسجل رايح فين'); return; }
   const isCredit = w.type === 'credit';
   if (type === 'expense' && !isCredit && w.balance < amount) { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance += type === 'income' ? amount : -amount;
@@ -4192,9 +4377,9 @@ function viewChangelog() {
   <div class="note mt12">الإصدار الحالي ${esc(APP_VERSION)}. لو حابب تعرف أي حاجة اتغيرت، ارجع للصفحة دي.</div>`;
 }
 function viewCategories() {
-  return `<section class="greet"><h1>الفئات</h1><p>الفئات اللي بتقسم بيها مصاريفك.</p></section>
+  return `<section class="greet"><h1>الفئات</h1><p>دوس على أي فئة تغيّر اسمها أو تحذفها، وبتظهر على طول في اختيار التصنيف.</p></section>
   <div class="panel">
-    <div class="chips">${data.categories.map(c => `<span class="chip">${esc(c.name)}<button class="x" onclick="deleteCategory('${c.id}')">×</button></span>`).join('') || '<span class="subtle">مفيش فئات</span>'}</div>
+    <div class="chips">${data.categories.map(c => `<span class="chip"><span role="button" tabindex="0" onclick="catSheet('${c.id}')" style="cursor:pointer">${esc(c.name)}</span><button class="x" onclick="deleteCategory('${c.id}')">×</button></span>`).join('') || '<span class="subtle">مفيش فئات</span>'}</div>
     <div class="field" style="margin-top:14px"><label>فئة جديدة</label>
       <div style="display:flex;gap:8px"><input id="newCat" maxlength="18" placeholder="مثال: تعليم" onkeydown="if(event.key==='Enter')addCategory()">
       <button class="btn sm" style="flex:0 0 auto;padding:0 16px" onclick="addCategory()">إضافة</button></div>
@@ -4202,13 +4387,45 @@ function viewCategories() {
   </div>
   <div class="panel mt12">
     <b style="font-size:13.5px">أنواع الدخل</b>
-    <div class="chips" style="margin-top:10px">${(data.incomeTypes || []).map(t => `<span class="chip">${esc(t.name)}<button class="x" onclick="deleteIncomeType('${t.id}')">×</button></span>`).join('') || '<span class="subtle">مفيش أنواع</span>'}</div>
+    <div class="chips" style="margin-top:10px">${(data.incomeTypes || []).map(t => `<span class="chip"><span role="button" tabindex="0" onclick="incTypeSheet('${t.id}')" style="cursor:pointer">${esc(t.name)}</span><button class="x" onclick="deleteIncomeType('${t.id}')">×</button></span>`).join('') || '<span class="subtle">مفيش أنواع</span>'}</div>
     <div class="field" style="margin-top:14px"><label>نوع دخل جديد</label>
       <div style="display:flex;gap:8px"><input id="newIncType" maxlength="18" placeholder="مثال: بونص" onkeydown="if(event.key==='Enter')addIncomeType()">
       <button class="btn sm" style="flex:0 0 auto;padding:0 16px" onclick="addIncomeType()">إضافة</button></div>
     </div>
   </div>
   <div class="note mt16">لما تحذف فئة، العمليات القديمة بتفضل في السجل باسم «بدون فئة».</div>`;
+}
+function catSheet(id) {
+  const c = catById(id); if (!c) return;
+  openSheet(`<h3>${esc(c.name)}</h3><p class="shsub">غيّر الاسم أو احذف الفئة.</p>
+  <div class="field" style="margin-top:0"><label>اسم الفئة</label>
+    <input id="catName" maxlength="18" value="${esc(c.name)}" onkeydown="if(event.key==='Enter')renameCategory('${id}')"></div>
+  <div class="actions"><button class="btn line" onclick="deleteCategory('${id}')">احذف</button><button class="btn gold" onclick="renameCategory('${id}')">حفظ الاسم</button></div>`);
+  setTimeout(() => { const el = document.getElementById('catName'); if (el) { el.focus(); try { el.select(); } catch (e) {} } }, 140);
+}
+function renameCategory(id) {
+  const c = catById(id); if (!c) return;
+  const el = document.getElementById('catName');
+  const name = (el ? el.value : '').trim();
+  if (!name) { dlgErr('اكتب اسم الفئة'); return; }
+  if (data.categories.some(x => x.id !== id && x.name === name)) { dlgErr('الاسم ده موجود'); return; }
+  c.name = name; save(); closeSheet(); render(); toast('اتغيّر الاسم');
+}
+function incTypeSheet(id) {
+  const t = incomeTypeById(id); if (!t) return;
+  openSheet(`<h3>${esc(t.name)}</h3><p class="shsub">غيّر اسم النوع أو احذفه.</p>
+  <div class="field" style="margin-top:0"><label>اسم النوع</label>
+    <input id="incTypeName" maxlength="18" value="${esc(t.name)}" onkeydown="if(event.key==='Enter')renameIncomeType('${id}')"></div>
+  <div class="actions"><button class="btn line" onclick="deleteIncomeType('${id}')">احذف</button><button class="btn gold" onclick="renameIncomeType('${id}')">حفظ الاسم</button></div>`);
+  setTimeout(() => { const el = document.getElementById('incTypeName'); if (el) { el.focus(); try { el.select(); } catch (e) {} } }, 140);
+}
+function renameIncomeType(id) {
+  const t = incomeTypeById(id); if (!t) return;
+  const el = document.getElementById('incTypeName');
+  const name = (el ? el.value : '').trim();
+  if (!name) { dlgErr('اكتب اسم النوع'); return; }
+  if ((data.incomeTypes || []).some(x => x.id !== id && x.name === name)) { dlgErr('الاسم ده موجود'); return; }
+  t.name = name; save(); closeSheet(); render(); toast('اتغيّر الاسم');
 }
 function addCategory() {
   const el = document.getElementById('newCat');
@@ -4290,8 +4507,11 @@ function viewSettings() {
   <div class="panel">
     <div class="kv"><span>الإصدار</span><b>${esc(APP_VERSION)} · ${esc(APP_BUILD)}</b></div>
     <button class="btn line mt12" onclick="sub('changelog')">الجديد في التطبيق</button>
+    <button class="btn line mt8" style="margin-top:8px" onclick="openLegal('terms')">شروط الاستخدام</button>
+    <button class="btn line" style="margin-top:8px" onclick="openLegal('privacy')">سياسة الخصوصية</button>
+    <div class="kv" style="margin-top:12px"><span>المشغّل</span><b>Silver Pyramids Apps</b></div>
   </div>
-  <div class="note mt16">مفيش استرجاع لكلمة السر. لو نسيتها، الطريقة الوحيدة هي مسح البيانات.</div>`;
+  <div class="note mt16">كلمة السر متخزنة مشفّرة على جهازك، ومحدش يعرفها غيرك. لو نسيتها، استخدم كود الاسترجاع اللي عملته فوق، أو امسح البيانات وتبدأ من جديد.</div>`;
 }
 function saveName() {
   data.settings.name = (document.getElementById('stName').value || '').trim();
@@ -4422,7 +4642,8 @@ async function resetAll() {
 /* ---------------- bank SMS ---------------- */
 function arDigits(s) {
   return String(s).replace(/[\u0660-\u0669]/g, c => String.fromCharCode(48 + c.charCodeAt(0) - 0x0660))
-                  .replace(/[\u06F0-\u06F9]/g, c => String.fromCharCode(48 + c.charCodeAt(0) - 0x06F0));
+                  .replace(/[\u06F0-\u06F9]/g, c => String.fromCharCode(48 + c.charCodeAt(0) - 0x06F0))
+                  .replace(/[\u066B]/g, '.').replace(/\u066C/g, ',');
 }
 function openSheetSMS(pre) {
   state.sms = null;
@@ -4431,6 +4652,16 @@ function openSheetSMS(pre) {
   <div id="smsPreview"></div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="readSms()">اقرأ الرسالة</button></div>`);
   if (pre) setTimeout(() => { try { readSms(); } catch (e) {} }, 80);
+}
+function smsCleanName(s) {
+  return String(s || '')
+    .replace(/\s+(?:on|dated)\s+\d{1,4}[\/\-.]\d{1,2}[\/\-.]\d{2,4}.*$/i, '')
+    .replace(/\s*[.،,]\s*(?:available|balance|new balance|current balance|الرصيد|رصيدك|رصيد الحساب).*$/i, '')
+    .replace(/\s+(?:بتاريخ|يوم|الساعة|الساعه|عبر|بنجاح|وذلك|رقم)(?=\s|$|[.،,]).*$/, '')
+    .replace(/\s+ب(?:كارت|بطاقة|حساب)$/, '')
+    .replace(/\s*[.،,:\-]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim().slice(0, 34);
 }
 function parseSms(raw) {
   const t = arDigits(raw).replace(/\s+/g, ' ').trim();
@@ -4461,26 +4692,35 @@ function parseSms(raw) {
     if (bare) amount = parseFloat(bare[1].replace(/,/g, ''));
   }
 
-  const expWords = /(خصم|شراء|سحب|مدين|دفع|مسحوب|صادر|purchase|withdraw|debit|payment|charged|spent|paid)/i.test(t);
-  const incWords = /(ايداع|إيداع|اضافه|إضافة|وارد|استلام|راتب|تحويل وارد|deposit|credit|received|refund|added)/i.test(t);
-  const type = expWords ? 'expense' : incWords ? 'income' : null;
+  const incWords = /(ايداع|إيداع|اضافه|إضافة|وارد|استلام|استلمت|تم اضافة|تم إضافة|راتب|مرتب|استرداد|حوالة واردة|تحويل وارد|deposit|credit of|credited|received|refund|added|cashback)/i.test(t)
+    || /(?:تحويل|حوالة)[^.]{0,40}(?:إلى|الى|ل)\s*حسابك/i.test(t)
+    || /to your account/i.test(t);
+  const expWords = /(خصم|سحب|شراء|مدين|دفع|مسحوب|صادر|حوالة صادرة|تحويل صادر|تم تحويل|purchase|withdraw|debit|payment|charged|spent|paid|atm|was used|used for|transaction of)/i.test(t);
+  const type = incWords ? 'income' : expWords ? 'expense' : null;
 
   let bank = '';
   const bk = [[/الاهلي|الأهلي|nbe|national bank/i, 'nbe'], [/بنك مصر|banque misr/i, 'bm'],
-              [/القاهره|القاهرة|banque du caire|bdc/i, 'bdc'], [/qnb/i, 'qnb'], [/العربي|arab bank/i, 'arab']];
+              [/القاهره|القاهرة|banque du caire|bdc/i, 'bdc'], [/qnb/i, 'qnb'], [/العربي|arab bank/i, 'arab'],
+              [/\bcib\b|البنك التجاري الدولي|commercial international/i, 'cib'],
+              [/المصرف المتحد|united bank/i, 'united'], [/العربي الافريقي|العربي الأفريقي|aaib/i, 'aaib'],
+              [/فوري|fawry/i, 'fawry'], [/تيلدا|telda/i, 'telda']];
   for (const [r2, k] of bk) { if (r2.test(t)) { bank = k; break; } }
 
-  let note = 'رسالة بنك';
-  const mm = /\bat\s+([A-Z0-9][A-Z0-9 &.'\-]{2,26})/i.exec(t);
-  if (mm) note = mm[1].trim();
-  if (note === 'رسالة بنك') {
-    const ma = /(?:لدى|عند|من متجر|متجر|فرع)\s+([^.,:;\n]{2,40})/.exec(t);
-    if (ma) note = ma[1].trim().split(/\s+(?:بتاريخ|يوم|الساعة|الساعه|في|على|من)\s+/)[0].trim().slice(0, 26);
-  }
-  if (note === 'رسالة بنك') {
-    const mw = /(?:تحويل|دفع|شراء)\s+(?:الي|إلى|لـ|ل)\s+([^.,:;\n]{2,26})/.exec(t);
-    if (mw) note = mw[1].trim();
-  }
+  const BADNAME = /^(?:حسابك|بطاقتك|كارتك|محفظتك|حساب|بطاقة|كارت|محفظة|your account|your card|account|card)(?=\s|$|[.،,])/i;
+  const ACCOUNTREF = /(ينتهي|المنتهي|تنتهي|ending|ends|\*{2,}|رقم البطاقة|رقم الكارت)/i;
+  const pickName = (re) => {
+    const m = re.exec(t);
+    if (!m) return '';
+    let v = smsCleanName(m[1]);
+    if (ACCOUNTREF.test(v)) v = smsCleanName(v.split(ACCOUNTREF)[0]);
+    if (!v || BADNAME.test(v) || /^\d{4}$/.test(v)) return '';
+    return v;
+  };
+  let note = '';
+  if (!note) note = pickName(/(?:إلى|الى|to)\s+(?:رقم\s+|حساب\s+|account\s+)?([^.,:;\n]{2,40})/i);
+  if (!note) note = pickName(/(?:من|from)\s+(?:رقم\s+)?([^.,:;\n]{2,40})/i);
+  if (!note) note = pickName(/\bat\s+([A-Za-z0-9][^.,:;\n]{1,34})/i);
+  if (!note) note = pickName(/(?:لدى|عند|من متجر|متجر|فرع)\s+([^.,:;\n]{2,40})/);
 
   let sender = '';
   const sm = /^\s*([^:\n]{2,24}):/.exec(t);
@@ -4573,8 +4813,9 @@ function applySmsTx(rec) {
   const w = walletById(rec.walletId);
   if (!w) return null;
   const amount = nz(rec.amount);
+  const catId = rec.cat || '';
   w.balance += rec.type === 'income' ? amount : -amount;
-  return addTx({type: rec.type, amount: amount, walletId: w.id, note: rec.note || 'من رسالة', category: '', date: rec.date || undefined});
+  return addTx({type: rec.type, amount: amount, walletId: w.id, note: rec.note || 'من رسالة', category: rec.type === 'expense' ? catId : '', date: rec.date || undefined});
 }
 function smsIngest(raw, sender, opts) {
   const quiet = opts && opts.quiet;
@@ -4587,12 +4828,14 @@ function smsIngest(raw, sender, opts) {
   const p = parseSms(text);
   p.senderKey = smsSenderKey(sender || p.sender || '');
   const w = smsResolveAccount(p);
-  const confident = p.amount != null && p.amount > 0 && !!p.type && !!w;
+  const guessCat = p.type === 'expense' ? (classifyCategory((p.note || '') + ' ' + text) || '') : '';
+  const hasWhere = !!(p.note || guessCat);
+  const confident = p.amount != null && p.amount > 0 && !!p.type && !!w && (p.type === 'income' || hasWhere);
   const rec = {
     id: uid(), hash: hash, raw: text.slice(0, 700), at: new Date().toISOString(),
     amount: p.amount, type: p.type || 'expense', note: p.note || '', last4: p.last4 || '',
     bank: p.bank || '', date: p.date || null, walletId: w ? w.id : '',
-    status: confident ? 'filed' : 'review', txId: ''
+    cat: guessCat, status: confident ? 'filed' : 'review', txId: ''
   };
   if (confident) { const tx = applySmsTx(rec); if (tx) rec.txId = tx.id; else rec.status = 'review'; }
   data.smsInbox.unshift(rec);
@@ -4691,22 +4934,36 @@ function smsUndo(id) {
   rec.status = 'undone'; rec.txId = '';
   save(); render(); toast('اتشالت');
 }
+function rwTiles(cur) {
+  return moneyWallets().map(w => {
+    const sub = qaAcctSub(w);
+    return `<button class="qa-tile ${cur === w.id ? 'on' : ''}" onclick="state.rw.wid='${w.id}';document.getElementById('rwAcct').innerHTML=rwTiles('${w.id}')">
+      <span class="qa-hd">${qaAcctMark(w)}${sub ? `<i class="qa-sub">${esc(sub)}</i>` : ''}</span>
+      <u class="qa-bal">${state.hidden ? '••••' : money(w.balance)}</u></button>`;
+  }).join('');
+}
+function rwChips(cur) {
+  return `<button class="qa-chip" onclick="state.rw.cat='';document.getElementById('rwCat').innerHTML=rwChips('')">بدون تصنيف</button>` +
+    data.categories.map(c => `<button class="qa-chip ${cur === c.id ? 'on' : ''}" onclick="state.rw.cat='${c.id}';document.getElementById('rwCat').innerHTML=rwChips('${c.id}')">${esc(c.name)}</button>`).join('');
+}
 function smsReview(id) {
   const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
   if (!rec) return;
   state.smsRec = rec;
   const p = parseSms(rec.raw);
   const cur = rec.walletId || (smsResolveAccount(p) || {}).id || '';
-  const opts = '<option value="">اختار الحساب</option>' + data.wallets.map(w => `<option value="${w.id}" ${w.id === cur ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
-  openSheet(`<h3>راجع الرسالة</h3><p class="shsub">${esc(rec.raw.slice(0, 140))}</p>
-  <div class="field"><label>النوع</label><div class="chips">
+  state.rw = {id: rec.id, wid: cur, cat: rec.cat || ''};
+  openSheet(`<h3>راجع الرسالة</h3><p class="shsub">${esc(rec.raw.slice(0, 150))}</p>
+  <div class="field" style="margin-top:0"><label>النوع</label><div class="chips">
     <button class="chip ${rec.type === 'expense' ? 'on' : ''}" onclick="smsSetType('${rec.id}','expense')">مصروف</button>
     <button class="chip ${rec.type === 'income' ? 'on' : ''}" onclick="smsSetType('${rec.id}','income')">دخل</button>
   </div></div>
   <div class="field"><label>المبلغ</label><input id="smsRwAmount" type="number" inputmode="decimal" step="0.01" value="${rec.amount != null ? rec.amount : ''}" placeholder="اكتب المبلغ"></div>
-  <div class="field"><label>البيان</label><input id="smsRwNote" maxlength="60" value="${esc(rec.note || '')}"></div>
-  <div class="field"><label>الحساب</label><select id="smsRwWallet">${opts}</select></div>
+  <div class="field"><label>المبلغ راح فين</label><input id="smsRwNote" maxlength="60" value="${esc(rec.note || '')}" placeholder="مثال: كارفور"></div>
+  <div class="qa-row"><div class="qa-lab">الحساب</div><div class="qa-grid" id="rwAcct">${rwTiles(cur)}</div></div>
+  <div class="qa-row"><div class="qa-lab">التصنيف</div><div class="qa-chips" id="rwCat">${rwChips(rec.cat || '')}</div><div class="catadd"><input id="rwCatIn" autocomplete="off" autocapitalize="off" enterkeyhint="done" maxlength="18" placeholder="أو اكتب تصنيف جديد" onkeydown="if(event.key==='Enter'){event.preventDefault();rwCatAdd()}" oninput="state.rwDraft=this.value"><button class="catgo" onclick="rwCatAdd()">ضيف</button></div></div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">بعدين</button><button class="btn gold" onclick="smsConfirm('${rec.id}')">سجّل الرسالة</button></div>`);
+  const _sh = document.getElementById('sheet'); if (_sh) _sh.classList.add('rws');
 }
 function smsSetType(id, t) {
   const rec = (data.smsInbox || []).filter(x => x.id === id)[0];
@@ -4716,13 +4973,14 @@ function smsSetType(id, t) {
   if (btns[0]) btns[0].classList.toggle('on', t === 'expense');
   if (btns[1]) btns[1].classList.toggle('on', t === 'income');
 }
-function smsFile(rec, amount, note, wid) {
+function smsFile(rec, amount, note, wid, cat) {
   if (!rec) return false;
   if (!(Number(amount) > 0)) return false;
   if (!walletById(wid)) return false;
   rec.amount = Number(amount);
   rec.note = (note || '').trim() || rec.note;
   rec.walletId = wid;
+  if (cat !== undefined) rec.cat = cat || '';
   const tx = applySmsTx(rec);
   if (tx) { rec.txId = tx.id; rec.status = 'filed'; }
   save(); render();
@@ -4733,10 +4991,12 @@ function smsConfirm(id) {
   if (!rec) return;
   const amount = Number((document.getElementById('smsRwAmount') || {}).value);
   const note = ((document.getElementById('smsRwNote') || {}).value || '').trim();
-  const wid = ((document.getElementById('smsRwWallet') || {}).value || '');
+  const rw = (state.rw && state.rw.id === id) ? state.rw : {wid: '', cat: ''};
+  const wid = rw.wid || '';
   if (!(amount > 0)) { dlgErr('اكتب المبلغ'); return; }
   if (!walletById(wid)) { dlgErr('اختار الحساب'); return; }
-  if (!smsFile(rec, amount, note, wid)) { dlgErr('مش عارف أسجلها'); return; }
+  if (rec.type === 'expense' && !note && !rw.cat) { dlgErr('اكتب المبلغ راح فين أو اختار تصنيف'); return; }
+  if (!smsFile(rec, amount, note, wid, rw.cat)) { dlgErr('مش عارف أسجلها'); return; }
   closeSheet(); toast('اتسجلت من الرسالة');
 }
 function smsPasteGo() {
@@ -4796,7 +5056,105 @@ function viewSms() {
     <span class="qt"><b>••${esc(l4)}</b><small style="display:block;color:var(--muted);font-size:11.5px">لسه مش مربوط بحساب</small></span><span class="qchev">‹</span></button>`).join('')}</div>` : ''}
   <div class="sec"><h2>من الرسايل</h2><span class="subtle">${filed.length} مسجلة${review.length ? ' · ' + review.length + ' للمراجعة' : ''}</span></div>
   <div class="panel">${rows || '<div class="empty"><b>مفيش رسايل لسه</b>لما توصلك رسالة من البنك، الصقها فوق أو ابعت الاختصار.</div>'}</div>
-  <div class="note mt16"><b>إزاي تخلّيها لوحدها:</b> اعمل اختصار في تطبيق «الاختصارات» بينسخ نص الرسالة على الكليب بورد ويفتح التطبيق، وشغّله من «الأتمتة» على أي رسالة جاية — التطبيق هيسألك «أسجلها؟» أول ما تفتحه.</div>`;
+  <div class="panel mt12">
+    <b style="font-size:13.5px">الربط التلقائي</b>
+    <p class="subtle" style="font-size:12px;line-height:1.55;margin:6px 0 10px">رسالة البنك تتحول لعملية من غير ما تنسخها: الاختصار على الموبايل بينسخ نص الرسالة لوحده، وأول ما تفتح التطبيق بيسألك «أسجلها؟» ويوريك المبلغ والحساب.</p>
+    <div class="kv"><span>آخر رسالة وصلت</span><b>${inbox.length ? dayLabel(inbox[0].at) : 'مفيش لسه'}</b></div>
+    <div class="kv"><span>الرسايل اللي محتاجة مراجعة</span><b>${review.length ? review.length : 'مفيش'}</b></div>
+    <button class="btn gold" style="width:100%;margin-top:10px" onclick="smsSetup()">طريقة إضافة الشورت كات</button>
+    <button class="btn line" style="width:100%;margin-top:8px" onclick="smsDemo()">جرّبها برسالة تجريبية</button>
+  </div>
+  <div class="note mt16">جرّب برسالة تجريبية وشوف التطبيق بيقراها إزاي — مفيش حاجة هتتسجل غير لما تدوس تأكيد.</div>`;
+}
+const LEGAL = {
+  terms: {
+    ar: {
+      title: 'شروط الاستخدام',
+      sub: 'باختصار: أداة على جهازك، مش بنك ومش نصيحة مالية.',
+      body: [
+        '<b>١. التطبيق إيه.</b> «فلوسي» أداة شخصية لتسجيل فلوسك، بتشتغل على جهازك انت ومحتاجة انت اللي تسجل أو توافق على كل عملية.',
+        '<b>٢. مش خدمة مالية.</b> احنا مش بنك ومش شركة تحويل فلوس، ومش بنقدم نصيحة مالية ولا استثمارية ولا ضريبية. الأرقام والتحليلات اللي بتشوفها ناتجة عن اللي انت سجلته بنفسك.',
+        '<b>٣. رسايل البنك.</b> التطبيق بيقرا نص رسالة البنك اللي بتوصله (من الحافظة أو من الاختصار اللي انت عملته). هو مش متوصل بأي بنك، ومش بيبعت ولا بيستقبل حاجة من البنك، والرصيد المكتوب في الرسالة مش بيتحقق منه. راجع تطبيق البنك دايماً قبل أي قرار.',
+        '<b>٤. انت المسؤول.</b> صحة اللي بتسجله ومراجعته مسؤوليتك. التطبيق بيسأل لما مش متأكد، وبيوقف أي مصروف من غير تصنيف، بس القرار الأخير ليك.',
+        '<b>٥. بياناتك على جهازك.</b> مفيش سيرفر عندنا. لو مسحت بيانات المتصفح أو ضاع الجهاز، محدش يقدر يرجّعلك البيانات. نزّل نسخة احتياطية كل فترة واحتفظ بيها.',
+        '<b>٦. من غير ضمانات.</b> التطبيق بيقدَّم «زي ما هو». بنحاول نصلح أي خطأ، ومش مسؤولين عن أي خسارة أو قرار اتاخد بناءً على أرقامه.',
+        '<b>٧. لو مش موافق</b> على الكلام ده، متستخدمش التطبيق.',
+        '<span class="who">المشغّل: Silver Pyramids Apps<br>آخر تحديث: يناير ٢٠٢٧</span>'
+      ]
+    },
+    en: {
+      title: 'Terms of use',
+      sub: 'Short version: a tool on your own device. Not a bank, not financial advice.',
+      body: [
+        '<b>1. What this is.</b> Folosi is a personal money-tracking tool that runs on your device. You record or confirm every entry yourself.',
+        '<b>2. Not a financial service.</b> We are not a bank or a money-transfer service, and we do not give financial, investment or tax advice. Every number and total you see comes from what you entered.',
+        '<b>3. Bank messages.</b> The app reads the text of a bank message you hand it (from the clipboard or from a shortcut you set up). It is not connected to any bank, sends nothing to a bank and receives nothing from one, and the balance written in a message is not verified. Always check your bank app before acting.',
+        '<b>4. You are responsible</b> for what you record and for reviewing it. The app asks when it is unsure and refuses an expense with no category, but the final decision is yours.',
+        '<b>5. Your data stays on your device.</b> We run no server. If you clear your browser data or lose the device, the data cannot be recovered by anyone. Export a backup and keep it.',
+        '<b>6. No warranty.</b> The app is provided as is. We try to fix faults, and we are not liable for any loss or decision made from its numbers.',
+        '<b>7. If you do not agree</b> with these terms, do not use the app.',
+        '<span class="who">Operated by Silver Pyramids Apps<br>Last updated: January 2027</span>'
+      ]
+    }
+  },
+  privacy: {
+    ar: {
+      title: 'سياسة الخصوصية',
+      sub: 'مفيش حساب عندنا ومفيش سيرفر، وكل حاجة على جهازك.',
+      body: [
+        '<b>١. فين بياناتك.</b> المحافظ، العمليات، الفئات، رسايل البنك والإعدادات كلها متخزنة في متصفح جهازك انت. مفيش حساب عندنا ومفيش سيرفر بتاعنا بيستقبل حاجة.',
+        '<b>٢. مفيش إرسال.</b> التطبيق مش بيبعت أي بيانات لأي مكان: مفيش تحليلات، مفيش تتبع، مفيش إعلانات، ومفيش أدوات بتتبعتلنا تقارير.',
+        '<b>٣. رسايل البنك.</b> بتتقري على جهازك وبتتحفظ على جهازك زي أي عملية كتبتها بإيدك. مش بنتوصل بالبنك ولا بنطلب منك بيانات دخول البنك.',
+        '<b>٤. كلمة السر.</b> متخزنة مشفّرة (هاش) على جهازك. احنا مش بنعرفها ومش بنقدر نرجّعها، والاسترجاع بيكون بكود انت عملته.',
+        '<b>٥. مفيش مشاركة.</b> مفيش بيع أو مشاركة لأي بيانات مع أي طرف تالت.',
+        '<b>٦. لو مسحت.</b> مسح بيانات المتصفح أو التطبيق بيمسح البيانات نهائي. النسخة الاحتياطية مسؤوليتك.',
+        '<span class="who">المشغّل: Silver Pyramids Apps<br>آخر تحديث: يناير ٢٠٢٧</span>'
+      ]
+    },
+    en: {
+      title: 'Privacy policy',
+      sub: 'No account with us, no server, everything on your device.',
+      body: [
+        '<b>1. Where your data is.</b> Wallets, transactions, categories, bank messages and settings are stored in your own device browser. We hold no account for you and run no server that receives anything.',
+        '<b>2. Nothing is sent.</b> The app transmits no data anywhere: no analytics, no tracking, no ads, no crash reporting to us.',
+        '<b>3. Bank messages.</b> They are read on your device and stored there like any entry you typed. We never connect to your bank and never ask for your bank login.',
+        '<b>4. Password.</b> Stored as a hash on your device. We cannot read it and cannot recover it; recovery uses a code you generated.',
+        '<b>5. No sharing.</b> No data is sold or shared with any third party.',
+        '<b>6. Deletion.</b> Clearing your browser or app data deletes everything permanently. Backups are your responsibility.',
+        '<span class="who">Operated by Silver Pyramids Apps<br>Last updated: January 2027</span>'
+      ]
+    }
+  }
+};
+function openLegal(which, lang) {
+  const L = LEGAL[which] || LEGAL.terms;
+  const lg = lang === 'en' ? 'en' : 'ar';
+  const c = L[lg];
+  openSheet(`<div class="lgwrap"${lg === 'en' ? ' dir="ltr"' : ''}>
+  <h3>${esc(c.title)}</h3><p class="shsub">${esc(c.sub)}</p>
+  <div class="chips" style="margin:2px 0 12px">
+    <button class="chip ${lg === 'ar' ? 'on' : ''}" onclick="openLegal('${which}','ar')">عربي</button>
+    <button class="chip ${lg === 'en' ? 'on' : ''}" onclick="openLegal('${which}','en')">English</button>
+  </div>
+  <div class="lgtext">${c.body.map(function (x) { return '<p>' + x + '</p>'; }).join('')}</div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="closeSheet()">تمام</button></div>`);
+}
+function smsSetup() {
+  openSheet(`<h3>طريقة إضافة الشورت كات</h3><p class="shsub">مرة واحدة بس، وبعدها رسايل بنكك توصل لوحدها.</p>
+  <ol class="steps">
+    <li>افتح تطبيق <b>«الاختصارات»</b> <i class="en">Shortcuts</i>، وروح على <b>«الأتمتة»</b> <i class="en">Automation</i>، ودوس <b>+</b> فوق.</li>
+    <li>اختار <b>«رسالة»</b> <i class="en">Message</i>.</li>
+    <li>في <b>«الرسالة تحتوي على»</b> <i class="en">Message Contains</i> اكتب كلمة في رسايل بنكك، زي <b>CIB</b> أو <b>بنك مصر</b>. وسيب <b>«من»</b> <i class="en">Sender</i> فاضي.</li>
+    <li>بدّل <b>«اسأل قبل التشغيل»</b> <i class="en">Ask Before Running</i> لـ <b>«تشغيل فورًا»</b> <i class="en">Run Immediately</i>، ودوس <b>تم</b>.</li>
+    <li>دوس <b>«إضافة إجراء»</b> <i class="en">Add Action</i>، واختار <b>«نسخ إلى الحافظة»</b> <i class="en">Copy to Clipboard</i>. مفيش إجراء تاني مطلوب.</li>
+    <li>ارجع هنا ودوس <b>«جرّبها»</b> تحت. أول ما تفتح البرنامج هتلاقي شريط فيه المبلغ والحساب، دوسة واحدة ويتسجل.</li>
+  </ol>
+  <div class="note" style="margin-top:4px">آيفون مش بيسمح للاختصار يكتب جوه التطبيق، فبينسخ نص الرسالة بس، والبرنامج بيلقطها أول ما تفتحه. ومش بيسمح تختار «أي بنك»، عشان كده بنستخدم «الرسالة تحتوي على». كرر الخطوات لكل بنك عندك.</div>
+  <div class="actions"><button class="btn line" onclick="closeSheet()">تمام</button><button class="btn gold" onclick="smsDemo()">جرّبها</button></div>`);
+}
+function smsDemo() {
+  openSheetSMS('CIB: تم خصم مبلغ 250.00 جنيه من كارت ينتهي بـ 1234 لدى CARREFOUR. الرصيد المتاح 4,750.00 جنيه');
 }
 function readSms() {
   const raw = document.getElementById('smsText').value;
@@ -4949,6 +5307,10 @@ function endSplash() {
 /* ---------------- boot ---------------- */
 state.unlocked = false;
 bootAccounts();
+try {
+  const _s = sessionGet();
+  if (_s) { useUser(_s.uid); state.unlocked = true; sessionRenew(); }
+} catch (e) {}
 render();
 startSplash();
 try {

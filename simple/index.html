@@ -726,6 +726,10 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .actions .btn{flex:1}
 .dangerzone{margin-top:10px}
 .dangerzone button{width:100%;padding:12px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px}
+.opt{margin-top:14px;border:1px dashed rgba(201,164,92,.55);border-radius:16px;padding:12px 13px 13px;background:rgba(201,164,92,.05)}
+.opt-hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:5px}
+.opt-tag{font-size:10px;font-weight:800;letter-spacing:.02em;color:#8a6a30;background:rgba(201,164,92,.20);border-radius:999px;padding:2px 8px}
+.opt-tx{margin:0 0 10px;font-size:12px;line-height:1.65;color:var(--muted)}
 .clipbar{position:fixed;left:12px;right:12px;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 46px);max-width:406px;margin:0 auto;z-index:55;background:var(--paper);border-radius:18px;padding:11px 12px 11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(16,27,44,.18);animation:up .18s ease-out}
 .clipbar .cbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .clipbar .cbh{font-size:12.5px;font-weight:700;color:var(--ink)}
@@ -1024,8 +1028,8 @@ input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
 /* ============================================================
    فكة (Fakka) — simple build
    ============================================================ */
-const APP_VERSION = '2.3.6';
-const APP_BUILD = '2027-01-02.26';
+const APP_VERSION = '2.3.7';
+const APP_BUILD = '2027-01-02.27';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -5304,16 +5308,18 @@ function openLegal(which, lang) {
   <div class="actions"><button class="btn gold" onclick="closeSheet()">تمام</button></div>`);
 }
 function smsSetup() {
-  openSheet(`<h3>طريقة إضافة الشورت كات</h3><p class="shsub">مرة واحدة بس، وبعدها رسايل بنكك توصل لوحدها.</p>
+  openSheet(`<h3>رسايل البنك لوحدها</h3><p class="shsub">مرة واحدة بس، وبعدها مفيش نسخ ولا لزق.</p>
   <ol class="steps">
-    <li>افتح تطبيق <b>«الاختصارات»</b> <i class="en">Shortcuts</i>، وروح على <b>«الأتمتة»</b> <i class="en">Automation</i>، ودوس <b>+</b> فوق.</li>
-    <li>اختار <b>«رسالة»</b> <i class="en">Message</i>.</li>
-    <li>في <b>«الرسالة تحتوي على»</b> <i class="en">Message Contains</i> اكتب كلمة في رسايل بنكك، زي <b>CIB</b> أو <b>بنك مصر</b>. وسيب <b>«من»</b> <i class="en">Sender</i> فاضي.</li>
-    <li>بدّل <b>«اسأل قبل التشغيل»</b> <i class="en">Ask Before Running</i> لـ <b>«تشغيل فورًا»</b> <i class="en">Run Immediately</i>، ودوس <b>تم</b>.</li>
-    <li>دوس <b>«إضافة إجراء»</b> <i class="en">Add Action</i>، واختار <b>«نسخ إلى الحافظة»</b> <i class="en">Copy to Clipboard</i>. مفيش إجراء تاني مطلوب.</li>
-    <li>ارجع هنا ودوس <b>«جرّبها»</b> تحت. أول ما تفتح البرنامج هتلاقي شريط فيه المبلغ والحساب، دوسة واحدة ويتسجل.</li>
+    <li><b>اعمل الأتمتة مرة واحدة.</b> الأتمتة مش بتتنسخ مع الاختصار، لازم تتعمل بإيدك على الموبايل: افتح <b>«الاختصارات»</b> <i class="en">Shortcuts</i> ← <b>«الأتمتة»</b> <i class="en">Automation</i> ← <b>+</b> ← <b>«رسالة»</b> <i class="en">Message</i> ← في «الرسالة تحتوي على» اكتب اسم بنكك زي <b>CIB</b> ← بدّل «اسأل قبل التشغيل» لـ <b>«تشغيل فورًا»</b> ← <b>«إضافة إجراء»</b> ← <b>«نسخ إلى الحافظة»</b> <i class="en">Copy to Clipboard</i> ← <b>تم</b>.</li>
+    <li><b>لو آيفون سأل عن الاختصارات غير الموثوقة:</b> <b>الإعدادات</b> ← <b>الاختصارات</b> ← فعّل <b>«السماح بالاختصارات غير الموثوقة»</b> <i class="en">Allow Untrusted Shortcuts</i>. السطر ده بس.</li>
+    <li><b>بعد كده كل رسالة بنك بتستناك جوه فكة:</b> أول ما تفتح البرنامج هتلاقي كارت فيه المبلغ والحساب، دوسة واحدة ويتسجل.</li>
   </ol>
-  <div class="note" style="margin-top:4px">آيفون مش بيسمح للاختصار يكتب جوه التطبيق، فبينسخ نص الرسالة بس، والبرنامج بيلقطها أول ما تفتحه. ومش بيسمح تختار «أي بنك»، عشان كده بنستخدم «الرسالة تحتوي على». كرر الخطوات لكل بنك عندك.</div>
+  <div class="note" style="margin-top:4px">كرر الأتمتة لكل بنك عندك، وغيّر كلمة «تحتوي على» لاسمه.</div>
+  <div class="opt">
+    <div class="opt-hd">اختصار جاهز <span class="opt-tag">اختياري</span></div>
+    <p class="opt-tx">بيوفر عليك دوسة واحدة في الأتمتة: بدل «إضافة إجراء ← نسخ إلى الحافظة» تختار <b>«تشغيل الاختصار»</b> وتختار <b>فكة</b>. لو آيفون رفض ينزّله، كمّل بالخطوة الأولى اللي فوق — شغالة ومش ناقصة حاجة.</p>
+    <a class="btn line" style="display:block;text-align:center;text-decoration:none" href="./bank.shortcut" download>نزّل الاختصار (اختياري)</a>
+  </div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">تمام</button><button class="btn gold" onclick="smsDemo()">جرّبها</button></div>`);
 }
 function smsDemo() {

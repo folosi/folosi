@@ -726,6 +726,21 @@ main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);f
 .actions .btn{flex:1}
 .dangerzone{margin-top:10px}
 .dangerzone button{width:100%;padding:12px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px}
+.nbanner{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);max-width:406px;margin:0 auto;z-index:145;
+  display:flex;align-items:center;gap:10px;padding:11px 12px 11px 13px;border-radius:18px;background:rgba(16,27,44,.96);color:#f4f1ea;
+  box-shadow:0 14px 34px rgba(11,22,40,.34);border:1px solid rgba(201,164,92,.28);
+  transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.16,1,.3,1),opacity .28s ease}
+.nbanner.on{transform:none;opacity:1;pointer-events:auto}
+.nbanner .nbic{flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;display:inline-flex}
+.nbanner .nbtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nbanner .nbtx b{font-size:11.5px;font-weight:800;color:#e9c77f;letter-spacing:.02em}
+.nbanner .nbtx span{font-size:12.5px;line-height:1.5;color:#f4f1ea}
+.nbanner .nbx{flex:none;font:inherit;font-size:16px;line-height:1;color:rgba(244,241,234,.55);background:transparent;border:0;padding:6px 2px;cursor:pointer}
+.blrow{display:grid;grid-template-columns:1fr auto;grid-column-gap:10px;row-gap:7px;width:100%;text-align:right;background:var(--surface);border:0;border-radius:14px;padding:11px 13px;margin-bottom:8px;font:inherit;cursor:pointer}
+.bln{font-size:13.5px;font-weight:700;color:var(--ink)}
+.blv{font-size:12px;color:var(--muted);direction:ltr}
+.blbar{grid-column:1 / -1;display:block;height:5px;border-radius:999px;background:rgba(16,27,44,.08);overflow:hidden}
+.blbar b{display:block;height:100%;border-radius:999px;background:#c9a45c}
 .opt{margin-top:14px;border:1px dashed rgba(201,164,92,.55);border-radius:16px;padding:12px 13px 13px;background:rgba(201,164,92,.05)}
 .opt-hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:5px}
 .opt-tag{font-size:10px;font-weight:800;letter-spacing:.02em;color:#8a6a30;background:rgba(201,164,92,.20);border-radius:999px;padding:2px 8px}
@@ -1028,8 +1043,8 @@ input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
 /* ============================================================
    فكة (Fakka) — simple build
    ============================================================ */
-const APP_VERSION = '2.3.7';
-const APP_BUILD = '2027-01-02.27';
+const APP_VERSION = '2.3.8';
+const APP_BUILD = '2027-01-02.28';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -2874,6 +2889,160 @@ function mileemMark(p, sz, simple) {
     + `</svg>`;
 }
 
+/* ---------------- كلام مليم: a nudge when the spending gets loud ----------------
+   Signals only fire on real numbers from his own data: a category budget crossed,
+   the same category three times in a day, one expense far above his average, or a
+   day running well past his usual pace. No signal, no nudge. */
+const NUDGE_POOLS = {
+  budget: [
+    'ميزانية {cat} خلصت يا {name}، والشهر لسه فيه أيام.',
+    'خلصت ميزانية {cat}. اللي جاي بقى من غير ميزانية خالص.',
+    '{cat} عدّت السقف. أنا مش زعلان، أنا بس باسجل.',
+    'الميزانية اللي حطتها لـ {cat} خلصت. تحب نعمل واحدة جديدة ولا نهدّي؟'
+  ],
+  budgetSoft: [
+    'ميزانية {cat} خلصت. لو تحب نظبطها من جديد، أنا معاك.',
+    'وصلت لآخر ميزانية {cat} الشهر ده. خد بالك بس.'
+  ],
+  repeat: [
+    'تالت {cat} النهاردة يا {name}. أنا بس بأسأل.',
+    '{cat} تاني؟ الشهر مش هيخلص لوحده.',
+    'كام {cat} في يوم واحد. إحنا بنعمل إيه بالظبط؟',
+    'النهاردة {cat} أكتر من مرة. القهوة مش هتخلص.'
+  ],
+  repeatSoft: [
+    '{cat} أكتر من مرة النهاردة. حبيت ألفت نظرك بس.',
+    'لاحظت إن {cat} اتكررت النهاردة.'
+  ],
+  big: [
+    '{amt} مرة واحدة؟ يا {name}، دي مش قهوة.',
+    'عملية بـ {amt}. أنا ساكت، بس مش مبسوط.',
+    '{amt} طلعوا من {wallet}. متأكد إنها مش بالغلط؟',
+    'مرة واحدة {amt}؟ خد نفسك وانت بتسجل الحاجات الكبيرة.'
+  ],
+  bigSoft: [
+    'عملية كبيرة النهاردة: {amt}. حبيت أنبهك بس.',
+    '{amt} مرة واحدة من {wallet}. تمام، بس خليها في بالك.'
+  ],
+  pace: [
+    'صرفت النهاردة أكتر من عادتك يا {name}. خد بالك.',
+    'يوم غالي. وأنا لسه فاكر اللي قبله.',
+    'الشهر لسه في أوله والسرعة دي مش مطمنة.',
+    'النهاردة ماشي بسرعة يا {name}. أنا معاك بس بهدوء.'
+  ],
+  paceSoft: [
+    'النهاردة صرفت أكتر من المعتاد شوية.',
+    'يوم شوية غالي. مش مشكلة، بس خلينا واخدين بالنا.'
+  ]
+};
+function nudgeMode() { return (data.settings && data.settings.nudge) || 'sharp'; }
+function setNudge(m) {
+  data.settings.nudge = m;
+  save();
+  if (state.tab === 'settings' || state.sub === 'settings') render();
+  else { try { sub('settings'); } catch (e) {} }
+  toast(m === 'off' ? 'مليم مش هيزعق تاني' : m === 'soft' ? 'مليم هيبقى هادي' : 'مليم هيزعق عادي');
+}
+function nudgeName() {
+  const n = displayName(data.settings.name) || '';
+  return n ? n.split(' ')[0] : '';
+}
+function nudgePick(kind, soft) {
+  const pool = NUDGE_POOLS[kind + (soft ? 'Soft' : '')] || NUDGE_POOLS[kind] || [];
+  if (!pool.length) return '';
+  const last = data.settings.nudgeLast || '';
+  const fresh = pool.filter(x => x !== last);
+  const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length ? fresh.length : pool.length))];
+  data.settings.nudgeLast = pick;
+  return pick;
+}
+function nudgeFill(line, vars) {
+  return String(line || '')
+    .replace(/\{cat\}/g, vars.cat || 'الحاجة دي')
+    .replace(/\{amt\}/g, vars.amt || '')
+    .replace(/\{wallet\}/g, vars.wallet || 'المحفظة')
+    .replace(/\{name\}/g, vars.name || '')
+    .replace(/\s+([،.!])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+function spendWatch(tx) {
+  try {
+    if (!tx || tx.type !== 'expense') return;
+    const mode = nudgeMode();
+    if (mode === 'off') return;
+    const soft = mode === 'soft';
+    const now = new Date();
+    const monthTx = txsInMonth(now).filter(t => t.type === 'expense');
+    const todayKey = now.toDateString();
+    const todayTx = data.transactions.filter(t => t.type === 'expense' && new Date(t.date).toDateString() === todayKey);
+    const cat = tx.category ? catById(tx.category) : null;
+    const w = walletById(tx.walletId);
+    const vars = { cat: cat ? cat.name : '', amt: money(tx.amount, true) + ' ج.م', wallet: w ? w.name : '', name: nudgeName() };
+    let kind = '';
+
+    // 1) a category budget just ran out
+    if (cat && Number(cat.limit) > 0) {
+      const spent = monthTx.filter(t => t.category === cat.id).reduce((s, t) => s + nz(t.amount), 0);
+      if (spent > Number(cat.limit) && (spent - nz(tx.amount)) <= Number(cat.limit)) kind = 'budget';
+    }
+    // 2) the same category three times today
+    if (!kind && cat) {
+      const n = todayTx.filter(t => t.category === cat.id).length;
+      if (n >= 3) kind = 'repeat';
+    }
+    // 3) one expense far above his average
+    if (!kind) {
+      const prev = data.transactions.filter(t => t.type === 'expense' && t.id !== tx.id).slice(0, 60);
+      const avg = prev.length >= 5 ? prev.reduce((s, t) => s + nz(t.amount), 0) / prev.length : 0;
+      const bar = Math.max(200, avg * 3);
+      if (avg && nz(tx.amount) >= bar) kind = 'big';
+    }
+    // 4) a day running well past his usual pace
+    if (!kind) {
+      const from = new Date(now.getTime() - 14 * 864e5);
+      const recent = data.transactions.filter(t => t.type === 'expense' && new Date(t.date) >= from && new Date(t.date).toDateString() !== todayKey);
+      if (recent.length >= 6) {
+        const avgDay = recent.reduce((s, t) => s + nz(t.amount), 0) / 14;
+        const todayTotal = todayTx.reduce((s, t) => s + nz(t.amount), 0);
+        if (avgDay > 0 && todayTotal >= 150 && todayTotal > avgDay * 1.6) kind = 'pace';
+      }
+    }
+    if (!kind) return;
+    const line = nudgeFill(nudgePick(kind, soft), vars);
+    if (!line) return;
+    data.settings.nudgeQueue = line;
+    save();
+    setTimeout(() => nudgeShow(line), 320);
+  } catch (e) {}
+}
+function nudgeShow(line) {
+  let el = document.getElementById('nbanner');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'nbanner';
+    el.className = 'nbanner';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<span class="nbic">${mileemMark('nb', 26, true)}</span>
+    <div class="nbtx"><b>مليم</b><span>${esc(line)}</span></div>
+    <button class="nbx" aria-label="قفل" onclick="nudgeHide()">×</button>`;
+  el.onclick = (e) => { if (e.target && e.target.className === 'nbx') return; nudgeHide(); try { chatOpen(''); } catch (er) {} };
+  el.classList.add('on');
+  clearTimeout(nudgeShow._t);
+  nudgeShow._t = setTimeout(nudgeHide, 6500);
+}
+function nudgeHide() {
+  const el = document.getElementById('nbanner');
+  if (el) el.classList.remove('on');
+}
+/* the line waits for him in the chat, and is said once */
+function nudgeTake() {
+  const l = (data.settings && data.settings.nudgeQueue) || '';
+  if (l) { data.settings.nudgeQueue = ''; save(); }
+  return l;
+}
+
 const CHAT = [];
 function chatOpen(pre) {
   openSheet(`<div class="chathd"><span class="mav">${mileemMark('mh', 34)}</span><h3>مليم</h3></div><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
@@ -2882,6 +3051,8 @@ function chatOpen(pre) {
     <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" aria-label="اكتب لمليم" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
     <button onclick="chatSend()" aria-label="ابعت لمليم"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></button>
   </div>`);
+  const _nudge = nudgeTake();
+  if (_nudge) chatPush('a', _nudge, null, true);
   if (!CHAT.length) chatPush('a', 'أهلاً' + (displayName(data.settings.name) ? ' يا ' + esc(displayName(data.settings.name)) : '') + ' — أنا <b>مليم</b>. اسألني عن فلوسك، أو اكتب «صرفت ٥٠ قهوة» وأنا أسجلها.', ['رصيدي كام', 'صرفت كام الشهر ده', 'راحت فين فلوسي', 'مين مديون لي'], true);
   chatPaint();
   if (pre) setTimeout(chatSend, 60);
@@ -3169,7 +3340,8 @@ function qaSave() {
     if (QA.type === 'expense' && w.balance < amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
     w.balance += QA.type === 'income' ? amount : -amount;
     const note = noteClean(QA.name) || (QA.type === 'income' ? 'دخل' : (QA.cat ? (catById(QA.cat) || {}).name || 'مصروف' : 'مصروف'));
-    addTx({type: QA.type, amount: amount, walletId: w.id, note: note, category: QA.type === 'expense' ? QA.cat : ''});
+    const _tx = addTx({type: QA.type, amount: amount, walletId: w.id, note: note, category: QA.type === 'expense' ? QA.cat : ''});
+    spendWatch(_tx);
   }
   rememberWallet(w.id); save(); closeSheet(); render(); toast('تم التسجيل');
 }
@@ -3716,7 +3888,8 @@ function saveTransaction(type) {
   const isCredit = w.type === 'credit';
   if (type === 'expense' && !isCredit && w.balance < amount) { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance += type === 'income' ? amount : -amount;
-  addTx({type, amount, walletId: w.id, note: note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? category : '', incomeType: type === 'income' ? (state.selIncomeType || '') : ''});
+  const _tx2 = addTx({type, amount, walletId: w.id, note: note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? category : '', incomeType: type === 'income' ? (state.selIncomeType || '') : ''});
+  spendWatch(_tx2);
   rememberWallet(w.id); save(); closeSheet(); render(); toast('تم تسجيل العملية');
 }
 
@@ -4543,6 +4716,23 @@ function viewChangelog() {
   </div>
   <div class="note mt12">الإصدار الحالي ${esc(APP_VERSION)}. لو حابب تعرف أي حاجة اتغيرت، ارجع للصفحة دي.</div>`;
 }
+function catLimitSheet(id) {
+  const c = catById(id);
+  if (!c) return;
+  const spent = txsInMonth(new Date()).filter(t => t.type === 'expense' && t.category === c.id).reduce((a, t) => a + nz(t.amount), 0);
+  openSheet(`<h3>ميزانية ${esc(c.name)}</h3><p class="shsub">سقف شهري للفئة دي. صرفت الشهر ده ${money(spent)} ج.م.</p>
+  <div class="field"><label>السقف (ج.م)</label><input id="clVal" type="number" inputmode="decimal" min="0" step="1" value="${Number(c.limit) > 0 ? Number(c.limit) : ''}" placeholder="مثال: 1500"></div>
+  <div class="actions"><button class="btn line" onclick="saveCatLimit('${c.id}',0)">من غير سقف</button><button class="btn" onclick="saveCatLimit('${c.id}')">حفظ</button></div>`);
+}
+function saveCatLimit(id, zero) {
+  const c = catById(id);
+  if (!c) return;
+  const el = document.getElementById('clVal');
+  const v = zero === 0 ? 0 : Number(el ? el.value : 0);
+  if (zero !== 0 && (!Number.isFinite(v) || v < 0)) { dlgErr('اكتب رقم صحيح'); return; }
+  c.limit = v > 0 ? v : 0;
+  save(); closeSheet(); render(); toast(v > 0 ? 'تم تحديد السقف' : 'شيلنا السقف');
+}
 function viewCategories() {
   return `<section class="greet"><h1>الفئات</h1><p>دوس على أي فئة تغيّر اسمها أو تحذفها، وبتظهر على طول في اختيار التصنيف.</p></section>
   <div class="panel">
@@ -4559,6 +4749,20 @@ function viewCategories() {
       <div style="display:flex;gap:8px"><input id="newIncType" maxlength="18" placeholder="مثال: بونص" onkeydown="if(event.key==='Enter')addIncomeType()">
       <button class="btn sm" style="flex:0 0 auto;padding:0 16px" onclick="addIncomeType()">إضافة</button></div>
     </div>
+  </div>
+  <div class="sec"><h2>ميزانية الفئات</h2></div>
+  <div class="panel">
+    <p class="subtle" style="font-size:12px;line-height:1.7;margin:0 0 10px">حدد سقف شهري لأي فئة. مليم بيعلّق أول ما تعدّيه، والسقف بيظهر هنا وفي التقرير.</p>
+    ${data.categories.map(c => {
+      const lim = Number(c.limit) || 0;
+      const spent = txsInMonth(new Date()).filter(t => t.type === 'expense' && t.category === c.id).reduce((a, t) => a + nz(t.amount), 0);
+      const pct = lim > 0 ? Math.min(100, Math.round(spent / lim * 100)) : 0;
+      return `<button class="blrow" onclick="catLimitSheet('${c.id}')">
+        <span class="bln">${esc(c.name)}</span>
+        <span class="blv">${lim > 0 ? money(spent) + ' / ' + money(lim) : 'حدد سقف'}</span>
+        ${lim > 0 ? `<i class="blbar"><b style="width:${pct}%;${spent > lim ? 'background:#c8102e' : ''}"></b></i>` : ''}
+      </button>`;
+    }).join('')}
   </div>
   <div class="note mt16">لما تحذف فئة، العمليات القديمة بتفضل في السجل باسم «بدون فئة».</div>`;
 }
@@ -4634,6 +4838,15 @@ function viewSettings() {
   <div class="panel">
     <div class="field"><label>اسمك</label><input id="stName" maxlength="24" value="${esc(data.settings.name || '')}" placeholder="اسمك"></div>
     <button class="btn" onclick="saveName()">حفظ الاسم</button>
+  </div>
+  <div class="sec"><h2>كلام مليم</h2></div>
+  <div class="panel">
+    <div class="chips">
+      <button class="chip ${nudgeMode() === 'sharp' ? 'on gold' : ''}" onclick="setNudge('sharp')">قوي</button>
+      <button class="chip ${nudgeMode() === 'soft' ? 'on gold' : ''}" onclick="setNudge('soft')">هادي</button>
+      <button class="chip ${nudgeMode() === 'off' ? 'on gold' : ''}" onclick="setNudge('off')">مقفول</button>
+    </div>
+    <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">لما تصرف كتير — تعدّي ميزانية فئة، تكرر نفس الحاجة، أو تصرف أكتر من عادتك — مليم بيعلّق. «هادي» يخفف الكلام، و«مقفول» يسكته خالص.</div>
   </div>
   <div class="sec"><h2>كلمة السر</h2></div>
   <div class="panel">

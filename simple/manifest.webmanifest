@@ -1,32 +1,27 @@
 {
-  "name": "فكة — محافظك ودخلك ومصاريفك",
-  "short_name": "فكة",
+  "name": "FAKA — إدارة أموالك",
+  "short_name": "FAKA",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1628",
+  "background_color": "#fdf9f0",
   "theme_color": "#fdf9f0",
   "icons": [
     {
-      "src": "icon-fakka-v40-192.png",
+      "src": "faka-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-fakka-v40-512.png",
+      "src": "faka-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-fakka-v40-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
-  ]
+  ],
+  "description": "FAKA — Premium personal finance manager"
 }

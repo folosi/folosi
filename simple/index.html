@@ -11,13 +11,13 @@
 html,body{background-color:#fdf9f0;color:#1b2534}
 html{color-scheme:light}
 </style>
-<title>فكة | Fakka</title>
+<title>FAKA | فاكا</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-fakka-v40-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-fakka-v40-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-fakka-v40-180.png?v=33">
-<meta name="apple-mobile-web-app-title" content="فكة">
-<meta name="description" content="فكة — محافظك ودخلك ومصاريفك في مكان واحد، على جهازك.">
+<link rel="icon" href="faka-icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="faka-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="faka-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="FAKA">
+<meta name="description" content="FAKA — إدارة أموالك ومحافظك ومصاريفك في مكان واحد.">
 <style>
 :root{color-scheme:light;
  --paper:#ffffff;--surface:#f7f6f2;--ink:#1b2534;--muted:#8b929c;--line:#e9e6de;--gold:#c9a45c;--navy:#101b2c;
@@ -1063,91 +1063,67 @@ input,select,textarea{font-size:16px}
 }
 /* iOS zooms the whole page when a focused field is under 16px: never let one be. */
 input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
-</style>
 
 
-
-<style id="folosi-redesign-v1">
-/* Folosi redesign layer — visual-only, preserving existing application behavior */
+/* ============ FAKA Premium refresh / 2027.01 ============ */
 :root{
- --paper:#fff;--surface:#f5f6f8;--ink:#172033;--muted:#8790a0;
- --line:#e8ebf0;--gold:#d2aa62;--navy:#17243a;
- --r-card:20px;--r-inner:15px;--shadow:0 8px 24px rgba(23,36,58,.055);
- --sheetbg:rgba(255,255,255,.97);--glass:#fff;--glassline:#edf0f4;
+ --paper:#fffdf8;--surface:#f6f1e7;--ink:#202938;--muted:#858078;--line:#e9e1d2;
+ --gold:#c6a15b;--navy:#172438;--sheetbg:rgba(255,253,248,.97);
+ --shadow:0 12px 34px rgba(43,35,22,.065);
 }
-html,body{background:#f6f7f9!important;color:var(--ink)}
-body{letter-spacing:0;-webkit-font-smoothing:antialiased}
-#app{max-width:560px;margin-inline:auto}
-.greet{margin:15px 0 13px}
-.greet h1{font-size:24px;font-weight:760;letter-spacing:-.55px}
-.greet p{font-size:12.5px;color:#8992a1}
-.sec{margin:22px 0 11px}
-.sec h2{font-size:15px;font-weight:760;letter-spacing:-.2px}
-.panel,.card{background:#fff;border:1px solid #edf0f3;border-radius:19px;box-shadow:0 5px 18px rgba(22,35,55,.035);backdrop-filter:none;-webkit-backdrop-filter:none;padding:15px}
-.hero{background:linear-gradient(145deg,#1b2b45 0%,#111d31 100%);border-radius:24px;padding:21px 19px 18px;box-shadow:0 14px 28px rgba(17,29,49,.13)}
-.hero:after{width:220px;height:220px;left:-105px;top:-135px;border-color:rgba(255,255,255,.055)}
-.balance{font-size:clamp(32px,8vw,39px);font-weight:760;letter-spacing:-.8px}
-.hero-note{font-size:11px}
-.hero-stats{gap:7px}
-.hero-stats .hstat{border-radius:13px;background:rgba(255,255,255,.075);padding:9px 10px}
-.statrow{gap:9px}
-.stat{border:1px solid #edf0f3;border-radius:14px;background:#fafbfc;padding:12px 10px}
-.stat span{font-size:10px;color:#8992a1}
-.stat b{font-size:14px;font-weight:760}
-.wallets-grid{gap:17px}
-.strip{gap:11px}
-.strip .witem{flex-basis:84%}
-.witem .vcard{border-radius:19px;box-shadow:0 8px 20px rgba(18,30,48,.11)}
-.wcap{margin-top:10px}
-.wcap b{font-size:13px}
-.row{gap:12px;padding:12px 0;border-color:#f0f1f4}
-.ico{width:40px;height:40px;border-radius:14px}
-.rowmain{min-width:0}
-.tabbar{left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:430px;height:62px;filter:drop-shadow(0 8px 20px rgba(20,32,51,.12))}
-.tabbar .row{background:rgba(255,255,255,.94);border:1px solid rgba(230,234,240,.95);border-radius:22px;padding:4px 6px;box-shadow:0 4px 14px rgba(20,32,51,.035);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.tab{padding-top:7px}
-.tab.on{color:#17243a}
-.tab.on:before{content:"";position:absolute;inset:3px 5px 2px;background:#f0f3f7;border-radius:15px;z-index:-1}
-.tabbar .tab:nth-child(3){transform:translateY(-7px)}
-.tabbar .tab:nth-child(3) .lbl{font-weight:700}
-button,.btn,.chip,.qbtn{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
-button:active,.btn:active,.chip:active{transform:scale(.975)}
-.btn{border-radius:13px;font-weight:700;min-height:42px}
-.btn.gold{background:#d8b36f;color:#17243a;box-shadow:0 5px 12px rgba(197,158,87,.16)}
-.btn.line{border:1px solid #e5e9ef;background:#fff}
-.chip{border:1px solid #e7eaf0;background:#fafbfc;border-radius:999px}
-.chip.on{background:#edf1f6;border-color:#dce3ed;color:#1b2a42}
-.field input,.field select,.field textarea{border-radius:12px;border:1px solid #e6eaf0;background:#fbfcfd}
-.sheet{border-radius:24px 24px 0 0}
-#backdrop{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#sheet{border:1px solid #edf0f3;box-shadow:0 -12px 40px rgba(20,32,51,.12)}
-.empty{color:#929aa7}
-@media(min-width:600px){
- body{padding:18px 0 24px}
- #app{border-radius:25px}
- .strip .witem{flex-basis:66%}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+html,body{background-color:#fbf8f0}
+body{background:radial-gradient(120% 42% at 50% -8%,#fbf6e9 0%,rgba(251,246,233,0) 68%),#fffdf8}
+.topwrap{padding-inline:12px}
+.topcard{border:1px solid rgba(198,161,91,.13);box-shadow:0 8px 24px rgba(47,39,25,.045)!important;background:rgba(255,253,248,.94)!important;backdrop-filter:blur(18px) saturate(1.12)}
+.brand,.topcard .who,.whotx{min-width:0}
+.logo{background:transparent!important;color:var(--navy);border-radius:0!important;box-shadow:none!important}
+.logo .mk{width:40px;height:40px;object-fit:contain}
+.sp-mark{width:150px!important;height:150px!important}
+.splash .sp-mark .spicon{width:132px!important;height:132px!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.splash .sp-mark .spsweep{display:none!important}
+.splash .sp-mark:before{width:230px;height:230px;margin:-115px 0 0 -115px;opacity:.55}
+.splash .sp-name{font-size:27px;letter-spacing:.18em;font-weight:800}
+.splash .sp-tag{letter-spacing:.2em;font-size:9px}
+.card,.panel,.hero,.wallet-card,.witem{box-shadow:var(--shadow)}
+.hero{border:1px solid rgba(255,255,255,.16)}
+.btn,.btn.gold{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:active,.tab:active,.fab:active,.chatfab:active{transform:scale(.975)}
+.sheet{background:var(--sheetbg);border-color:rgba(198,161,91,.18)}
+.backdrop{top:var(--vvtop,0px);bottom:auto;height:var(--vvh,100dvh)}
+.sheet:has(.chathd){height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);min-height:0;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:0}
+.sheet:has(.chathd) .grab{flex:0 0 auto;margin:5px auto 12px}
+.sheet:has(.chathd) .chathd{flex:0 0 auto;padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.sheet:has(.chathd) .shsub{flex:0 0 auto;margin:8px 0 10px;line-height:1.6}
+.sheet:has(.chathd) .chat{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:8px 2px 12px;scroll-behavior:smooth}
+.sheet:has(.chathd) .chatin{flex:0 0 auto;position:relative;margin:8px -2px 0;padding:9px 2px calc(5px + env(safe-area-inset-bottom));background:var(--sheetbg);border-top:1px solid var(--line)}
+.sheet:has(.chathd) .chatin input{min-width:0;background:#f4efe5;border:1px solid #e8dfcf;min-height:46px}
+.sheet:has(.chathd) .chatin button{width:46px;height:46px;box-shadow:0 5px 12px rgba(23,36,56,.12)}
+html.sheetopen .sheet:has(.chathd){transform:translateZ(0);animation:chatSheetIn .22s cubic-bezier(.2,.75,.25,1) both}
+@keyframes chatSheetIn{from{opacity:.65;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-height:620px){.sheet:has(.chathd) .shsub{font-size:11px;margin:5px 0 6px}.sheet:has(.chathd) .chat{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){.sheet:has(.chathd),.btn,.tab,.fab,.chatfab{animation:none!important;transition:none!important}}
+
 </style>
+
+
+
 </head>
 <body>
 <div class="auth" id="auth"></div>
 
 <div class="splash" id="splash" aria-hidden="true">
   <div class="sp-in">
-    <div class="sp-mark"><img class="mk spicon" src="icon-fakka-v40-512.png" alt=""><span class="spsweep"></span></div>
+    <div class="sp-mark"><img class="mk spicon" src="faka-mark.svg" alt=""><span class="spsweep"></span></div>
     <div class="sp-line" aria-hidden="true"><i></i></div>
     <div class="sp-hi" id="spHi"></div>
-    <div class="sp-name" id="spName">فكة</div>
-    <div class="sp-tag">فلوسك على جهازك</div>
+    <div class="sp-name" id="spName">FAKA</div>
+    <div class="sp-tag">YOUR MONEY. IN CONTROL.</div>
   </div>
 </div>
 
 <div class="updbar" id="updbar" aria-live="polite">
   <span class="ui"><svg viewBox="0 0 24 24"><path d="M12 4.4v10.2"/><path d="M8.2 8.2 12 4.4l3.8 3.8"/><path d="M4.8 15.4v2.6a1.6 1.6 0 0 0 1.6 1.6h11.2a1.6 1.6 0 0 0 1.6-1.6v-2.6"/></svg></span>
-  <span class="ut">فيه نسخة جديدة من فكة<small>اضغط تحديث ويفتح على النسخة الجديدة</small></span>
+  <span class="ut">فيه نسخة جديدة من FAKA<small>اضغط تحديث ويفتح على النسخة الجديدة</small></span>
   <button class="ub" onclick="applyUpdate()">تحديث</button>
   <button class="ux" onclick="dismissUpdate()" aria-label="بعدين">×</button>
 </div>
@@ -1157,7 +1133,7 @@ button:active,.btn:active,.chip:active{transform:scale(.975)}
       <div class="trow">
         <button class="who" onclick="openAccount()" aria-label="حسابك">
           <span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14.6" r="7.1" fill="currentColor"/><ellipse cx="20" cy="36" rx="13.2" ry="9.4" fill="currentColor"/></svg></span>
-          <span class="whotx"><i id="whoHi">مساء الخير</i><b id="whoName">فكة</b></span>
+          <span class="whotx"><i id="whoHi">مساء الخير</i><b id="whoName">FAKA</b></span>
         </button>
         <div class="tacts"><button class="tbtn" onclick="sub('settings')" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
       </div>
@@ -1179,7 +1155,7 @@ button:active,.btn:active,.chip:active{transform:scale(.975)}
 <div class="dlgw" id="dlgw" data-kind="info" aria-hidden="true"><div class="dlgc" role="dialog" aria-modal="true"><div class="dlgi" id="dlgi"></div><b class="dlgt" id="dlgt"></b><p class="dlgm" id="dlgm"></p><div class="dlgb" id="dlgb"></div></div></div>
 <script>
 /* ============================================================
-   فكة (Fakka) — simple build
+   FAKA — premium build
    ============================================================ */
 const APP_VERSION = '2.6.0';
 const APP_BUILD = '2027-01-02.37';
@@ -1190,7 +1166,7 @@ const CHANGELOG = [
     'مليم بقى يجاوب على حسب السؤال من بياناتك: رصيدك، صرفت كام وعلى ايه، أكتر حاجة بتصرف فيها، مقارنة بالشهر اللي فات، مين مديون لك واللي عليك، الأمانات، الالتزامات، الجمعيات، آخر عملية، وصافي ثروتك. ولو مش فاهم سؤالك بيسألك سؤال واحد بس بدل ما يخترع إجابة.'
   ]},
   {v: '2.3.2', d: '2027-01-01', items: [
-    'التطبيق اسمه بقى «فكة» — في العنوان، وعلى شاشة البداية، وفي الإعدادات، وفي صفحة الشروط والخصوصية.'
+    'التطبيق اسمه بقى «FAKA» — في العنوان، وعلى شاشة البداية، وفي الإعدادات، وفي صفحة الشروط والخصوصية.'
   ]},
   {v: '2.3.1', d: '2027-01-01', items: [
     'لما تخفي الفلوس، تفضل مخفية لحد ما تفتحها بنفسك: مش بتظهر تاني لو قفلت التطبيق وفتحته، ولا لو اتحدث، وبتختفي في كل شاشة (الرصيد، المحافظ، الكاش، التقارير، العمليات، الأمانات، الجميعات، المدخرات).'
@@ -1813,11 +1789,11 @@ async function bioRegister() {
   if (!bioSupported()) throw new Error('unsupported');
   const cred = await navigator.credentials.create({ publicKey: {
     challenge: crypto.getRandomValues(new Uint8Array(32)),
-    rp: { name: 'فكة Fakka' },
+    rp: { name: 'FAKA' },
     user: {
       id: crypto.getRandomValues(new Uint8Array(16)),
       name: (data.settings.name || 'folosi').slice(0, 24) || 'folosi',
-      displayName: data.settings.name || 'Fakka'
+      displayName: data.settings.name || 'FAKA'
     },
     pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
     authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
@@ -1893,7 +1869,7 @@ async function toggleBio() {
 }
 
 /* ---------------- auth screen ---------------- */
-const MARK_SVG = '<img class="mk" src="icon-fakka-v40-192.png" alt="">';
+const MARK_SVG = '<img class="mk" src="faka-mark.svg" alt="FAKA">';
 let authMode = 'picker';
 function renderAuth(mode) {
   const auth = document.getElementById('auth');
@@ -1911,7 +1887,7 @@ function renderAuth(mode) {
     else mode = 'picker';
   }
   authMode = mode;
-  const foot = `<div class="foot">فكة · بياناتك محفوظة على جهازك بس</div>`;
+  const foot = `<div class="foot">FAKA · بياناتك محفوظة على جهازك بس</div>`;
   const mark = MARK_SVG;
 
   if (mode === 'picker') {
@@ -1935,7 +1911,7 @@ function renderAuth(mode) {
   if (mode === 'signup') {
     auth.innerHTML = `
     <div class="locklogo">${mark}</div>
-    <h2>${accounts.users.length ? 'حساب جديد' : 'أهلاً بيك في فكة'}</h2>
+    <h2>${accounts.users.length ? 'حساب جديد' : 'أهلاً بيك في FAKA'}</h2>
     <p class="lead">${accounts.users.length
       ? 'اسم وكلمة سر، وكل حساب بيبقى ليه محافظه وعملياته لوحده.'
       : 'دي أول مرة تفتح التطبيق. اختار اسم وكلمة سر، وبعد كده هتحتاجهم كل مرة تفتح فيها.'}</p>
@@ -1980,7 +1956,7 @@ function renderAuth(mode) {
     auth.innerHTML = `
     <div class="locklogo">${mark}</div>
     <h2>خلّي الدخول أسرع</h2>
-    <p class="lead">فعّل الدخول بـ Face ID، وبعد كده هتفتح فكة بوشّك من غير ما تكتب كلمة السر. كلمة السر هتفضل موجودة كخطة بديلة.</p>
+    <p class="lead">فعّل الدخول بـ Face ID، وبعد كده هتفتح FAKA بوشّك من غير ما تكتب كلمة السر. كلمة السر هتفضل موجودة كخطة بديلة.</p>
     <button class="btn gold" onclick="bioEnable()">فعّل Face ID</button>
     <button class="btn line" style="margin-top:9px" onclick="bioLater()">مش دلوقتي</button>
     <div class="err" id="auErr"></div>
@@ -2179,7 +2155,7 @@ function goldFaceHTML(w) {
     <div class="body">
       <div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${val}<i>ج.م</i></span></div>
       <div class="gldsub">${fmtG(g.grams)} جرام · ${g.count} ${g.count === 1 ? 'قطعة' : 'قطع'}</div>
-      <span class="folosi">فكة</span>
+      <span class="folosi">FAKA</span>
     </div>
   </div>`;
 }
@@ -2191,11 +2167,11 @@ function cashFaceHTML(w) {
   const cvars = cw ? ` style="--pkb1:${cw.c1};--pkb2:${cw.c2};--pkf:${mixHex(cw.c1, '#000000', 0.14)};--pki:${cw.dark ? '#3a2e1c' : '#f7f0e0'}"` : '';
   const cashWord = /^(cash|كاش|نقدي|نقدا|كاش في اليد)$/i.test(label.trim());
   const head = `<div class="pktname"><b>${esc(label)}</b>${cashWord ? '' : '<i>CASH</i>'}</div>`;
-  const body = `<div class="body"><div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div><span class="folosi">فكة</span></div>`;
+  const body = `<div class="body"><div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div><span class="folosi">FAKA</span></div>`;
   if (style === 'pm') {
     const pv = cw ? ` style="--ca:${mixHex(cw.c1,'#0b1628',0.74)};--cg:${mixHex(cw.c1,'#1b3357',0.5)}"` : '';
     return `<div class="face cface pk-pm"${pv} data-layout="cash">
-      <span class="pmart"><img src="icon-fakka-v40-192.png" alt=""></span>
+      <span class="pmart"><img src="faka-icon-192.png" alt=""></span>
       <span class="pmdiv"></span>
       <span class="pmtxt"><b>${esc(label || 'Pocket money')}</b>
         ${cashWord ? '' : '<span class="pmcash"><u></u>CASH<u></u></span>'}
@@ -2207,13 +2183,13 @@ function cashFaceHTML(w) {
     return `<div class="face pkt pk-note"${nvars} data-layout="cash">
       <div class="ntbody"></div><div class="ntg"></div><div class="ntrule"></div><div class="ntthread"></div>
       <div class="nthead">البنك المركزي المصري</div>
-      <div class="ntmicro">فكة · مصر · فكة · مصر · فكة · مصر · فكة</div>
+      <div class="ntmicro">FAKA · مصر · FAKA · مصر · FAKA · مصر · FAKA</div>
       <div class="ntros"></div>
       <div class="ntname">${esc(label)}</div>
       <div class="body"><div class="fb fb-bal"><span class="lb">الرصيد</span><span class="amt">${bal}<i>ج.م</i></span></div></div>
-      <img class="ntlogo" src="icon-fakka-v40-192.png" alt="">
+      <img class="ntlogo" src="faka-icon-192.png" alt="">
       <span class="ntc br">${bal}</span>
-      <span class="folosi">فكة</span>
+      <span class="folosi">FAKA</span>
     </div>`;
   }
   let art = '';
@@ -2255,13 +2231,13 @@ function faceHTML(w) {
     pal.sc1 = mixHex(cw.c1, '#ffffff', 0.86); pal.sc2 = mixHex(cw.c2, '#ffffff', 0.92); }
   const title = bank ? bank.name : svc ? svc.name : (w.name || 'كاش');
   const sub = bank ? (bank.en || '') : svc ? (svc.en || '') : ((w.scheme && w.scheme !== 'none') ? 'CARD' : 'CASH');
-  const art = `<div class="nbline"></div><div class="nbf"></div><div class="nbt"></div><div class="gloss"></div><div class="bkname"><b${title.length > 15 ? ' class="sm"' : ''}>${esc(title)}</b><i>${esc(sub)}</i></div><span class="folosi">فكة</span>`;
+  const art = `<div class="nbline"></div><div class="nbf"></div><div class="nbt"></div><div class="gloss"></div><div class="bkname"><b${title.length > 15 ? ' class="sm"' : ''}>${esc(title)}</b><i>${esc(sub)}</i></div><span class="folosi">FAKA</span>`;
   return `<div class="face nb${pal.dark ? ' dk' : ''}" style="--c1:${pal.c1};--c2:${pal.c2};--sc1:${pal.sc1};--sc2:${pal.sc2};--tint:${pal.tint};--ink2:${pal.ink}" data-layout="${bank ? bank.layout : 'plain'}">
     ${art}
     <div class="body">
       <div class="fb fb-bal"><span class="lb">BALANCE</span><span class="amt">${bal}<i>ج.م</i></span></div>
       <div class="fb fb-num">${num}</div>
-      <div class="fb fb-foot"><span class="exp">${exp}</span><span class="nm">${esc(nm || 'فكة')}</span></div>
+      <div class="fb fb-foot"><span class="exp">${exp}</span><span class="nm">${esc(nm || 'FAKA')}</span></div>
       <div class="fb-scheme">${bank && cardScheme(w) !== 'none' ? schemeWord(cardScheme(w)) + `<span class="typemark">${esc(KINDS[w.type] || '')}</span>` : ''}</div>
     </div>
   </div>`;
@@ -2329,7 +2305,7 @@ function carFaceHTML(w, vIn) {
     <span class="cchip"></span>
     <span class="cok"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.6 17 19 7.6"/></svg></i>ثبت</span>
     <span class="cbal"><b>${state.hidden ? '••••' : money(w.balance)}</b><u>${curTag(w)}</u></span>
-    <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'فكة')}</span></span>${cs === 'mastercard' ? '<img class="cnet" src="mastercard.svg" alt="Mastercard">' : cs === 'visa' ? '<img class="cnet visa" src="visa.svg" alt="Visa">' : cs === 'meeza' ? '<img class="cnet meeza" src="meeza.png" alt="Meeza">' : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
+    <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'FAKA')}</span></span>${cs === 'mastercard' ? '<img class="cnet" src="mastercard.svg" alt="Mastercard">' : cs === 'visa' ? '<img class="cnet visa" src="visa.svg" alt="Visa">' : cs === 'meeza' ? '<img class="cnet meeza" src="meeza.png" alt="Meeza">' : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
   </div>`;
 }
 
@@ -2419,7 +2395,7 @@ function render() {
   try { chatFabUpdate(); } catch (e) {}
   const whoName = document.getElementById('whoName'), whoHi = document.getElementById('whoHi');
   if (whoHi) whoHi.textContent = greeting();
-  if (whoName) { const _u = currentUser(); whoName.textContent = (_u && _u.name) || data.settings.name || 'فكة'; }
+  if (whoName) { const _u = currentUser(); whoName.textContent = (_u && _u.name) || data.settings.name || 'FAKA'; }
   const view = document.getElementById('view');
   if (state.tab === 'home') view.innerHTML = viewHome();
   else if (state.tab === 'wallets') view.innerHTML = viewWallets();
@@ -2766,7 +2742,7 @@ function quickAdd2() {
   const c = QA.cat ? catById(QA.cat) : null;
   const amt = QA.amount ? money(Number(QA.amount) || 0, true) + ' ج.م' : '—';
   openSheet(`<div class="rcpt">
-    <div class="rh">فكة · ${QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف'}</div>
+    <div class="rh">FAKA · ${QA.type === 'income' ? 'دخل' : QA.type === 'transfer' ? 'تحويل' : 'مصروف'}</div>
     <div class="rr"><span>المبلغ</span><b>${amt}</b></div>
     <div class="rr"><span>الاسم</span><b>${esc(QA.name || '—')}</b></div>
     <div class="rr"><span>التصنيف</span><b>${esc(c ? c.name : '—')}</b></div>
@@ -3114,10 +3090,7 @@ function quickAdd4() {
 
 const MM_TICKS = '<line x1="59.20" y1="32.00" x2="61.40" y2="32.00"/><line x1="58.68" y1="37.31" x2="60.84" y2="37.74"/><line x1="57.13" y1="42.41" x2="59.16" y2="43.25"/><line x1="54.62" y1="47.11" x2="56.45" y2="48.33"/><line x1="51.23" y1="51.23" x2="52.79" y2="52.79"/><line x1="47.11" y1="54.62" x2="48.33" y2="56.45"/><line x1="42.41" y1="57.13" x2="43.25" y2="59.16"/><line x1="37.31" y1="58.68" x2="37.74" y2="60.84"/><line x1="32.00" y1="59.20" x2="32.00" y2="61.40"/><line x1="26.69" y1="58.68" x2="26.26" y2="60.84"/><line x1="21.59" y1="57.13" x2="20.75" y2="59.16"/><line x1="16.89" y1="54.62" x2="15.67" y2="56.45"/><line x1="12.77" y1="51.23" x2="11.21" y2="52.79"/><line x1="9.38" y1="47.11" x2="7.55" y2="48.33"/><line x1="6.87" y1="42.41" x2="4.84" y2="43.25"/><line x1="5.32" y1="37.31" x2="3.16" y2="37.74"/><line x1="4.80" y1="32.00" x2="2.60" y2="32.00"/><line x1="5.32" y1="26.69" x2="3.16" y2="26.26"/><line x1="6.87" y1="21.59" x2="4.84" y2="20.75"/><line x1="9.38" y1="16.89" x2="7.55" y2="15.67"/><line x1="12.77" y1="12.77" x2="11.21" y2="11.21"/><line x1="16.89" y1="9.38" x2="15.67" y2="7.55"/><line x1="21.59" y1="6.87" x2="20.75" y2="4.84"/><line x1="26.69" y1="5.32" x2="26.26" y2="3.16"/><line x1="32.00" y1="4.80" x2="32.00" y2="2.60"/><line x1="37.31" y1="5.32" x2="37.74" y2="3.16"/><line x1="42.41" y1="6.87" x2="43.25" y2="4.84"/><line x1="47.11" y1="9.38" x2="48.33" y2="7.55"/><line x1="51.23" y1="12.77" x2="52.79" y2="11.21"/><line x1="54.62" y1="16.89" x2="56.45" y2="15.67"/><line x1="57.13" y1="21.59" x2="59.16" y2="20.75"/><line x1="58.68" y1="26.69" x2="60.84" y2="26.26"/>';
 function mileemMark(p, sz, simple) {
-  const big = sz >= 96;
-  const src = big ? 'milleem-v33-192.png' : 'milleem-head-v33-96.png';
-  const r = big ? '26%' : '50%';
-  return `<img class="mmk" src="${src}" width="${sz}" height="${sz}" alt="" aria-hidden="true" style="width:${sz}px;height:${sz}px;border-radius:${r};object-fit:cover;display:block">`;
+  return `<span class="mmk" aria-hidden="true" style="width:${sz}px;height:${sz}px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fffaf0,#eee2c9);border:1px solid rgba(198,161,91,.42);color:#9b783d;font-weight:800;font-size:${Math.round(sz*.52)}px;line-height:1">م</span>`;
 }
 
 /* ---------------- كلام مليم: a nudge when the spending gets loud ----------------
@@ -4042,9 +4015,10 @@ function syncViewport() {
     const vh = vv ? Math.round(vv.height) : ih;
     const root = document.documentElement;
     root.style.setProperty('--vvh', vh + 'px');
-    /* Only a real keyboard counts as one, and it can never eat more than
-       two thirds of the screen. The overlay is pinned top:0 so a stale or
-       odd value can shorten it but can never slide it down the page. */
+    const vtop = vv ? Math.max(0, Math.round(vv.offsetTop || 0)) : 0;
+    root.style.setProperty('--vvtop', vtop + 'px');
+    /* Track the visible viewport itself (including iOS browser chrome) so
+       bottom sheets and the AI chat never inherit the taller layout viewport. */
     let kb = 0;
     if (vv && ih - vh > 90) kb = Math.min(ih - vh, Math.round(ih * 0.66));
     root.style.setProperty('--kb', kb + 'px');
@@ -5575,7 +5549,7 @@ function importData() {
       let obj = null;
       try { obj = JSON.parse(String(r.result)); } catch (e) { dlgErr('الملف مش مقروء'); return; }
       const d = obj && obj.data ? obj.data : obj;
-      if (!d || !Array.isArray(d.wallets) || !Array.isArray(d.transactions)) { dlgErr('الملف مش نسخة فكة'); return; }
+      if (!d || !Array.isArray(d.wallets) || !Array.isArray(d.transactions)) { dlgErr('الملف مش نسخة FAKA'); return; }
       if (!(await dlgAsk({title:'استرجاع النسخة', msg:'بياناتك الحالية هتتبدل باللي في الملف.', okLabel:'استرجع'}))) return;
       const nm = data.settings.name, hh = data.settings.passHash, bb = data.settings.bioId;
       data = normalizeData(d);
@@ -5616,7 +5590,7 @@ function restoreBackup() {
       let obj = null;
       try { obj = JSON.parse(String(r.result)); } catch (e) { dlgErr('الملف مش مقروء — اتأكد إنه ملف النسخة زي ما نزّلته.'); return; }
       const raw = obj && obj.data ? obj.data : obj;
-      if (!raw || !Array.isArray(raw.wallets) || !Array.isArray(raw.transactions)) { dlgErr('الملف ده مش نسخة فكة.'); return; }
+      if (!raw || !Array.isArray(raw.wallets) || !Array.isArray(raw.transactions)) { dlgErr('الملف ده مش نسخة FAKA.'); return; }
       let d;
       try { d = normalizeData(JSON.parse(JSON.stringify(raw))); } catch (e) { dlgErr('النسخة مش سليمة.'); return; }
       const nm = ((d.settings && d.settings.name) || '').trim() || 'حساب';
@@ -6098,7 +6072,7 @@ const LEGAL = {
       title: 'شروط الاستخدام',
       sub: 'باختصار: أداة على جهازك، مش بنك ومش نصيحة مالية.',
       body: [
-        '<b>١. التطبيق إيه.</b> «فكة» أداة شخصية لتسجيل فلوسك، بتشتغل على جهازك انت ومحتاجة انت اللي تسجل أو توافق على كل عملية.',
+        '<b>١. التطبيق إيه.</b> «FAKA» أداة شخصية لتسجيل فلوسك، بتشتغل على جهازك انت ومحتاجة انت اللي تسجل أو توافق على كل عملية.',
         '<b>٢. مش خدمة مالية.</b> احنا مش بنك ومش شركة تحويل فلوس، ومش بنقدم نصيحة مالية ولا استثمارية ولا ضريبية. الأرقام والتحليلات اللي بتشوفها ناتجة عن اللي انت سجلته بنفسك.',
         '<b>٣. رسايل البنك.</b> التطبيق بيقرا نص رسالة البنك اللي بتوصله (من الحافظة أو من الاختصار اللي انت عملته). هو مش متوصل بأي بنك، ومش بيبعت ولا بيستقبل حاجة من البنك، والرصيد المكتوب في الرسالة مش بيتحقق منه. راجع تطبيق البنك دايماً قبل أي قرار.',
         '<b>٤. انت المسؤول.</b> صحة اللي بتسجله ومراجعته مسؤوليتك. التطبيق بيسأل لما مش متأكد، وبيوقف أي مصروف من غير تصنيف، بس القرار الأخير ليك.',
@@ -6112,7 +6086,7 @@ const LEGAL = {
       title: 'Terms of use',
       sub: 'Short version: a tool on your own device. Not a bank, not financial advice.',
       body: [
-        '<b>1. What this is.</b> Fakka is a personal money-tracking tool that runs on your device. You record or confirm every entry yourself.',
+        '<b>1. What this is.</b> FAKA is a personal money-tracking tool that runs on your device. You record or confirm every entry yourself.',
         '<b>2. Not a financial service.</b> We are not a bank or a money-transfer service, and we do not give financial, investment or tax advice. Every number and total you see comes from what you entered.',
         '<b>3. Bank messages.</b> The app reads the text of a bank message you hand it (from the clipboard or from a shortcut you set up). It is not connected to any bank, sends nothing to a bank and receives nothing from one, and the balance written in a message is not verified. Always check your bank app before acting.',
         '<b>4. You are responsible</b> for what you record and for reviewing it. The app asks when it is unsure and refuses an expense with no category, but the final decision is yours.',
@@ -6171,13 +6145,13 @@ function smsSetup() {
   <ol class="steps">
     <li><b>اعمل الأتمتة مرة واحدة.</b> الأتمتة مش بتتنسخ مع الاختصار، لازم تتعمل بإيدك على الموبايل: افتح <b>«الاختصارات»</b> <i class="en">Shortcuts</i> ← <b>«الأتمتة»</b> <i class="en">Automation</i> ← <b>+</b> ← <b>«رسالة»</b> <i class="en">Message</i> ← في «الرسالة تحتوي على» اكتب اسم بنكك زي <b>CIB</b> ← بدّل «اسأل قبل التشغيل» لـ <b>«تشغيل فورًا»</b> ← <b>«إضافة إجراء»</b> ← <b>«نسخ إلى الحافظة»</b> <i class="en">Copy to Clipboard</i> ← <b>تم</b>.</li>
     <li><b>لو آيفون سأل عن الاختصارات غير الموثوقة:</b> <b>الإعدادات</b> ← <b>الاختصارات</b> ← فعّل <b>«السماح بالاختصارات غير الموثوقة»</b> <i class="en">Allow Untrusted Shortcuts</i>. السطر ده بس.</li>
-    <li><b>بعد كده كل رسالة بنك بتستناك جوه فكة:</b> أول ما تفتح البرنامج هتلاقي كارت فيه المبلغ والحساب، دوسة واحدة ويتسجل.</li>
+    <li><b>بعد كده كل رسالة بنك بتستناك جوه FAKA:</b> أول ما تفتح البرنامج هتلاقي كارت فيه المبلغ والحساب، دوسة واحدة ويتسجل.</li>
   </ol>
   <div class="note" style="margin-top:4px">كرر الأتمتة لكل بنك عندك، وغيّر كلمة «تحتوي على» لاسمه.</div>
   <div class="opt">
     <div class="opt-hd">اختصار جاهز <span class="opt-tag">اختياري</span></div>
-    <p class="opt-tx">بيوفر عليك دوسة واحدة في الأتمتة: بدل «إضافة إجراء ← نسخ إلى الحافظة» تختار <b>«تشغيل الاختصار»</b> وتختار <b>فكة</b>. لو آيفون رفض ينزّله، كمّل بالخطوة الأولى اللي فوق — شغالة ومش ناقصة حاجة.</p>
-    <a class="btn line" style="display:block;text-align:center;text-decoration:none" href="./bank.shortcut" download>نزّل الاختصار (اختياري)</a>
+    <p class="opt-tx">بيوفر عليك دوسة واحدة في الأتمتة: بدل «إضافة إجراء ← نسخ إلى الحافظة» تختار <b>«تشغيل الاختصار»</b> وتختار <b>FAKA</b>. لو آيفون رفض ينزّله، كمّل بالخطوة الأولى اللي فوق — شغالة ومش ناقصة حاجة.</p>
+    <p class="opt-tx">ملف اختصار iOS الجاهز غير مرفق في هذه النسخة؛ استخدم خطوات الأتمتة بالأعلى لتفعيل قراءة رسائل البنك بدون تنزيل ملف غير صالح.</p>
   </div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">تمام</button><button class="btn gold" onclick="smsDemo()">جرّبها</button></div>`);
 }
@@ -6313,7 +6287,7 @@ function startSplash() {
     if (fn) hi.textContent = greeting().replace(/\s*؟\s*$/, '') + ' يا ' + fn;
     else hi.style.display = 'none';
   }
-  if (nn && !nn.textContent) nn.textContent = 'فكة';
+  if (nn && !nn.textContent) nn.textContent = 'FAKA';
   if (sq) { let h = ''; for (let i = 0; i < 15; i++) h += '<i style="--i:' + i + '"></i>'; sq.innerHTML = h; }
   splashActive = true;
   el.classList.remove('out');

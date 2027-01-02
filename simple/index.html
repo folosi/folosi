@@ -381,7 +381,7 @@ ol.steps b{font-weight:800}
 .qbtn.inc{color:var(--ink);border-color:var(--line);background:var(--surface);}
 .icon-btn{width:38px;height:38px;border-radius:var(--r-inner);background:var(--paper);border:1px solid var(--line);color:var(--navy);display:grid;place-items:center}
 .icon-btn svg{width:18px;height:18px}
-main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 48px);flex:1}
+main{padding:2px 16px calc(var(--tabbar) + env(safe-area-inset-bottom) + 84px);flex:1}
 
 /* ---------- شريط التحديث ---------- */
 .updbar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);margin:0 auto;max-width:406px;z-index:120;
@@ -1112,7 +1112,7 @@ input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
    فكة (Fakka) — simple build
    ============================================================ */
 const APP_VERSION = '2.6.0';
-const APP_BUILD = '2027-01-02.31';
+const APP_BUILD = '2027-01-02.32';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -2261,7 +2261,9 @@ function chatFabUpdate() {
   if (!fab) return;
   const bd = document.getElementById('backdrop');
   const busy = !state.unlocked || !!(bd && bd.classList.contains('show'));
-  fab.classList.toggle('show', !busy);
+  /* الحساب والإعدادات صفحات إعداد، والفقاعة كانت بتغطي آخر زرار فيها */
+  const cfg = state.tab === 'more' && (state.sub === 'profile' || state.sub === 'settings');
+  fab.classList.toggle('show', !busy && !cfg);
 }
 function paintBar() {
   const bar = document.getElementById('tabbar'), svg = document.getElementById('barfx');
@@ -2417,7 +2419,7 @@ function viewHome() {
   <div class="menu" style="margin-top:10px">
     <button onclick="chatOpen('')"><div class="mt"><b>مليم</b><small>اسأل عن فلوسك أو قوللي صرفت إيه</small></div><span class="chev">›</span></button>
     <button onclick="sub('profile')"><div class="mt"><b>حسابي</b><small>بياناتك والقفل</small></div><span class="chev">›</span></button>
-    <button onclick="sub('settings')"><div class="mt"><b>الإعدادات</b><small>كلام مليم، العملات، النسخ الاحتياطي، الشورت كات</small></div><span class="chev">›</span></button>
+    <button onclick="sub('settings')"><div class="mt"><b>الإعدادات</b><small>كلام مليم، النسخ الاحتياطي، الشورت كات</small></div><span class="chev">›</span></button>
   </div>`;
 }
 

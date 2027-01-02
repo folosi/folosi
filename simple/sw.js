@@ -1,6 +1,6 @@
 /* فكة (Fakka) — offline shell. Bump CACHE when the build changes. */
-const CACHE = 'folosi-simple-v32';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mark-trans-512.png', './visa.svg', './mastercard.svg', './meeza.png', './bank-nbe.svg', './bank-bm.svg', './bank-qnb.svg'];
+const CACHE = 'folosi-simple-v35';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-fakka-v33-192.png', './icon-fakka-v33-512.png', './icon-fakka-v33-maskable-512.png', './milleem-v33-192.png', './milleem-head-v33-96.png', './visa.svg', './mastercard.svg', './meeza.png', './bank-nbe.svg', './bank-bm.svg', './bank-qnb.svg'];
 
 self.addEventListener('install', e => {
   /* always pull the new files from the network, never from the browser's HTTP cache */

@@ -87,7 +87,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .qamt .val i{font-size:14px;font-weight:700;color:var(--muted);font-style:normal;margin-inline-start:5px}
 .qwl{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding-bottom:8px}
 .qwl b{color:var(--ink);font-weight:700}
-.qname{width:100%;padding:11px 13px;border-radius:var(--r-inner);background:var(--surface);font-size:14px;border:0;outline:none;color:var(--ink)}
+.qname{width:100%;padding:11px 13px;border-radius:var(--r-inner);background:var(--surface);font-size:16px;border:0;outline:none;color:var(--ink)}
 .qcats{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .qcats::-webkit-scrollbar{display:none}
 .qcats button{flex:0 0 auto;font-size:12px;padding:7px 13px;border-radius:var(--r-full);background:var(--surface);color:var(--ink);border:0}
@@ -167,6 +167,13 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);padding:calc
 .cpill{font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid rgba(16,27,44,.10);border-radius:999px;padding:8px 13px;cursor:pointer}
 .cpill:active{transform:scale(.97)}
 .msg.a b{font-weight:800}
+.chathd{display:flex;align-items:center;gap:9px;margin:0 0 3px}
+.chathd h3{margin:0}
+.mav{flex:none;display:inline-flex;width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:0 2px 7px rgba(11,22,40,.20)}
+.mav svg{display:block;width:100%;height:100%}
+.mav.sm{width:26px;height:26px;box-shadow:0 1px 4px rgba(11,22,40,.16)}
+.msgrow{display:flex;align-items:flex-end;gap:7px;align-self:flex-end;max-width:92%}
+.msgrow .msg{max-width:100%}
 .chatin{display:flex;gap:7px;align-items:center;margin-top:6px}
 .chatin input{flex:1;padding:12px 14px;border-radius:var(--r-full);background:var(--surface);border:0;outline:none;font-size:16px;color:var(--ink)}
 .chatin button{width:42px;height:42px;border-radius:var(--r-full);background:var(--navy);color:var(--paper);display:grid;place-items:center;flex:0 0 auto}
@@ -270,7 +277,7 @@ ol.steps li{counter-increment:st;position:relative;padding:0 34px 0 0;margin:0 0
 ol.steps li:before{content:counter(st);position:absolute;right:0;top:1px;width:23px;height:23px;border-radius:999px;background:#101b2c;color:#f6efe0;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
 ol.steps i.en{font-style:normal;color:#8b929c;font-size:11.5px;white-space:nowrap}
 ol.steps b{font-weight:800}
-.catadd input{flex:1;min-width:0;border:0;border-radius:12px;background:#f4f1ea;padding:9px 12px;font-size:12.5px;font-family:inherit;color:#101b2c}
+.catadd input{flex:1;min-width:0;border:0;border-radius:12px;background:#f4f1ea;padding:9px 12px;font-size:16px;font-family:inherit;color:#101b2c}
 .catadd input::placeholder{color:#a39c8c}
 .catadd .catgo{border:0;border-radius:12px;background:#101b2c;color:#f6efe0;font-size:12px;font-weight:800;padding:9px 14px;font-family:inherit;flex:0 0 auto}
 .sheet.kb .catadd{margin-top:5px}
@@ -286,7 +293,7 @@ ol.steps b{font-weight:800}
 .sheet.kb .vcard .cw,.sheet.kb .vcard .ca{display:none}
 .sheet.kb .vcard .cb{display:flex;margin-top:0;padding-top:0;border-top:0;font-size:11.5px}
 .sheet.kb .vcard .cb b{font-size:12.5px}
-.sheet.kb .vin input{padding:12px 14px;font-size:15px}
+.sheet.kb .vin input{padding:12px 14px;font-size:16px}
 .sheet.kb{padding-top:4px}
 .sheet.kb .grab{margin:2px auto 8px}
 .sheet.kb .qa-row{margin-top:4px}
@@ -303,7 +310,7 @@ ol.steps b{font-weight:800}
 .vsum{display:none}
 .sheet.kb .vsum{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#8b929c;margin:0 2px 5px}
 .sheet.kb .vsum b{font-size:11.5px;color:#1b2534;font-weight:800}
-.sheet.kb .vin input{padding:10px 14px;font-size:15px}
+.sheet.kb .vin input{padding:10px 14px;font-size:16px}
 .sheet.kb .vb{display:none}
 .sheet.kb .vfoot{padding-top:4px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .sheet.kb .qa-grid{display:flex;overflow-x:auto;scrollbar-width:none;gap:7px;padding-bottom:2px}
@@ -952,6 +959,8 @@ input,select,textarea{font-size:16px}
 @media (prefers-reduced-motion:reduce){
   .hero .sheen:before,.cface .cshine:before,.quick button:not(.ghost):after,.balance .cur,.cashrow .cmain em u,.cashrow .cmain i{animation:none!important}
 }
+/* iOS zooms the whole page when a focused field is under 16px: never let one be. */
+input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
 </style>
 
 
@@ -1006,8 +1015,8 @@ input,select,textarea{font-size:16px}
 /* ============================================================
    فكة (Fakka) — simple build
    ============================================================ */
-const APP_VERSION = '2.3.3';
-const APP_BUILD = '2027-01-01.23';
+const APP_VERSION = '2.3.5';
+const APP_BUILD = '2027-01-02.25';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -1489,12 +1498,12 @@ function addTx(tx) {
   tx.walletName = w ? w.name : '';
   tx.id = uid();
   tx.date = tx.date || new Date().toISOString();
-  data.transactions.unshift(tx);
-  return tx;
   if (tx.type === 'income' && !tx.incomeType) {
     const other = (data.incomeTypes || []).filter(t => t.name === 'تاني')[0] || (data.incomeTypes || [])[0];
     tx.incomeType = other ? other.id : '';
   }
+  data.transactions.unshift(tx);
+  return tx;
 }
 
 /* ---------------- auth ---------------- */
@@ -2553,8 +2562,12 @@ function quickAdd2() {
 function qaParse(text) {
   const raw = arDigits(String(text || ''));
   const t = normAr(raw);
-  const m = t.match(/(\d+(?:[.,]\d{1,2})?)/);
-  const amt = m ? parseFloat(m[1].replace(',', '.')) : 0;
+  /* 1,250 is one thousand two hundred fifty; 12,5 is twelve and a half */
+  let num = t;
+  for (let i = 0; i < 4; i++) num = num.replace(/(\d),(\d{3})(?!\d)/g, '$1$2');
+  num = num.replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2');
+  const m = num.match(/(\d+(?:\.\d{1,2})?)/);
+  const amt = m ? parseFloat(m[1]) : 0;
   let type = 'expense';
   if (/(حولت|تحويل|نقلت)/.test(t)) type = 'transfer';
   else if (/(قبضت|جاني|جاتلي|استلمت|دخل|مرتب|راتب|وارد|ايراد)/.test(t)) type = 'income';
@@ -2799,6 +2812,7 @@ function qaFastType(v) {
   const _sh = document.getElementById('sheet'); const _st = _sh ? _sh.scrollTop : 0;
   const k = document.getElementById('vsPick'); if (k) k.innerHTML = qaPickHtml();
   if (_sh && _st) _sh.scrollTop = _st;
+  const ok = okAmt && (QA.type !== 'expense' || !!(QA.cat || QA.catName));
   const a = document.getElementById('vsAmt'); if (a) a.innerHTML = (ok ? money(Number(QA.amount), true) : '0.00') + '<i>ج.م</i>';
   const cd = document.getElementById('vsCard'); if (cd) cd.innerHTML = qaCardHtml(okAmt);
   const sm = document.getElementById('vsSum'); if (sm) sm.innerHTML = qaSumHtml(okAmt);
@@ -2811,7 +2825,7 @@ function qaFastSave() {
   if (QA.type === 'expense' && !QA.cat && !QA.catName) { dlgErr('اختار التصنيف — لازم نعرف المبلغ راح فين'); return; }
   qaSave();
 }
-function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.catDraft = ''; QA.auto = ''; QA.pad = false; QA.pick = false; QA.wi = -1; qaFastRender(); }
+function quickAdd3() { QA.name = ''; QA.amount = ''; QA.cat = ''; QA.catName = ''; QA.catDraft = ''; QA.auto = ''; QA.pad = false; QA.pick = false; const lw = lastWalletId(); QA.wi = lw ? data.wallets.findIndex(w => w.id === lw) : -1; qaFastRender(); }
 function quickAdd4() {
   const w = data.wallets[QA.wi] || data.wallets[0];
   const c = QA.cat ? catById(QA.cat) : null;
@@ -2830,15 +2844,32 @@ function quickAdd4() {
   ${qaBankRow()}`);
 }
 
+const MM_TICKS = '<line x1="59.20" y1="32.00" x2="61.40" y2="32.00"/><line x1="58.68" y1="37.31" x2="60.84" y2="37.74"/><line x1="57.13" y1="42.41" x2="59.16" y2="43.25"/><line x1="54.62" y1="47.11" x2="56.45" y2="48.33"/><line x1="51.23" y1="51.23" x2="52.79" y2="52.79"/><line x1="47.11" y1="54.62" x2="48.33" y2="56.45"/><line x1="42.41" y1="57.13" x2="43.25" y2="59.16"/><line x1="37.31" y1="58.68" x2="37.74" y2="60.84"/><line x1="32.00" y1="59.20" x2="32.00" y2="61.40"/><line x1="26.69" y1="58.68" x2="26.26" y2="60.84"/><line x1="21.59" y1="57.13" x2="20.75" y2="59.16"/><line x1="16.89" y1="54.62" x2="15.67" y2="56.45"/><line x1="12.77" y1="51.23" x2="11.21" y2="52.79"/><line x1="9.38" y1="47.11" x2="7.55" y2="48.33"/><line x1="6.87" y1="42.41" x2="4.84" y2="43.25"/><line x1="5.32" y1="37.31" x2="3.16" y2="37.74"/><line x1="4.80" y1="32.00" x2="2.60" y2="32.00"/><line x1="5.32" y1="26.69" x2="3.16" y2="26.26"/><line x1="6.87" y1="21.59" x2="4.84" y2="20.75"/><line x1="9.38" y1="16.89" x2="7.55" y2="15.67"/><line x1="12.77" y1="12.77" x2="11.21" y2="11.21"/><line x1="16.89" y1="9.38" x2="15.67" y2="7.55"/><line x1="21.59" y1="6.87" x2="20.75" y2="4.84"/><line x1="26.69" y1="5.32" x2="26.26" y2="3.16"/><line x1="32.00" y1="4.80" x2="32.00" y2="2.60"/><line x1="37.31" y1="5.32" x2="37.74" y2="3.16"/><line x1="42.41" y1="6.87" x2="43.25" y2="4.84"/><line x1="47.11" y1="9.38" x2="48.33" y2="7.55"/><line x1="51.23" y1="12.77" x2="52.79" y2="11.21"/><line x1="54.62" y1="16.89" x2="56.45" y2="15.67"/><line x1="57.13" y1="21.59" x2="59.16" y2="20.75"/><line x1="58.68" y1="26.69" x2="60.84" y2="26.26"/>';
+function mileemMark(p, sz, simple) {
+  return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true" focusable="false">`
+    + `<defs>`
+    + `<radialGradient id="${p}f" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#22385a"/><stop offset=".52" stop-color="#13223c"/><stop offset="1" stop-color="#09121f"/></radialGradient>`
+    + `<linearGradient id="${p}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3b4"/><stop offset=".42" stop-color="#d8b36c"/><stop offset=".72" stop-color="#c9a45c"/><stop offset="1" stop-color="#a5813f"/></linearGradient>`
+    + `<linearGradient id="${p}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".20"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/></linearGradient>`
+    + `</defs>`
+    + `<circle cx="32" cy="32" r="31" fill="url(#${p}f)"/>`
+    + `<circle cx="32" cy="32" r="31" fill="url(#${p}s)"/>`
+    + (simple ? '' : `<g stroke="url(#${p}g)" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round">${MM_TICKS}</g>`)
+    + `<circle cx="32" cy="32" r="29.7" fill="none" stroke="url(#${p}g)" stroke-width="2.1"/>`
+    + (simple ? '' : `<circle cx="32" cy="32" r="24.2" fill="none" stroke="#c9a45c" stroke-opacity=".34" stroke-width=".9"/>`)
+    + `<text x="32" y="42.6" text-anchor="middle" font-size="${simple ? 30 : 26}" font-weight="800" fill="url(#${p}g)" font-family="'SF Arabic','Geeza Pro','Noto Sans Arabic','Segoe UI',system-ui,sans-serif">م</text>`
+    + `</svg>`;
+}
+
 const CHAT = [];
 function chatOpen(pre) {
-  openSheet(`<h3>مليم</h3><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
+  openSheet(`<div class="chathd"><span class="mav">${mileemMark('mh', 34)}</span><h3>مليم</h3></div><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
   <div class="chat" id="chatBox"></div>
   <div class="chatin">
     <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" aria-label="اكتب لمليم" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
     <button onclick="chatSend()" aria-label="ابعت لمليم"><svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></button>
   </div>`);
-  if (!CHAT.length) chatPush('a', 'أهلاً' + (displayName(data.settings.name) ? ' يا ' + esc(displayName(data.settings.name)) : '') + ' — أنا <b>مليم</b>. اسألني عن فلوسك، أو اكتب «صرفت ٥٠ قهوة» وأنا أسجلها.', ['رصيدي كام', 'صرفت كام الشهر ده', 'راحت فين فلوسي', 'مين مديون لي']);
+  if (!CHAT.length) chatPush('a', 'أهلاً' + (displayName(data.settings.name) ? ' يا ' + esc(displayName(data.settings.name)) : '') + ' — أنا <b>مليم</b>. اسألني عن فلوسك، أو اكتب «صرفت ٥٠ قهوة» وأنا أسجلها.', ['رصيدي كام', 'صرفت كام الشهر ده', 'راحت فين فلوسي', 'مين مديون لي'], true);
   chatPaint();
   if (pre) setTimeout(chatSend, 60);
   else setTimeout(() => { const i = document.getElementById('chatIn'); if (i) i.focus(); }, 80);
@@ -2846,12 +2877,15 @@ function chatOpen(pre) {
 function chatPaint() {
   const box = document.getElementById('chatBox');
   if (!box) return;
-  box.innerHTML = CHAT.map((m, i) => `<div class="msg ${m.w}">${m.t}${m.chips && m.chips.length
-    ? `<div class="chatpills">${m.chips.map(c => `<button class="cpill" onclick="chatChipAt(${i},'${esc(c).replace(/'/g, '&#39;')}')">${esc(c)}</button>`).join('')}</div>`
-    : ''}</div>`).join('');
+  box.innerHTML = CHAT.map((m, i) => {
+    const body = `<div class="msg ${m.w}">${m.t}${m.chips && m.chips.length
+      ? `<div class="chatpills">${m.chips.map(c => `<button class="cpill" onclick="chatChipAt(${i},'${esc(c).replace(/'/g, '&#39;')}')">${esc(c)}</button>`).join('')}</div>`
+      : ''}</div>`;
+    return m.av ? `<div class="msgrow">${body}<span class="mav sm">${mileemMark('mb' + i, 26, true)}</span></div>` : body;
+  }).join('');
   box.scrollTop = box.scrollHeight;
 }
-function chatPush(w, t, chips) { CHAT.push({w: w, t: t, chips: chips || null}); chatPaint(); }
+function chatPush(w, t, chips, av) { CHAT.push({w: w, t: t, chips: chips || null, av: !!av}); chatPaint(); }
 function chatChipAt(i, q) {
   const el = document.getElementById('chatIn');
   if (el) el.value = q;
@@ -3077,6 +3111,33 @@ function qaRefresh() {
   const el = document.querySelector('.qamt .val') || document.querySelector('.qprev .pv');
   if (el) el.innerHTML = html;
 }
+/* the wallet he used last time is the one preselected next time */
+function lastWalletId() {
+  const ws = moneyWallets();
+  if (!ws.length) return '';
+  const id = (data.settings && data.settings.lastWallet) || '';
+  return ws.some(w => w.id === id) ? id : ws[0].id;
+}
+function rememberWallet(id) {
+  if (!id) return;
+  data.settings.lastWallet = id;
+}
+/* the typed line holds the amount and the wallet word too; the note should not */
+function noteClean(text) {
+  let t = String(text || '');
+  t = t.replace(/[\u0660-\u0669\u06F0-\u06F9\d]+([.,\u066B\u066C][\u0660-\u0669\u06F0-\u06F9\d]+)?/g, ' ');
+  const words = [];
+  (data.wallets || []).forEach(w => { if (w.name) words.push(w.name); });
+  Object.keys(SCHEMEWORDS || {}).forEach(k => (SCHEMEWORDS[k] || []).forEach(w => words.push(w)));
+  Object.keys(SERVICES || {}).forEach(k => { const sv = SERVICES[k]; if (sv && sv.short) words.push(sv.short); });
+  Object.keys(BANKS || {}).forEach(k => { const bk = BANKS[k]; if (bk && bk.short) words.push(bk.short); });
+  words.push('كاش', 'cash', 'جنيه', 'ج.م', 'من', 'في', 'على');
+  words.filter(Boolean).sort((a, b) => b.length - a.length).forEach(w => {
+    const re = new RegExp('(^|\\s)' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s|$)', 'g');
+    t = t.replace(re, ' ');
+  });
+  return t.replace(/\s+/g, ' ').trim();
+}
 function qaSave() {
   const amount = Number(QA.amount);
   if (QA.wi < 0) { dlgErr('اختار الحساب'); return; }
@@ -3094,9 +3155,10 @@ function qaSave() {
   } else {
     if (QA.type === 'expense' && w.balance < amount && w.type !== 'credit') { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
     w.balance += QA.type === 'income' ? amount : -amount;
-    addTx({type: QA.type, amount: amount, walletId: w.id, note: QA.name || (QA.type === 'income' ? 'دخل' : 'مصروف'), category: QA.type === 'expense' ? QA.cat : ''});
+    const note = noteClean(QA.name) || (QA.type === 'income' ? 'دخل' : (QA.cat ? (catById(QA.cat) || {}).name || 'مصروف' : 'مصروف'));
+    addTx({type: QA.type, amount: amount, walletId: w.id, note: note, category: QA.type === 'expense' ? QA.cat : ''});
   }
-  save(); closeSheet(); render(); toast('تم التسجيل');
+  rememberWallet(w.id); save(); closeSheet(); render(); toast('تم التسجيل');
 }
 function openAccount() { sub('settings'); }
 /* The ask line: a question gets answered from the data on this device, a bank
@@ -3549,7 +3611,8 @@ function backdropClose(e) { if (e.target.id === 'backdrop') closeSheet(); }
 /* ---------------- transactions ---------------- */
 function openTransaction(type, walletId, pre) {
   if (!data.wallets.length) { dlgErr('ضيف محفظة الأول'); return; }
-  const opts = '<option value="">اختار الحساب</option>' + moneyWallets().map(w => `<option value="${w.id}" ${w.id === (walletId || '') ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
+  const selW = walletId || lastWalletId();
+  const opts = '<option value="">اختار الحساب</option>' + moneyWallets().map(w => `<option value="${w.id}" ${w.id === selW ? 'selected' : ''}>${esc(accountLabel(w))}</option>`).join('');
   const cats = data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
   state.selIncomeType = (pre && pre.incomeType) || (data.incomeTypes && data.incomeTypes[0] ? data.incomeTypes[0].id : '');
   openSheet(`<h3>${type === 'income' ? 'إضافة دخل' : 'إضافة مصروف'}</h3>
@@ -3641,7 +3704,7 @@ function saveTransaction(type) {
   if (type === 'expense' && !isCredit && w.balance < amount) { dlgErr('الرصيد في ' + w.name + ' مش كفاية'); return; }
   w.balance += type === 'income' ? amount : -amount;
   addTx({type, amount, walletId: w.id, note: note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? category : '', incomeType: type === 'income' ? (state.selIncomeType || '') : ''});
-  save(); closeSheet(); render(); toast('تم تسجيل العملية');
+  rememberWallet(w.id); save(); closeSheet(); render(); toast('تم تسجيل العملية');
 }
 
 /* ---------------- wallet form ---------------- */

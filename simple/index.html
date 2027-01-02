@@ -993,8 +993,8 @@ input,select,textarea{font-size:16px}
 .hlab i{font-style:normal;font-size:12.5px;font-weight:700;color:#eef2f8;white-space:nowrap}
 .eye{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);color:#e8edf5;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:600;flex:0 0 auto}
 .eye svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.balance{font-size:clamp(24px,7vw,30px);font-weight:800;color:#fff;letter-spacing:0}
-.balance .cur{font-size:15px;color:#e6c885;font-weight:700;margin:0 0 0 7px}
+.balance{font-size:clamp(30px,10vw,36px);font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.06}
+.balance .cur{font-size:17px;color:#e6c885;font-weight:700;margin:0 0 0 8px}
 .hero-note{color:rgba(233,240,250,.62)}
 .hstat{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.032));border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:8px 11px}
 .hstat .hst{display:flex;align-items:center;gap:6px;min-width:0}
@@ -1160,7 +1160,7 @@ html.sheetopen .sheet:has(.chathd){transform:translateZ(0);animation:chatSheetIn
 .quick button{padding:5px 6px;font-size:13.5px}
 .sec{margin:15px 0 10px}
 .strip .witem{flex:0 0 65%}
-.strip .witem .face{aspect-ratio:2.07;border-radius:22px}
+.strip .witem .face{aspect-ratio:auto;height:118px;border-radius:17px}
 .cashrow{height:93px;padding:8px 12px;border-radius:24px}
 .cashrow .cimg{width:84px;height:84px;object-fit:contain}
 .cashrow .cmain b{font-size:14px}
@@ -1195,6 +1195,70 @@ html.sheetopen .sheet:has(.chathd){transform:translateZ(0);animation:chatSheetIn
 .qline .go svg,.qline .mic svg{width:14px;height:14px}
 /* ---------- bigger, brighter cash wallet art ---------- */
 .cashrow .cimg{width:86px;height:86px;object-fit:contain;filter:brightness(1.16) saturate(1.05) drop-shadow(0 4px 14px rgba(226,189,118,.35))}
+
+/* ---------- his top block, measured at 360 ---------- */
+.topwrap{padding:calc(env(safe-area-inset-top) + 6px) 11px 10px}
+.topcard{padding:9px 10px 10px;border-radius:23px;background:#fff!important;border:0!important;
+  box-shadow:0 6px 18px -12px rgba(16,27,44,.16),0 1px 2px -1px rgba(16,27,44,.05)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.trow{gap:8px}
+.who{gap:8px;padding:0}
+.who .av{width:36px;height:36px;border-radius:50%}
+.who .av svg{width:36px;height:36px}
+.whotx{gap:1px}
+.whotx i{font-size:9.5px;line-height:1.15;font-weight:600;color:#8d9198}
+.whotx b{font-size:16px;line-height:1.15;font-weight:800;color:#0a1424}
+.tacts .tbtn{width:32px;height:32px;border-radius:50%;background:#f4f2ef;color:#9a9ea5}
+.topcard .tbtn svg{width:16px;height:16px;stroke-width:3.4}
+.qline{margin-top:6px;padding:0;gap:0;height:35px;border-radius:18px;background:#fff;
+  border:1px solid #eceae6;box-shadow:0 1px 2px rgba(16,27,44,.035)}
+.qline .go{width:32px;height:32px;margin:0 1px 0 0}
+.qline .go svg{width:15px;height:15px;stroke-width:2.3}
+.qline .mic{width:32px;height:32px;margin:0 0 0 1px;border-color:#e9e7e3;color:#8d9198}
+.qline .mic svg{width:14px;height:14px}
+.qline input{font-size:12.5px;height:33px;padding:0 8px}
+.qline input::placeholder{font-size:12.5px}
+/* ---------- carousel: full bank card, room for radius + shadow ---------- */
+.strip{padding:4px calc(50% - 117px) 22px;gap:10px;margin:0 -14px}
+.strip .witem{flex:0 0 234px}
+.hface{border-radius:17px;aspect-ratio:1.983;overflow:hidden;box-shadow:0 10px 22px -14px rgba(10,20,36,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.hfacewave{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.hfc-brand{left:13px;top:11px;height:auto;font-size:0}
+.hfc-net{right:13px;bottom:10px;height:auto}
+.vs.alt{font-size:12px;font-style:normal;font-weight:800;letter-spacing:.04em;opacity:.95}
+.vs{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-style:italic;font-weight:800;font-size:16px;line-height:1;color:#fff;letter-spacing:-.015em;display:block}
+.hfc-net .vs{font-size:14px;opacity:.95}
+.mc{display:inline-flex;align-items:center}
+.mc i{display:block;width:16px;height:16px;border-radius:50%}
+.mc i:first-child{background:#eb001b}
+.mc i:last-child{background:#f79e1b;margin-left:-6px;opacity:.9}
+.hfc-net .mc i{width:14px;height:14px}
+.hfc-net .mc i:last-child{margin-left:-5px}
+.mz{font-family:Arial,sans-serif;font-weight:800;font-size:13px;color:#d8b876;letter-spacing:.01em}
+.hfc-nfc{right:13px;top:11px;width:19px;height:19px;color:#d9b26a}
+.hfc-chip{left:13px;top:38px;width:26px;height:20px;border-radius:6px;
+  background:linear-gradient(150deg,#f0d391 0%,#c9a45c 42%,#e7c98b 70%,#b08a44 100%);
+  box-shadow:inset 0 0 0 1px rgba(120,88,32,.35),0 1px 2px rgba(0,0,0,.18)}
+.hfc-chip:before{content:"";position:absolute;inset:3px 4px;border-radius:3px;border:.9px solid rgba(120,88,32,.45);border-left:0;border-right:0}
+.hfc-ok{right:13px;top:38px;font-size:10px;font-weight:700;color:#fff;gap:5px}
+.hfc-ok i{width:15px;height:15px;background:#38b183}
+.hfc-ok svg{width:9px;height:9px}
+.hfc-num{left:13px;bottom:10px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.92)}
+/* ---------- cash art: bigger, lit, gold glow ---------- */
+.cashrow{height:100px;padding:8px 12px;border-radius:26px}
+.cashrow .cart{position:relative}
+.cashrow .cart:before{content:"";position:absolute;left:50%;top:46%;width:118px;height:118px;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(233,196,124,.34),rgba(233,196,124,.10) 52%,rgba(233,196,124,0) 72%);pointer-events:none}
+.cashrow .cimg{width:96px;height:96px;filter:brightness(1.3) saturate(1.14) contrast(1.03) drop-shadow(0 6px 16px rgba(226,189,118,.5))}
+.cashrow .cart i{position:relative}
+/* ---------- gold ring on the + ---------- */
+.fab{background:#0a1424;border:2px solid #d9b06a;box-shadow:0 0 0 5px #fff,0 8px 18px -10px rgba(10,20,36,.55)}
+
+.cface .cnet{display:inline-flex;align-items:center;height:auto}
+.cface .cnet .vs{font-size:14px;color:#fff;opacity:.95}
+.cface .cnet .mc i{width:14px;height:14px}
+.cface .cnet .mc i:last-child{margin-left:-5px}
+.cface .cnet .mz{font-size:12px}
 </style>
 
 
@@ -1250,7 +1314,7 @@ html.sheetopen .sheet:has(.chathd){transform:translateZ(0);animation:chatSheetIn
    FAKA — premium build
    ============================================================ */
 const APP_VERSION = '2.6.0';
-const APP_BUILD = '2027-01-02.49';
+const APP_BUILD = '2027-01-02.55';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -2425,7 +2489,7 @@ function carFaceHTML(w, vIn, forceCss) {
     <span class="cchip"></span>
     <span class="cok"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.6 17 19 7.6"/></svg></i>ثبت</span>
     <span class="cbal"><b>${state.hidden ? '••••' : money(w.balance)}</b><u>${curTag(w)}</u></span>
-    <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'FAKA')}</span></span>${cs === 'mastercard' ? '<img class="cnet" src="mastercard.svg" alt="Mastercard">' : cs === 'visa' ? '<img class="cnet visa" src="visa.svg" alt="Visa">' : cs === 'meeza' ? '<img class="cnet meeza" src="meeza.png" alt="Meeza">' : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
+    <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'FAKA')}</span></span>${(cs === 'mastercard' || cs === 'visa' || cs === 'meeza') ? `<span class="cnet">${netMark(cs)}</span>` : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
   </div>`;
 }
 
@@ -2537,7 +2601,7 @@ function bindStrip() {
   const st = document.getElementById('wstrip'), dots = document.getElementById('wdots');
   if (!st || !dots || !dots.children.length) return;
   /* يبدأ من أول محفظة، مش من نص الشريط */
-  st.scrollLeft = st.scrollWidth;
+  try { const f0 = st.children[0]; if (f0) { const r0 = f0.getBoundingClientRect(), s0 = st.getBoundingClientRect(); st.scrollLeft += (r0.left + r0.width / 2) - (s0.left + s0.width / 2); } } catch (e) {}
   const items = [].slice.call(st.children);
   const sync = () => {
     const sr = st.getBoundingClientRect(), mid = sr.left + sr.width / 2;
@@ -2593,15 +2657,20 @@ function viewHome() {
   return `
   <section class="hero">
     <span class="sheen"></span>
-    <svg class="hstreak" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="0" y="0" width="320" height="220" fill="url(#sg3)"/><defs>
-        <linearGradient id="sg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0d79c" stop-opacity=".92"/><stop offset=".45" stop-color="#e6c885" stop-opacity=".8"/><stop offset="1" stop-color="#e6c885" stop-opacity=".12"/></linearGradient>
-        <filter id="sblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
-        <radialGradient id="sg3" cx=".9" cy=".04" r=".75"><stop offset="0" stop-color="#33507c" stop-opacity=".55"/><stop offset="1" stop-color="#33507c" stop-opacity="0"/></radialGradient>
+    <svg class="hstreak" viewBox="0 0 332 220" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c1934a" stop-opacity=".95"/><stop offset=".5" stop-color="#e6c885" stop-opacity=".92"/><stop offset="1" stop-color="#f6e2b2" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="sg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a6f42" stop-opacity=".42"/><stop offset="1" stop-color="#8a6f42" stop-opacity=".04"/></linearGradient>
+        <filter id="sblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="sblur2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+        <radialGradient id="sg3" cx=".92" cy=".02" r=".8"><stop offset="0" stop-color="#33507c" stop-opacity=".42"/><stop offset="1" stop-color="#33507c" stop-opacity="0"/></radialGradient>
       </defs>
-      <g transform="translate(-6,-4)">
-      <path d="M-70 176 L92 44 L134 78 L-70 210 Z" fill="url(#sg1)" filter="url(#sblur)" opacity=".5"/>
-      <path d="M-70 176 L92 44" fill="none" stroke="#f4e2b4" stroke-opacity=".22" stroke-width="1"/>
+      <rect x="0" y="0" width="332" height="220" fill="url(#sg3)"/>
+      <g>
+        <path d="M-22 206 L150 8 L178 34 L-22 232 Z" fill="url(#sg2)" filter="url(#sblur)" opacity=".5"/>
+        <path d="M-22 172 L146 4 L158 15 L-22 183 Z" fill="url(#sg1)" opacity=".95"/>
+        <path d="M-22 183 L158 15" stroke="#f6dfae" stroke-width="2.4" stroke-opacity=".45" filter="url(#sblur2)"/>
+        <path d="M-22 168 L145 2" stroke="#fff3d2" stroke-width="1.8" stroke-opacity=".85"/>
       </g>
     </svg>
     <div class="hero-top">
@@ -2649,26 +2718,41 @@ function viewHome() {
 }
 
 
+function netMark(cs){
+  if (cs === 'mastercard') return '<span class="mc"><i></i><i></i></span>';
+  if (cs === 'meeza') return '<span class="mz">meeza</span>';
+  if (cs === 'visa') return '<span class="vs">VISA</span>';
+  return '';
+}
 function homeCardHTML(w) {
   const cs = cardScheme(w);
-  const net = cs === 'mastercard' ? 'mastercard.svg' : cs === 'visa' ? 'visa.svg' : cs === 'meeza' ? 'meeza.png' : null;
-  const num = w.last4 ? '•••• ' + esc(w.last4) : '•••• ••••';
+  const mark = netMark(cs) || '<span class="vs alt">' + esc(String(w.name || w.bank || 'CARD').slice(0, 12)) + '</span>';
+  const last4 = String(w.last4 || '').replace(/\D/g, '').slice(-4);
+  const num = last4 ? '**** ' + esc(last4) : '•••• ••••';
   const gid = 'hg' + String(w.id || 'x').replace(/[^a-zA-Z0-9]/g, '');
-  const nfc = '<svg class="hfc-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.2a6.2 6.2 0 0 0 0 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.2 5.8a9.6 9.6 0 0 0 0 12.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.8 3.6a12.9 12.9 0 0 0 0 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  const nfc = '<svg class="hfc-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 8.4a5.8 5.8 0 0 0 0 7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11.9 6.1a9.1 9.1 0 0 0 0 11.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.4 3.8a12.3 12.3 0 0 0 0 16.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   const ok = w.confirmed === false ? '' : '<span class="hfc-ok"><i><svg viewBox="0 0 24 24"><path d="M5 12.6 9.6 17 19 7.6"/></svg></i>ثبت</span>';
   return `<div class="face hface">
-    <svg class="hfacewave" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="${gid}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c885" stop-opacity=".05"/><stop offset=".5" stop-color="#e6c885" stop-opacity=".35"/><stop offset="1" stop-color="#e3bd74" stop-opacity=".7"/></linearGradient></defs>
-      <path d="M300 66 C 244 86 208 108 186 130 L300 130 Z" fill="url(#${gid})" opacity=".38"/>
-      <path d="M300 92 C 258 104 228 116 212 130 L300 130 Z" fill="url(#${gid})" opacity=".3"/>
-      <path d="M300 66 C 244 86 208 108 186 130" fill="none" stroke="#f2d79c" stroke-opacity=".38" stroke-width="1.1"/>
+    <svg class="hfacewave" viewBox="0 0 232 118" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="${gid}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#204e79"/><stop offset=".42" stop-color="#12293f"/><stop offset="1" stop-color="#0a1526"/></linearGradient>
+        <linearGradient id="${gid}b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f7dfa8"/><stop offset=".45" stop-color="#d3a75c"/><stop offset="1" stop-color="#8d6528"/></linearGradient>
+        <linearGradient id="${gid}c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d3a75c" stop-opacity=".55"/><stop offset=".55" stop-color="#d3a75c" stop-opacity=".22"/><stop offset="1" stop-color="#d3a75c" stop-opacity="0"/></linearGradient>
+        <linearGradient id="${gid}d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7dfa8" stop-opacity="0"/><stop offset=".16" stop-color="#f7dfa8" stop-opacity=".55"/><stop offset=".45" stop-color="#e8c885" stop-opacity="1"/><stop offset=".78" stop-color="#d3a75c" stop-opacity=".85"/><stop offset="1" stop-color="#8d6528" stop-opacity="0"/></linearGradient>
+        <filter id="${gid}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+      </defs>
+      <rect width="232" height="118" fill="url(#${gid}a)"/>
+      <path d="M232 0 C170 12 134 54 98 118 L232 118 Z" fill="#ffffff" opacity=".035"/>
+      <path d="M-6 108 C 46 100 96 104 150 92 C 188 84 214 79 238 75 L238 118 L-6 118 Z" fill="url(#${gid}c)" opacity=".3"/>
+      <path d="M-6 108 C 46 100 96 104 150 92 C 188 84 214 79 238 75" fill="none" stroke="url(#${gid}d)" stroke-width="3.4" opacity=".95"/>
+      <path d="M-6 108 C 46 100 96 104 150 92 C 188 84 214 79 238 75" fill="none" stroke="url(#${gid}d)" stroke-width="1.4" opacity=".5" filter="url(#${gid}f)"/>
     </svg>
-    <span class="hfc-brand">${net ? `<img src="${net}" alt="">` : esc(w.name || 'CARD')}</span>
+    <span class="hfc-brand">${mark}</span>
     ${nfc}
     <span class="hfc-chip"></span>
     ${ok}
     <span class="hfc-num">${num}</span>
-    <span class="hfc-net">${net ? `<img src="${net}" alt="">` : ''}</span>
+    <span class="hfc-net">${mark}</span>
   </div>`;
 }
 

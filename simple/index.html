@@ -1259,6 +1259,34 @@ html.sheetopen .sheet:has(.chathd){transform:translateZ(0);animation:chatSheetIn
 .cface .cnet .mc i{width:14px;height:14px}
 .cface .cnet .mc i:last-child{margin-left:-5px}
 .cface .cnet .mz{font-size:12px}
+
+/* ---------- kind badge, groups cards, people rows ---------- */
+.hfc-kind{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:8px;font-weight:700;letter-spacing:.06em;
+  color:#e9eef6;background:rgba(255,255,255,.14);border:.8px solid rgba(255,255,255,.18);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.gcard{background:var(--paper);border-radius:20px;border:1px solid var(--line);padding:13px 14px 12px;margin-top:10px;box-shadow:0 1px 2px rgba(16,27,44,.03)}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.gtx{min-width:0}
+.gtx b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.gtx small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.gbar{height:7px;border-radius:999px;background:#efece7;margin-top:11px;overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e2bd76,#d3ac64)}
+.gbar.g i{background:#cfd8d0}
+.gprog{display:block;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600}
+.gact{display:flex;gap:8px;margin-top:12px}
+.gact .btn{flex:1;padding:9px 10px;font-size:12.5px}
+.ppl{padding:4px 0}
+.prow{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.pico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.pico.g{background:#e8f5ee;color:#1f9d63}
+.pico.b{background:#eaf0fb;color:#3568c9}
+.ptx{flex:1;min-width:0}
+.ptx b{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.ptx small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pamt{font-size:14px;font-weight:800;direction:ltr;flex:0 0 auto}
+.pamt.g{color:#1f9d63}
+.pamt.b{color:#3568c9}
+.prow .btn{padding:7px 10px;font-size:12px;flex:0 0 auto}
 </style>
 
 
@@ -1314,7 +1342,7 @@ html.sheetopen .sheet:has(.chathd){transform:translateZ(0);animation:chatSheetIn
    FAKA — premium build
    ============================================================ */
 const APP_VERSION = '2.6.0';
-const APP_BUILD = '2027-01-02.55';
+const APP_BUILD = '2027-01-02.56';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -1453,6 +1481,14 @@ function isCardWallet(w) {
   return !!(BANKS[w.bank] || CARD_SCHEMES.indexOf(w.scheme) >= 0 || w.last4);
 }
 /* ألوان يختارها لنفسه لكل محفظة */
+const WALLET_KINDS = {cash:'كاش', card:'بطاقة', wallet:'محفظة'};
+function walletKind(w) {
+  if (!w) return 'cash';
+  if (w.kind && WALLET_KINDS[w.kind]) return w.kind;
+  if (w.bank && BANKS[w.bank]) return 'card';
+  if (w.bank && SERVICES[w.bank]) return 'wallet';
+  return 'cash';
+}
 const WCOLORS = {
   '':       {name:'افتراضي', c1:'',        c2:'',        tint:'',        ink:''},
   navy:     {name:'كحلي',   c1:'#1b2842', c2:'#0c1524', tint:'#eceef1', ink:'#0a1424'},
@@ -1584,7 +1620,7 @@ const uid = () => Date.now().toString(36).slice(-5) + (_uidSeq++).toString(36) +
 function blank() {
   return {
     v: 1,
-    settings: {name:'', passHash:null, hidden:false},
+    settings: {name:'', passHash:null, hidden:false, autoHide:false},
     assets: [],
     wallets: [
       {id:uid(), name:'المحفظة الرئيسية', bank:'', scheme:'none', type:'debit', last4:'', exp:'', holder:'', balance:0},
@@ -1715,7 +1751,7 @@ function useUser(id) {
   data.settings.passHash = u.passHash;
   data.settings.bioId = u.bioId || null;
   bioAutoTried = false;
-  state.hidden = !!data.settings.hidden;
+  state.hidden = data.settings.autoHide ? true : !!data.settings.hidden;
   state.tab = 'home'; state.sub = null;
   saveAccounts();
 }
@@ -2747,6 +2783,7 @@ function homeCardHTML(w) {
       <path d="M-6 108 C 46 100 96 104 150 92 C 188 84 214 79 238 75" fill="none" stroke="url(#${gid}d)" stroke-width="3.4" opacity=".95"/>
       <path d="M-6 108 C 46 100 96 104 150 92 C 188 84 214 79 238 75" fill="none" stroke="url(#${gid}d)" stroke-width="1.4" opacity=".5" filter="url(#${gid}f)"/>
     </svg>
+    <span class="hfc-kind">${WALLET_KINDS[walletKind(w)]}</span>
     <span class="hfc-brand">${mark}</span>
     ${nfc}
     <span class="hfc-chip"></span>
@@ -4470,6 +4507,7 @@ function openWalletForm(id) {
   state.selScheme = w ? (CARD_SCHEMES.indexOf(w.scheme) >= 0 ? w.scheme : (BANKS[w.bank] ? bankScheme(w.bank) : 'none')) : 'visa';
   state.selType = w ? (w.type || 'debit') : 'debit';
   state.selColor = w ? (w.color || '') : '';
+  state.selWKind = w ? walletKind(w) : 'card';
   state.selKarat = 21;
   const bankChips = Object.keys(BANKS).map(k =>
     `<button type="button" class="chip ${state.selBank === k ? 'on' : ''}" data-bank="${k}" onclick="pickBank('${k}')">${esc(BANKS[k].short)}</button>`).join('')
@@ -4489,6 +4527,8 @@ function openWalletForm(id) {
   <div class="field"><label>الشبكة</label><div class="chips" id="schemeChips">${schemeChips}</div></div>
   <div class="field"><label>النوع</label><div class="chips" id="typeChips">${typeChips}</div></div>
   </div>
+  <div class="field"><label>نوع المحفظة</label><div class="chips" id="wkindChips">${Object.keys(WALLET_KINDS).map(k => `<button type="button" class="chip ${state.selWKind === k ? 'on gold' : ''}" data-wkind="${k}" onclick="pickWKind('${k}')">${WALLET_KINDS[k]}</button>`).join('')}</div>
+    <div class="hint">بيظهر شارة صغيرة على الكارت: كاش، بطاقة، ولا محفظة إلكترونية.</div></div>
   <div class="field"><label>البنك</label><div class="chips" id="bankChips">${bankChips}</div>
     <div class="hint">لو كاش أو محفظة إلكترونية اختار «كاش / بدون بنك».</div></div>
   <div class="field"><label>اسم المحفظة</label><input id="wfName" maxlength="30" placeholder="مثال: البنك الأهلي" value="${esc(w ? w.name : '')}" oninput="renderWfCard()"></div>
@@ -4521,6 +4561,11 @@ function openWalletForm(id) {
   renderWfCard();
 }
 /* الشبكة والنوع وآخر الأرقام مالهاش لازمة في الكاش ولا في محفظة إلكترونية */
+function pickWKind(k) {
+  state.selWKind = k;
+  const box = document.getElementById('wkindChips');
+  if (box) [].slice.call(box.children).forEach(b => b.classList.toggle('on', b.dataset.wkind === k));
+}
 function syncCardFields() {
   const isBank = !!BANKS[state.selBank];
   const isGoldSel = state.selBank === '__gold';
@@ -4645,7 +4690,7 @@ function saveWallet() {
   const scheme = (BANKS[state.selBank] && CARD_SCHEMES.indexOf(state.selScheme) < 0) ? bankScheme(state.selBank) : state.selScheme;
   if (state.editId) {
     const w = walletById(state.editId);
-    Object.assign(w, {name, balance, cur, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || ''});
+    Object.assign(w, {name, balance, cur, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || '', kind: state.selWKind || walletKind(w)});
   } else {
     data.wallets.push({id: uid(), name, balance, cur, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || ''});
   }
@@ -4764,6 +4809,8 @@ function viewGroups() {
   return `<section class="greet"><h1>الجميعات</h1><p>جمعيات الفلوس بالدور — مين دفع ومين هيستلم.</p></section>
   ${data.groups.length ? data.groups.map(g => groupCard(g)).join('') : `<div class="panel"><div class="empty"><b>لسه مفيش جمعية</b>اعمل جمعية وحدد الأعضاء والمبلغ والشهر.</div></div>`}
   <button class="addbtn" onclick="openGroupForm()">＋ جمعية جديدة</button>
+  <div class="sec"><h2>الناس</h2><button class="link" onclick="openAmanahForm('held')">＋ إضافة</button></div>
+  ${peopleList()}
   <div class="note mt16"><b>إزاي بتشتغل؟</b> كل شهر كل الأعضاء بيدفعوا المبلغ، وواحد بيستلم الكل بالدور. التطبيق بيحسب دور مين وبيعرفك دفعت ولا لسه.</div>`;
 }
 function groupCard(g) {
@@ -4773,18 +4820,50 @@ function groupCard(g) {
   const turn = done ? null : g.members[r];
   const paid = done ? n : Object.keys(g.rounds[r].paid).length;
   const mine = turn && turn.me;
-  return `<div class="panel mt12">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-      <div><b style="font-size:15.5px">${esc(g.name)}</b>
-        <div class="subtle" style="margin-top:2px">${money(g.amount)} ج.م شهريًا · ${n} أعضاء · الكل ${money(g.amount * n)} ج.م</div></div>
+  const meM = g.members.filter(m => m.me)[0];
+  const iPaid = !done && meM && !!g.rounds[r].paid[meM.id];
+  const w = walletById(g.walletId);
+  return `<div class="gcard">
+    <div class="ghead">
+      <div class="gtx"><b>${esc(g.name)}</b>
+        <small>${money(g.amount)} ج.م كل دورة · ${n} أعضاء${w ? ' · ' + esc(w.name) : ''}</small></div>
       <span class="pill ${done ? 'green' : mine ? 'gold' : ''}">${done ? 'خلصت' : mine ? 'دورك' : 'الدور ' + (r + 1) + '/' + n}</span>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:12px;color:var(--muted)">
-      <span>${done ? 'الجمعية خلصت' : 'الدور لـ ' + esc(turn.name)}</span><span>${paid}/${n} دفعوا</span>
+    <div class="gbar ${done ? 'g' : ''}"><i style="width:${Math.round(paid / n * 100)}%"></i></div>
+    <div class="gprog">دفعت ${paid} من ${n}${done ? ' · استلمت ✓' : ''}</div>
+    <div class="gact">
+      ${done ? `<button class="btn sm line" style="flex:1" onclick="openGroup('${g.id}')">فتح الجمعية</button>`
+        : `<button class="btn sm ${iPaid ? 'line' : 'gold'}" onclick="payShare('${g.id}')">${iPaid ? 'دفعت ✓' : 'دفعت القسط'}</button>
+           <button class="btn sm line" onclick="receiveRound('${g.id}')">استلمت الجمعية</button>`}
     </div>
-    <div class="bar ${done ? 'g' : ''}"><i style="width:${Math.round(paid / n * 100)}%"></i></div>
-    <div class="actions" style="margin-top:14px"><button class="btn line sm" style="flex:1" onclick="openGroup('${g.id}')">فتح الجمعية</button></div>
   </div>`;
+}
+function payShare(gid) {
+  const g = data.groups.find(x => x.id === gid);
+  if (!g) return;
+  const me = g.members.filter(m => m.me)[0];
+  if (!me) { dlgErr('مفيش عضو متحدد إنه انت'); return; }
+  togglePaid(gid, me.id, true);
+}
+function peopleList() {
+  const items = [];
+  data.amanah.filter(a => !a.settled).forEach(a => items.push({
+    id: a.id, name: a.person, note: a.note, amount: a.amount,
+    sub: a.dir === 'held' ? 'أمانة معاك' : 'أمانتك عنده',
+    good: a.dir !== 'held', act: a.dir === 'held' ? 'رجّعتها' : 'استلمت', fn: 'settleAmanah'
+  }));
+  data.debts.filter(d => !d.settled).forEach(d => items.push({
+    id: d.id, name: d.person, note: d.note, amount: d.amount,
+    sub: d.dir === 'owe' ? 'عليك' : 'ليك عنده',
+    good: d.dir !== 'owe', act: d.dir === 'owe' ? 'سدّدت' : 'استلمت', fn: 'settleDebt'
+  }));
+  if (!items.length) return `<div class="panel"><div class="empty" style="padding:14px 0"><b>مفيش حد</b>أي فلوس بينك وبين حد هتظهر هنا.</div></div>`;
+  return `<div class="panel ppl">${items.map(p => `<div class="prow">
+    <div class="pico ${p.good ? 'g' : 'b'}">${p.good ? '↗' : '↘'}</div>
+    <div class="ptx"><b>${esc(p.name)}</b><small>${esc(p.sub)}${p.note ? ' · ' + esc(p.note) : ''}</small></div>
+    <span class="pamt ${p.good ? 'g' : 'b'}">${money(p.amount)}</span>
+    <button class="btn sm line" onclick="${p.fn}('${p.id}')">${p.act}</button>
+  </div>`).join('')}</div>`;
 }
 function openGroupForm() {
   state.members = [{id: uid(), name: (data.settings.name || 'أنا'), me: true}];
@@ -4858,7 +4937,7 @@ function openGroup(id) {
   ${done ? '' : `<div class="actions"><button class="btn" onclick="receiveRound('${g.id}')">تم استلام الدور${turn.me ? ' — استلمت ' + money(g.amount * n) + ' ج.م' : ''}</button></div>`}
   <div class="dangerzone"><button onclick="deleteGroup('${g.id}')">حذف الجمعية</button></div>`);
 }
-function togglePaid(gid, mid) {
+function togglePaid(gid, mid, noSheet) {
   const g = data.groups.find(x => x.id === gid);
   const r = currentRound(g);
   if (r === -1) return;
@@ -4886,7 +4965,7 @@ function togglePaid(gid, mid) {
     }
     round.paid[mid] = true;
   }
-  save(); openGroup(gid); render(); toast('تم التحديث');
+  save(); if (!noSheet) openGroup(gid); render(); toast('تم التحديث');
 }
 function receiveRound(gid) {
   const g = data.groups.find(x => x.id === gid);
@@ -5759,6 +5838,14 @@ function viewSettings() {
     <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">لما تصرف كتير — تعدّي ميزانية فئة، تكرر نفس الحاجة، أو تصرف أكتر من عادتك — مليم بيعلّق. «هادي» يخفف الكلام، و«مقفول» يسكته خالص.</div>
     <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">مليم بيجاوب من بياناتك اللي على جهازك — مفيش أي كلام أو رقم بيطلع من الموبايل، ولا محتاج نت عشان يرد.</div>
   </div>
+  <div class="sec"><h2>الرصيد عند الفتح</h2></div>
+  <div class="panel">
+    <div class="chips">
+      <button class="chip ${autoHideOn() ? 'on gold' : ''}" onclick="setAutoHide(true)">مخفي لحد ما أضغط إظهار</button>
+      <button class="chip ${autoHideOn() ? '' : 'on gold'}" onclick="setAutoHide(false)">زي ما سيبته</button>
+    </div>
+    <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">لما يكون مخفي، التطبيق بيفتح والرصيد متخفي لحد ما تدوس «إظهار الرصيد» — حتى لو كان ظاهر قبل كده.</div>
+  </div>
   <div class="sec"><h2>العملات</h2></div>
   <div class="panel">
     <div class="kv"><span>عملات غير الجنيه</span><b>${(data.currencies || []).length}</b></div>
@@ -5792,6 +5879,12 @@ function viewSettings() {
     <div class="kv" style="margin-top:12px"><span>المشغّل</span><b>Silver Pyramids Apps</b></div>
   </div>
   <div class="note mt16">كلمة السر متخزنة مشفّرة على جهازك، ومحدش يعرفها غيرك. لو نسيتها، استخدم كود الاسترجاع اللي عملته فوق، أو امسح البيانات وتبدأ من جديد.</div>`;
+}
+function autoHideOn() { return !!(data.settings && data.settings.autoHide); }
+function setAutoHide(on) {
+  data.settings.autoHide = !!on;
+  if (on) state.hidden = true;
+  save(); render(); toast(on ? 'الرصيد هيتخفي كل مرة تفتح' : 'الرصيد زي ما سيبته');
 }
 function saveName() {
   data.settings.name = (document.getElementById('stName').value || '').trim();

@@ -1,6 +1,6 @@
 /* فكة (Fakka) — offline shell. Bump CACHE when the build changes. */
-const CACHE = 'faka-premium-v42';
-const CORE = ['./', './index.html', './manifest.webmanifest', './faka-icon-192.png', './faka-icon-512.png', './faka-icon-180.png', './faka-mark.svg', './visa.svg', './mastercard.svg', './meeza.png', './bank-nbe.svg', './bank-bm.svg', './bank-qnb.svg'];
+const CACHE = 'folosi-simple-v53';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-fakka-v40-192.png', './icon-fakka-v40-512.png', './icon-fakka-v40-maskable-512.png', './milleem-v33-192.png', './milleem-head-v33-96.png', './visa.svg', './mastercard.svg', './meeza.png', './bank-nbe.svg', './bank-bm.svg', './bank-qnb.svg', './faces/arab-shabab.png', './faces/bdc-orange.png', './faces/bm-blue.png', './faces/bm-gold.png', './faces/bm-titanium.png', './faces/bm-yellow.png', './faces/cash-egp200.png', './faces/wallet-cash.png', './faces/instapay.png', './faces/nbe-gold.png', './faces/nbe-green.png', './faces/qnb-prepaid.png', './faces/united-silver.png', './faces/vodafone.png'];
 
 self.addEventListener('install', e => {
   /* always pull the new files from the network, never from the browser's HTTP cache */

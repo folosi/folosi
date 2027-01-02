@@ -13,9 +13,9 @@ html{color-scheme:light}
 </style>
 <title>فكة | Fakka</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-fakka-v33-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-fakka-v33-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-fakka-v33-180.png?v=33">
+<link rel="icon" href="icon-fakka-v40-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-fakka-v40-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-fakka-v40-180.png?v=33">
 <meta name="apple-mobile-web-app-title" content="فكة">
 <meta name="description" content="فكة — محافظك ودخلك ومصاريفك في مكان واحد، على جهازك.">
 <style>
@@ -850,7 +850,7 @@ html.dlgopen{overflow:hidden}
 .splash{position:fixed;inset:0;z-index:200;display:block;min-height:100vh;min-height:100dvh;overflow:hidden;opacity:1;
   background:radial-gradient(120% 62% at 50% -8%,#162b46 0%,rgba(22,43,70,0) 62%),#0b1628;
   transition:opacity .34s cubic-bezier(.22,.61,.36,1),transform .34s cubic-bezier(.22,.61,.36,1);-webkit-tap-highlight-color:transparent}
-.splash.out{opacity:0;transform:scale(1.012);transition:opacity .30s cubic-bezier(.22,.61,.36,1) .14s,transform .30s cubic-bezier(.22,.61,.36,1) .14s}
+.splash.out{opacity:0;transform:translateY(-18px) scale(1.015);transition:opacity .32s cubic-bezier(.22,.61,.36,1) .10s,transform .32s cubic-bezier(.22,.61,.36,1) .10s}
 .splash.out .sp-in{opacity:0;transition:opacity .16s ease}
 .splash .sp-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px}
 .splash .sp-mark{position:relative;width:132px;height:132px;display:grid;place-items:center}
@@ -859,23 +859,29 @@ html.dlgopen{overflow:hidden}
   opacity:0;transform:scale(.72);animation:spGlow 1.05s cubic-bezier(.16,1,.3,1) .04s both}
 @keyframes spGlow{0%{opacity:0;transform:scale(.72)}42%{opacity:1}100%{opacity:.62;transform:scale(1)}}
 .splash .sp-mark .spicon{width:116px;height:116px;border-radius:26px;display:block;object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+.splash .sp-mark .spsweep{position:absolute;width:116px;height:116px;border-radius:26px;overflow:hidden;z-index:2;pointer-events:none}
+.splash .sp-mark .spsweep:before{content:"";position:absolute;top:-45%;bottom:-45%;left:-70%;width:44%;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.35) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.35) 60%,rgba(255,255,255,0) 100%);
+  transform:skewX(-14deg);animation:spSweep .74s cubic-bezier(.4,0,.2,1) .36s both}
+@keyframes spSweep{from{left:-70%}to{left:130%}}
 .splash .sp-mark .mk{width:132px;height:132px;display:block;object-fit:contain;opacity:0;transform:translateY(7px) scale(.93);
   animation:spSettle .62s cubic-bezier(.16,1,.3,1) .04s both}
 @keyframes spSettle{from{opacity:0;transform:translateY(7px) scale(.93)}to{opacity:1;transform:none}}
 .splash .sp-line{margin-top:18px;width:132px;height:1px;position:relative;overflow:hidden}
-.splash .sp-line i{position:absolute;inset:0;transform:scaleX(0);transform-origin:50% 50%;
+.splash .sp-line i{position:absolute;inset:0;transform:scaleX(0);transform-origin:0 50%;
   background:linear-gradient(90deg,rgba(233,199,127,0) 0%,rgba(233,199,127,.55) 14%,#f0d9a6 50%,rgba(233,199,127,.55) 86%,rgba(233,199,127,0) 100%);
   animation:spLine .46s cubic-bezier(.22,.61,.36,1) .40s both}
 @keyframes spLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .splash .sp-hi{margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.04em;color:rgba(244,247,251,.52);opacity:0;
   transform:translateY(5px);animation:spRise .36s cubic-bezier(.16,1,.3,1) .46s both}
-.splash .sp-name{margin-top:5px;font-size:19px;font-weight:750;letter-spacing:.01em;color:#f6f9fd;opacity:0;
+.splash .sp-name{margin-top:5px;font-size:22px;font-weight:750;letter-spacing:0;color:#f6f9fd;opacity:0;
   transform:translateY(6px);animation:spRise .38s cubic-bezier(.16,1,.3,1) .52s both}
 .splash .sp-tag{margin-top:13px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:rgba(233,199,127,.66);opacity:0;
   transform:translateY(5px);animation:spRise .34s cubic-bezier(.16,1,.3,1) .64s both}
 @keyframes spRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  .splash .sp-mark:before,.splash .sp-mark .mk,.splash .sp-line i,.splash .sp-hi,.splash .sp-name,.splash .sp-tag{animation:none!important;opacity:1;transform:none}
+  .splash .sp-mark:before,.splash .sp-mark .mk,.splash .sp-mark .spsweep:before,.splash .sp-line i,.splash .sp-hi,.splash .sp-name,.splash .sp-tag{animation:none!important;opacity:1;transform:none}
+  .splash .sp-mark .spsweep{display:none}
   .splash .sp-mark:before{opacity:.6}
   .splash{transition:none}
 }
@@ -1067,11 +1073,11 @@ input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
 
 <div class="splash" id="splash" aria-hidden="true">
   <div class="sp-in">
-    <div class="sp-mark"><img class="mk spicon" src="icon-fakka-v33-512.png" alt=""><!-- the app mark: swap this one src when a new logo lands --></div>
+    <div class="sp-mark"><img class="mk spicon" src="icon-fakka-v40-512.png" alt=""><span class="spsweep"></span></div>
     <div class="sp-line" aria-hidden="true"><i></i></div>
     <div class="sp-hi" id="spHi"></div>
-    <div class="sp-name" id="spName"></div>
-    <div class="sp-tag">فكة · على جهازك</div>
+    <div class="sp-name" id="spName">فكة</div>
+    <div class="sp-tag">فلوسك على جهازك</div>
   </div>
 </div>
 
@@ -1112,7 +1118,7 @@ input,select,textarea{-webkit-text-size-adjust:100%;font-size:16px}
    فكة (Fakka) — simple build
    ============================================================ */
 const APP_VERSION = '2.6.0';
-const APP_BUILD = '2027-01-02.32';
+const APP_BUILD = '2027-01-02.37';
 /* الجديد: زوّد عنصر جديد في أول المصفوفة مع كل نسخة تتنشر. */
 const CHANGELOG = [
   {v: '2.3.3', d: '2027-01-01', items: [
@@ -1274,7 +1280,50 @@ function goldTotals(w) {
   });
   return {grams: grams, value: value, count: items.length};
 }
+function CUR_CODES() { return ['EGP','USD','EUR','SAR','AED','GBP'].concat((data.currencies || []).map(c => c.code)).filter((x, i, a) => a.indexOf(x) === i); }
+function curName(code) {
+  const base = {EGP:'جنيه مصري', USD:'دولار', EUR:'يورو', SAR:'ريال سعودي', AED:'درهم', GBP:'جنيه إسترليني'};
+  if (base[code]) return base[code];
+  const c = (data.currencies || []).filter(x => x.code === code)[0];
+  return c && c.name ? c.name : code;
+}
+function curOptions(w) {
+  const sel = (w && w.cur) || 'EGP';
+  return CUR_CODES().map(c => `<option value="${c}" ${c === sel ? 'selected' : ''}>${c} · ${esc(curName(c))}</option>`).join('');
+}
+function wfCurChange() {
+  const v = (document.getElementById('wfCur') || {}).value || 'EGP';
+  const f = document.getElementById('wfRateField'), code = document.getElementById('wfCurCode'), inp = document.getElementById('wfRate');
+  if (!f) return;
+  f.style.display = v === 'EGP' ? 'none' : '';
+  if (code) code.textContent = v;
+  if (inp) { const c = (data.currencies || []).filter(x => x.code === v)[0]; inp.value = c ? c.rate : ''; }
+}
+function saveCur() {
+  const code = ((document.getElementById('curCode') || {}).value || '').trim().toUpperCase();
+  const name = ((document.getElementById('curName') || {}).value || '').trim();
+  const rate = Number((document.getElementById('curRate') || {}).value || 0);
+  if (!/^[A-Z]{2,4}$/.test(code)) { dlgErr('الكود ٢ لـ ٤ حروف إنجليزي، زي USD'); return; }
+  if (code === 'EGP') { dlgErr('الجنيه هو العملة الأساسية'); return; }
+  if (!(rate > 0)) { dlgErr('اكتب سعر الصرف بالجنيه'); return; }
+  data.currencies = data.currencies || [];
+  const ex = data.currencies.filter(c => c.code === code)[0];
+  if (ex) { ex.rate = rate; if (name) ex.name = name; }
+  else data.currencies.push({code, name: name || code, rate});
+  save(); render(); toast('اتحفظ سعر ' + code);
+}
 function walletBalance(w) { return isGold(w) ? goldTotals(w).value : (Number(w && w.balance) || 0); }
+/* ---- currencies: the rate is his, typed by hand; nothing comes from the internet ---- */
+function curRate(code) {
+  if (!code || code === 'EGP') return 1;
+  const c = (data.currencies || []).filter(x => x.code === code)[0];
+  return c && Number(c.rate) > 0 ? Number(c.rate) : 1;
+}
+function wCur(w) { return (w && w.cur) || 'EGP'; }
+function curTag(w) { return wCur(w) === 'EGP' ? 'ج.م' : wCur(w); }
+function egpOf(w) { return walletBalance(w) * curRate(wCur(w)); }
+/* كل عملية بتحفظ قيمتها بالجنيه يوم ما اتسجلت، فالإجماليات بتتحول مش بتتسمى */
+function txAmt(t) { return t && Number.isFinite(Number(t.egp)) ? Number(t.egp) : nz(t && t.amount); }
 function moneyWallets() { return data.wallets.filter(w => !isGold(w)); }
 function fmtG(n) { return Number(n || 0).toLocaleString('en-US', {maximumFractionDigits: 2}); }
 function goldAgeHours() { const at = data.gold && data.gold.at; if (!at) return 1e9; return (Date.now() - new Date(at).getTime()) / 36e5; }
@@ -1355,7 +1404,8 @@ function blank() {
     debts: [],
     obligations: [],
     goals: [],
-    plans: []
+    plans: [],
+    currencies: []
   };
 }
 function loadAccounts() {
@@ -1388,7 +1438,7 @@ function currentUser() { return accounts.users.filter(u => u.id === accounts.cur
 function normalizeData(x) {
   const base = blank();
   x.settings = Object.assign({}, base.settings, x.settings || {});
-  ['categories','groups','amanah','debts','obligations','assets','incomeTypes','goals','plans'].forEach(k => { if (!Array.isArray(x[k])) x[k] = []; });
+  ['categories','groups','amanah','debts','obligations','assets','incomeTypes','goals','plans','currencies'].forEach(k => { if (!Array.isArray(x[k])) x[k] = []; });
   if (!x.incomeTypes.length) x.incomeTypes = defaultIncomeTypes();
   if (!x.gold || typeof x.gold !== 'object') x.gold = {egp24: 0, at: '', manual: false};
   x.gold.egp24 = Number(x.gold.egp24) || 0;
@@ -1577,7 +1627,7 @@ function firstWalletId() { return data.wallets.length ? data.wallets[0].id : '';
 function sum(a) { return a.reduce((s, x) => s + nz(x), 0); }
 
 /* balances -------------------------------------------------- */
-function walletsTotal() { return sum(data.wallets.filter(w => !w.hidden).map(walletBalance)); }
+function walletsTotal() { return sum(data.wallets.filter(w => !w.hidden).map(egpOf)); }
 function amanahHeld() { return sum(data.amanah.filter(a => a.dir === 'held' && !a.settled).map(a => a.amount)); }
 function amanahWith() { return sum(data.amanah.filter(a => a.dir === 'with' && !a.settled).map(a => a.amount)); }
 function debtsOwe() { return sum(data.debts.filter(d => d.dir === 'owe' && !d.settled).map(d => d.amount)); }
@@ -1596,6 +1646,7 @@ function addTx(tx) {
   tx.walletName = w ? w.name : '';
   tx.id = uid();
   tx.date = tx.date || new Date().toISOString();
+  if (tx.egp == null) { const ww = walletById(tx.wallet); tx.egp = nz(tx.amount) * curRate(wCur(ww)); }
   if (tx.type === 'income' && !tx.incomeType) {
     const other = (data.incomeTypes || []).filter(t => t.name === 'تاني')[0] || (data.incomeTypes || [])[0];
     tx.incomeType = other ? other.id : '';
@@ -1778,7 +1829,7 @@ async function toggleBio() {
 }
 
 /* ---------------- auth screen ---------------- */
-const MARK_SVG = '<img class="mk" src="icon-fakka-v33-192.png" alt="">';
+const MARK_SVG = '<img class="mk" src="icon-fakka-v40-192.png" alt="">';
 let authMode = 'picker';
 function renderAuth(mode) {
   const auth = document.getElementById('auth');
@@ -2050,7 +2101,7 @@ function openHiddenWallets() {
   const hid = data.wallets.filter(w => w.hidden);
   openSheet(`<h3>المخفية (${hid.length})</h3><p class="shsub">دوس «إظهار» ترجّعها لمحافظي وللإجمالي.</p>
   <div class="menu">${hid.length ? hid.map(w => `<button onclick="toggleWalletHidden('${w.id}')">
-    <div class="mi">▣</div><div class="mt"><b>${esc(w.name)}</b><small>${money(w.balance)} ج.م</small></div><span class="chev">إظهار</span></button>`).join('')
+    <div class="mi">▣</div><div class="mt"><b>${esc(w.name)}</b><small>${money(w.balance)} ${curTag(w)}</small></div><span class="chev">إظهار</span></button>`).join('')
     : '<div class="empty" style="padding:16px">مفيش محافظ مخفية.</div>'}</div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إغلاق</button></div>`);
 }
@@ -2080,7 +2131,7 @@ function cashFaceHTML(w) {
   if (style === 'pm') {
     const pv = cw ? ` style="--ca:${mixHex(cw.c1,'#0b1628',0.74)};--cg:${mixHex(cw.c1,'#1b3357',0.5)}"` : '';
     return `<div class="face cface pk-pm"${pv} data-layout="cash">
-      <span class="pmart"><img src="icon-fakka-v33-192.png" alt=""></span>
+      <span class="pmart"><img src="icon-fakka-v40-192.png" alt=""></span>
       <span class="pmdiv"></span>
       <span class="pmtxt"><b>${esc(label || 'Pocket money')}</b>
         ${cashWord ? '' : '<span class="pmcash"><u></u>CASH<u></u></span>'}
@@ -2096,7 +2147,7 @@ function cashFaceHTML(w) {
       <div class="ntros"></div>
       <div class="ntname">${esc(label)}</div>
       <div class="body"><div class="fb fb-bal"><span class="lb">الرصيد</span><span class="amt">${bal}<i>ج.م</i></span></div></div>
-      <img class="ntlogo" src="icon-fakka-v33-192.png" alt="">
+      <img class="ntlogo" src="icon-fakka-v40-192.png" alt="">
       <span class="ntc br">${bal}</span>
       <span class="folosi">فكة</span>
     </div>`;
@@ -2213,7 +2264,7 @@ function carFaceHTML(w, vIn) {
     <div class="ctop"><span class="ciss">${BANKLOGO[bank ? w.bank : ''] ? `<i class="cisslogo"><img src="${BANKLOGO[w.bank]}" alt="${esc(bank.short)}"></i>` : `<b class="cissname">${esc(bank ? bank.short : (svc ? svc.short : (w.name || 'CARD')))}</b>`}</span><svg class="cnfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.2a6.2 6.2 0 0 0 0 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.2 5.8a9.6 9.6 0 0 0 0 12.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.8 3.6a12.9 12.9 0 0 0 0 16.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
     <span class="cchip"></span>
     <span class="cok"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.6 17 19 7.6"/></svg></i>ثبت</span>
-    <span class="cbal"><b>${state.hidden ? '••••' : money(w.balance)}</b><u>ج.م</u></span>
+    <span class="cbal"><b>${state.hidden ? '••••' : money(w.balance)}</b><u>${curTag(w)}</u></span>
     <div class="cbot"><span><span class="cnum">${state.hidden ? '••••' : num}</span><span class="chn">${esc(nm || 'فكة')}</span></span>${cs === 'mastercard' ? '<img class="cnet" src="mastercard.svg" alt="Mastercard">' : cs === 'visa' ? '<img class="cnet visa" src="visa.svg" alt="Visa">' : cs === 'meeza' ? '<img class="cnet meeza" src="meeza.png" alt="Meeza">' : `<span class="cbntx">${esc((bank && (bank.en || bank.short)) || w.name || '')}</span>`}</div>
   </div>`;
 }
@@ -2262,7 +2313,7 @@ function chatFabUpdate() {
   const bd = document.getElementById('backdrop');
   const busy = !state.unlocked || !!(bd && bd.classList.contains('show'));
   /* الحساب والإعدادات صفحات إعداد، والفقاعة كانت بتغطي آخر زرار فيها */
-  const cfg = state.tab === 'more' && (state.sub === 'profile' || state.sub === 'settings');
+  const cfg = state.tab === 'more' && (state.sub === 'profile' || state.sub === 'settings' || state.sub === 'currencies');
   fab.classList.toggle('show', !busy && !cfg);
 }
 function paintBar() {
@@ -2362,8 +2413,8 @@ function viewHome() {
   const name = dn ? ' يا ' + esc(dn) : '';
   const mk = monthKey(state.month);
   const txs = txsInMonth(new Date());
-  const inc = sum(txs.filter(t => t.type === 'income').map(t => t.amount));
-  const exp = sum(txs.filter(t => t.type === 'expense').map(t => t.amount));
+  const inc = sum(txs.filter(t => t.type === 'income').map(txAmt));
+  const exp = sum(txs.filter(t => t.type === 'expense').map(txAmt));
 
   const visW = data.wallets.filter(w => !w.hidden);
   const carW = visW.slice();
@@ -2419,7 +2470,7 @@ function viewHome() {
   <div class="menu" style="margin-top:10px">
     <button onclick="chatOpen('')"><div class="mt"><b>مليم</b><small>اسأل عن فلوسك أو قوللي صرفت إيه</small></div><span class="chev">›</span></button>
     <button onclick="sub('profile')"><div class="mt"><b>حسابي</b><small>بياناتك والقفل</small></div><span class="chev">›</span></button>
-    <button onclick="sub('settings')"><div class="mt"><b>الإعدادات</b><small>كلام مليم، النسخ الاحتياطي، الشورت كات</small></div><span class="chev">›</span></button>
+    <button onclick="sub('settings')"><div class="mt"><b>الإعدادات</b><small>كلام مليم، العملات، النسخ الاحتياطي، الشورت كات</small></div><span class="chev">›</span></button>
   </div>`;
 }
 
@@ -2459,7 +2510,7 @@ function sourceTotals(d) {
     const w = walletById(t.walletId);
     const k = t.walletId || 'none';
     map[k] = map[k] || {label: w ? accountLabel(w) : (t.walletName || 'حساب محذوف'), total: 0};
-    map[k].total += nz(t.amount);
+    map[k].total += txAmt(t);
   });
   return Object.keys(map).map(k => map[k]).sort((a, b) => b.total - a.total);
 }
@@ -2468,7 +2519,7 @@ function catTotals(d) {
   const map = {};
   txs.forEach(t => {
     const k = t.category || 'none';
-    map[k] = (map[k] || 0) + nz(t.amount);
+    map[k] = (map[k] || 0) + txAmt(t);
   });
   return Object.keys(map).map(k => ({name: k === 'none' ? 'بدون فئة' : (catById(k) ? catById(k).name : 'فئة محذوفة'), total: map[k]}))
     .sort((a, b) => b.total - a.total);
@@ -3099,8 +3150,8 @@ function spendWatch(tx) {
 
     // 1) a category budget just ran out
     if (cat && Number(cat.limit) > 0) {
-      const spent = monthTx.filter(t => t.category === cat.id).reduce((s, t) => s + nz(t.amount), 0);
-      if (spent > Number(cat.limit) && (spent - nz(tx.amount)) <= Number(cat.limit)) kind = 'budget';
+      const spent = monthTx.filter(t => t.category === cat.id).reduce((s, t) => s + txAmt(t), 0);
+      if (spent > Number(cat.limit) && (spent - txAmt(tx)) <= Number(cat.limit)) kind = 'budget';
     }
     // 2) the same category three times today
     if (!kind && cat) {
@@ -3110,17 +3161,17 @@ function spendWatch(tx) {
     // 3) one expense far above his average
     if (!kind) {
       const prev = data.transactions.filter(t => t.type === 'expense' && t.id !== tx.id).slice(0, 60);
-      const avg = prev.length >= 5 ? prev.reduce((s, t) => s + nz(t.amount), 0) / prev.length : 0;
+      const avg = prev.length >= 5 ? prev.reduce((s, t) => s + txAmt(t), 0) / prev.length : 0;
       const bar = Math.max(200, avg * 3);
-      if (avg && nz(tx.amount) >= bar) kind = 'big';
+      if (avg && txAmt(tx) >= bar) kind = 'big';
     }
     // 4) a day running well past his usual pace
     if (!kind) {
       const from = new Date(now.getTime() - 14 * 864e5);
       const recent = data.transactions.filter(t => t.type === 'expense' && new Date(t.date) >= from && new Date(t.date).toDateString() !== todayKey);
       if (recent.length >= 6) {
-        const avgDay = recent.reduce((s, t) => s + nz(t.amount), 0) / 14;
-        const todayTotal = todayTx.reduce((s, t) => s + nz(t.amount), 0);
+        const avgDay = recent.reduce((s, t) => s + txAmt(t), 0) / 14;
+        const todayTotal = todayTx.reduce((s, t) => s + txAmt(t), 0);
         if (avgDay > 0 && todayTotal >= 150 && todayTotal > avgDay * 1.6) kind = 'pace';
       }
     }
@@ -3161,7 +3212,7 @@ function nudgeTake() {
 
 const CHAT = [];
 function chatOpen(pre) {
-  openSheet(`<div class="chathd"><span class="mav">${mileemMark('mh', 34)}</span><h3>مليم</h3></div><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.</p>
+  openSheet(`<div class="chathd"><span class="mav">${mileemMark('mh', 34)}</span><h3>مليم</h3></div><p class="shsub">مساعدك في فلوسك — اكتب أو اسأل زي ما بتحكي.<br><span class="subtle" style="font-size:11.5px">كل الإجابات من جهازك — مفيش حاجة بتطلع منه.</span></p>
   <div class="chat" id="chatBox"></div>
   <div class="chatin">
     <input id="chatIn" placeholder="صرفت ٥٠ على القهوة" aria-label="اكتب لمليم" value="${pre ? esc(pre) : ''}" onkeydown="if(event.key==='Enter')chatSend()">
@@ -3233,13 +3284,50 @@ function chatPickW(id) {
   }
   const type = pt.kind;
   if (type === 'expense' && w.balance < pt.amount && w.type !== 'credit') {
-    return `الرصيد في ${esc(w.name)} مش كفاية (${money(w.balance)} ج.م).<br>اختار حساب تاني:` + chatAskWallet(pt, '');
+    return `الرصيد في ${esc(w.name)} مش كفاية (${money(w.balance)} ${curTag(w)}).<br>اختار حساب تاني:` + chatAskWallet(pt, '');
   }
   w.balance += type === 'income' ? pt.amount : -pt.amount;
   const c = pt.cat ? catById(pt.cat) : null;
   addTx({type: type, amount: pt.amount, walletId: w.id, note: pt.note || (type === 'income' ? 'دخل' : 'مصروف'), category: type === 'expense' ? pt.cat : ''});
   pendingTx = null; save(); render();
   return `سجّلت ${type === 'income' ? 'دخل' : 'مصروف'} <b>${money(pt.amount)}</b> ج.م${c ? ' على ' + esc(c.name) : ''} من ${esc(w.name)}.<br><span class="subtle">لو غلط اكتب «الغي» أو «خليها ٦٠».</span>`;
+}
+/* كل ده بيتحسب من بياناته على الجهاز — مفيش أي حاجة بتطلع منه */
+function chatLocal(raw) {
+  const t = normAr(raw);
+  const txs = txsInMonth(new Date());
+  const inc = sum(txs.filter(x => x.type === 'income').map(txAmt));
+  const exp = sum(txs.filter(x => x.type === 'expense').map(txAmt));
+  const cats = catTotals(new Date()) || {};
+  const rows = Object.keys(cats).map(k => {
+    const c = (data.categories || []).filter(x => x.id === k)[0];
+    return {n: c ? c.name : 'تاني', v: Number(cats[k].total || 0), lim: c ? Number(c.limit) || 0 : 0};
+  }).sort((x, y) => y.v - x.v);
+  const goals = data.goals || [];
+  const plans = (data.plans || []).filter(p => !p.done && planLeft(p) > 0);
+  if (/(هدف|اهداف|أهداف|بحوش|بجمع)/.test(t)) {
+    if (!goals.length) { chatChips = ['رصيدي كام', 'صرفت كام الشهر ده']; return 'مفيش أهداف لسه. اعمل هدف من «أهدافي» وأنا أتابعه معاك.'; }
+    chatChips = null;
+    return 'أهدافك:<br>' + goals.slice(0, 4).map(g => {
+      const tgt = Number(g.target) || 0, sv = Number(g.saved) || 0;
+      const pc = tgt > 0 ? Math.round(sv / tgt * 100) : 0;
+      return '• ' + esc(g.name) + ': ' + money(sv) + ' من ' + money(tgt) + ' (' + pc + '%)';
+    }).join('<br>');
+  }
+  if (/(قسط|اقساط|أقساط|تقسيط)/.test(t)) {
+    if (!plans.length) { chatChips = ['رصيدي كام', 'صرفت كام الشهر ده']; return 'مفيش أقساط متبقية. تحفة.'; }
+    chatChips = null;
+    return 'الأقساط المتبقية:<br>' + plans.slice(0, 4).map(p => {
+      const left = planLeft(p);
+      return '• ' + esc(p.name) + ': فاضل ' + left + ' قسط × ' + money(nz(p.each)) + ' = ' + money(left * nz(p.each));
+    }).join('<br>');
+  }
+  chatChips = ['رصيدي كام', 'صرفت كام الشهر ده', 'أهدافي', 'الأقساط'];
+  const top = rows.slice(0, 3).map(r => r.n + ' ' + money(r.v)).join(' · ');
+  return 'معاك <b>' + money(walletsTotal()) + ' ج.م</b> في ' + (data.wallets.filter(w => !w.hidden).length === 1 ? 'محفظة واحدة' : data.wallets.filter(w => !w.hidden).length + ' محافظ') + '.<br>'
+    + 'الشهر ده: صرفت <b>' + money(exp) + '</b> ودخل <b>' + money(inc) + '</b>.'
+    + (top ? '<br>أكتر حاجة بتصرف فيها: ' + top : '')
+    + '<br><span class="subtle" style="font-size:11.5px">مش فاهم سؤالك بالظبط — اسألني عن رصيدك، مصاريف الشهر، فئة معينة، هدف، أو قسط.</span>';
 }
 function chatReply(raw) {
   const t = normAr(raw);
@@ -3302,7 +3390,7 @@ function chatReply(raw) {
       save(); render();
       return `سجّلت تحويل <b>${money(p.amt)}</b> ج.م من ${esc(w.name)} إلى ${esc(w2.name)}.`;
     }
-    if (p.type === 'expense' && w.balance < p.amt && w.type !== 'credit') return `الرصيد في ${esc(w.name)} مش كفاية (${money(w.balance)} ج.م).`;
+    if (p.type === 'expense' && w.balance < p.amt && w.type !== 'credit') return `الرصيد في ${esc(w.name)} مش كفاية (${money(w.balance)} ${curTag(w)}).`;
     w.balance += p.type === 'income' ? p.amt : -p.amt;
     const c = p.cat ? catById(p.cat) : null;
     addTx({type: p.type, amount: p.amt, walletId: w.id, note: (QA.name || '').trim() || (p.type === 'income' ? 'دخل' : 'مصروف'), category: p.type === 'expense' ? p.cat : ''});
@@ -3313,8 +3401,7 @@ function chatReply(raw) {
   if (st) { chatChips = st.chips || null; return st.text; }
   const a2 = askAnswer(raw);
   if (a2) { chatChips = a2.chips || null; return a2.text; }
-  chatChips = ['رصيدي كام', 'صرفت كام الشهر ده', 'راحت فين فلوسي'];
-  return 'مش فهمت قصدك بالظبط. تقصد رصيدك، ولا مصاريف الشهر، ولا عايز تسجل حاجة؟';
+  return chatLocal(raw);
 }
 let _vIx = 0;
 let chatChips = null;
@@ -3654,8 +3741,8 @@ function askAnswer(raw) {
   const txs = txsInMonth(now);
   const expT = txs.filter(x => x.type === 'expense');
   const incT = txs.filter(x => x.type === 'income');
-  const exp = sum(expT.map(x => x.amount));
-  const inc = sum(incT.map(x => x.amount));
+  const exp = sum(expT.map(txAmt));
+  const inc = sum(incT.map(txAmt));
   const mk = monthKey(now);
 
   const _first = (displayName(data.settings.name) || '').split(/\s+/)[0] || '';
@@ -3699,7 +3786,7 @@ function askAnswer(raw) {
 
   if (/(الشهر اللي فات|الشهر الماضي|مقارنه|قارن|زي الشهر)/.test(t)) {
     const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-    const pexp = sum(txsInMonth(prev).filter(x => x.type === 'expense').map(x => x.amount));
+    const pexp = sum(txsInMonth(prev).filter(x => x.type === 'expense').map(txAmt));
     if (!pexp && !exp) return {text: 'مفيش بيانات كفاية للمقارنة لسه.', chips: ['صرفت كام الشهر ده']};
     const diff = exp - pexp, pct = pexp ? Math.round(Math.abs(diff) / pexp * 100) : 0;
     const tail = diff === 0 ? 'زي بعض بالظبط.' : (diff > 0 ? 'أكتر' : 'أقل') + ' بـ <b>' + money(Math.abs(diff)) + '</b> ج.م' + (pexp ? ' (' + pct + '%)' : '') + '.';
@@ -3775,12 +3862,12 @@ function askAnswer(raw) {
 
   const w = findWallet(t);
   if (w && /(كام|رصيد|فيه|فلوس|معايا)/.test(t)) {
-    return {text: 'في <b>' + esc(w.name) + '</b>: ' + money(w.balance) + ' ج.م', chips: ['رصيدي كام', 'كام صرفت الشهر ده']};
+    return {text: 'في <b>' + esc(w.name) + '</b>: ' + money(w.balance) + ' ' + curTag(w), chips: ['رصيدي كام', 'كام صرفت الشهر ده']};
   }
 
   const cat = findCat(t);
   if (cat && /(صرفت|مصروف|مصاريف|دفعت|على|كام)/.test(t)) {
-    const tot = sum(expT.filter(x => x.category === cat.id).map(x => x.amount));
+    const tot = sum(expT.filter(x => x.category === cat.id).map(txAmt));
     if (!tot) return {text: 'مصفتش حاجة على <b>' + esc(cat.name) + '</b> الشهر ده.', chips: ['كام صرفت الشهر ده', 'أكتر فئة']};
     return {text: 'صرفت على <b>' + esc(cat.name) + '</b> ' + money(tot) + ' ج.م الشهر ده', chips: ['أكتر فئة', 'كام صرفت الشهر ده']};
   }
@@ -4106,7 +4193,9 @@ function openWalletForm(id) {
   </div>
   <div class="field"><label>الاسم على الكارت</label><input id="wfHolder" maxlength="26" placeholder="ABDELRAHMAN NASSER" value="${esc(w ? w.holder : '')}" style="text-transform:uppercase" oninput="renderWfCard()"></div>
   </div>
-  <div id="balField"><div class="field"><label>الرصيد الحالي (ج.م)</label><input id="wfBalance" type="number" inputmode="decimal" min="0" step="0.01" value="${w ? w.balance : 0}"></div></div>
+  <div class="field"><label>عملة المحفظة</label><select id="wfCur" onchange="wfCurChange()">${curOptions(w)}</select></div>
+  <div class="field" id="wfRateField" style="display:none"><label>سعر الصرف — ١ <span id="wfCurCode">USD</span> = كام جنيه؟</label><input id="wfRate" type="number" inputmode="decimal" min="0" step="0.01" value=""></div>
+  <div id="balField"><div class="field"><label>الرصيد الحالي</label><input id="wfBalance" type="number" inputmode="decimal" min="0" step="0.01" value="${w ? w.balance : 0}"></div></div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="saveWallet()">${w ? 'حفظ' : 'إضافة'}</button></div>
   ${w ? `<div class="dangerzone"><button onclick="deleteWallet('${w.id}')">حذف المحفظة</button></div>` : ''}`);
   if (w) setTimeout(() => { const n = document.getElementById('wfName'); if (n) n.focus(); }, 140);
@@ -4222,6 +4311,14 @@ function saveWallet() {
     return;
   }
   const balance = Number(document.getElementById('wfBalance').value || 0);
+  const cur = (document.getElementById('wfCur') || {}).value || 'EGP';
+  if (cur !== 'EGP') {
+    const r = Number((document.getElementById('wfRate') || {}).value || 0);
+    if (!(r > 0)) { dlgErr('اكتب سعر الصرف للجنيه'); return; }
+    data.currencies = data.currencies || [];
+    const ex = data.currencies.filter(c => c.code === cur)[0];
+    if (ex) ex.rate = r; else data.currencies.push({code: cur, name: curName(cur), rate: r});
+  }
   const last4 = document.getElementById('wfLast4').value.replace(/\D/g, '').slice(0, 4);
   const exp = document.getElementById('wfExp').value.trim();
   const holder = document.getElementById('wfHolder').value.trim();
@@ -4230,9 +4327,9 @@ function saveWallet() {
   const scheme = (BANKS[state.selBank] && CARD_SCHEMES.indexOf(state.selScheme) < 0) ? bankScheme(state.selBank) : state.selScheme;
   if (state.editId) {
     const w = walletById(state.editId);
-    Object.assign(w, {name, balance, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || ''});
+    Object.assign(w, {name, balance, cur, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || ''});
   } else {
-    data.wallets.push({id: uid(), name, balance, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || ''});
+    data.wallets.push({id: uid(), name, balance, cur, last4, exp, holder, bank: state.selBank, scheme: scheme, type: state.selType, color: state.selColor || ''});
   }
   const wasEdit = !!state.editId;
   save(); closeSheet(); render(); toast(wasEdit ? 'تم تعديل المحفظة' : 'تمت إضافة المحفظة');
@@ -4338,7 +4435,7 @@ function askWallet(title, hint, cb) {
   state.pendingWallet = cb;
   openSheet(`<h3>${esc(title)}</h3><p class="shsub">${esc(hint || 'اختار المحفظة')}</p>
   <div class="menu">${moneyWallets().map(w => `<button onclick="pickWalletFor('${w.id}')">
-    <div class="mi">▣</div><div class="mt"><b>${esc(w.name)}</b><small>${money(w.balance)} ج.م</small></div><span class="chev">›</span></button>`).join('')}</div>
+    <div class="mi">▣</div><div class="mt"><b>${esc(w.name)}</b><small>${money(w.balance)} ${curTag(w)}</small></div><span class="chev">›</span></button>`).join('')}</div>
   <div class="actions"><button class="btn line" onclick="closeSheet()">إلغاء</button></div>`);
 }
 function pickWalletFor(id) { const cb = state.pendingWallet; state.pendingWallet = null; closeSheet(); if (cb) cb(id); }
@@ -4660,14 +4757,15 @@ function viewSub() {
   if (state.sub === 'changelog') return back + viewChangelog();
   if (state.sub === 'assets') return back + viewAssets();
   if (state.sub === 'sms') return back + viewSms();
+  if (state.sub === 'currencies') return back + viewCurrencies();
   return back;
 }
 
 /* ---------------- كل العمليات ---------------- */
 function viewTx() {
   const txs = txsInMonth(new Date()).slice().sort((a, b) => new Date(b.date) - new Date(a.date));
-  const inc = sum(txs.filter(t => t.type === 'income').map(t => t.amount));
-  const exp = sum(txs.filter(t => t.type === 'expense').map(t => t.amount));
+  const inc = sum(txs.filter(t => t.type === 'income').map(txAmt));
+  const exp = sum(txs.filter(t => t.type === 'expense').map(txAmt));
   return `<section class="greet"><h1>العمليات</h1><p>${txs.length} عملية · ${monthLabel(new Date())}</p></section>
   <div class="panel">
     <div class="statrow">
@@ -4905,24 +5003,24 @@ function viewWeekly() {
   const w0 = weekStartOf(now, 0), w1 = weekStartOf(now, -1);
   const w2 = new Date(+w0 + 7 * 864e5);
   const cur = txsBetween(w0, w2), prev = txsBetween(w1, w0);
-  const expCur = sum(cur.filter(t => t.type === 'expense').map(t => t.amount));
-  const expPrev = sum(prev.filter(t => t.type === 'expense').map(t => t.amount));
+  const expCur = sum(cur.filter(t => t.type === 'expense').map(txAmt));
+  const expPrev = sum(prev.filter(t => t.type === 'expense').map(txAmt));
   const diff = expCur - expPrev;
   const pct = expPrev > 0 ? Math.round(Math.abs(diff) / expPrev * 100) : (expCur > 0 ? 100 : 0);
   const days = [];
   for (let i = 0; i < 7; i++) {
     const a = new Date(+w0 + i * 864e5), b = new Date(+a + 864e5);
     const dtx = txsBetween(a, b).filter(t => t.type === 'expense');
-    days.push({d: a, v: sum(dtx.map(t => t.amount))});
+    days.push({d: a, v: sum(dtx.map(txAmt))});
   }
   const dmax = Math.max(1, ...days.map(d => d.v));
   const todayIx = Math.floor((+new Date(now.getFullYear(), now.getMonth(), now.getDate()) - +w0) / 864e5);
   const cats = {};
-  cur.filter(t => t.type === 'expense').forEach(t => { const k = t.category || 'none'; cats[k] = (cats[k] || 0) + nz(t.amount); });
+  cur.filter(t => t.type === 'expense').forEach(t => { const k = t.category || 'none'; cats[k] = (cats[k] || 0) + txAmt(t); });
   const catRows = Object.keys(cats).map(k => ({name: k === 'none' ? 'بدون فئة' : (catById(k) ? catById(k).name : 'فئة محذوفة'), total: cats[k]}))
     .sort((a, b) => b.total - a.total);
   const mers = {};
-  cur.filter(t => t.type === 'expense').forEach(t => { const m = merchantOf(t); if (!m) return; mers[m] = mers[m] || {total: 0, n: 0}; mers[m].total += nz(t.amount); mers[m].n++; });
+  cur.filter(t => t.type === 'expense').forEach(t => { const m = merchantOf(t); if (!m) return; mers[m] = mers[m] || {total: 0, n: 0}; mers[m].total += txAmt(t); mers[m].n++; });
   const merRows = Object.keys(mers).map(k => ({name: k, total: mers[k].total, n: mers[k].n})).sort((a, b) => b.total - a.total).slice(0, 6);
   let acc = 0;
   const stops = catRows.map((c, i) => {
@@ -4961,8 +5059,8 @@ function wkLabel(d) {
 function viewReport() {
   const d = state.month;
   const txs = txsInMonth(d);
-  const inc = sum(txs.filter(t => t.type === 'income').map(t => t.amount));
-  const exp = sum(txs.filter(t => t.type === 'expense').map(t => t.amount));
+  const inc = sum(txs.filter(t => t.type === 'income').map(txAmt));
+  const exp = sum(txs.filter(t => t.type === 'expense').map(txAmt));
   const cats = catTotals(d);
   const max = cats.length ? Math.max(...cats.map(c => c.total)) : 0;
   const incBy = {};
@@ -5311,6 +5409,26 @@ function saveProfile() {
   data.settings.phone = ph;
   save(); render(); toast('اتحفظت بياناتك');
 }
+function viewCurrencies() {
+  const list = data.currencies || [];
+  const used = {};
+  data.wallets.forEach(w => { if (wCur(w) !== 'EGP') used[wCur(w)] = (used[wCur(w)] || 0) + 1; });
+  return `<section class="greet"><h1>العملات</h1><p>السعر اللي بتكتبه إنت بنفسك — مفيش أسعار بتتحمّل من النت.</p></section>
+  <div class="sec"><h2>عملاتك</h2><span class="subtle">${list.length} عملة</span></div>
+  <div class="panel">
+    <div class="kv"><span>جنيه مصري (EGP)</span><b>الأساسية</b></div>
+    ${list.map(c => `<div class="kv"><span>${esc(c.code)} · ${esc(c.name || curName(c.code))}${used[c.code] ? ` · ${used[c.code]} محفظة` : ''}</span><b>${fmtG(c.rate)} ج.م</b></div>`).join('')}
+    ${list.length ? '' : '<p class="subtle" style="font-size:12.5px;line-height:1.7;margin-top:8px">لسه مفيش عملات. ضيف عملة تحت واكتب سعرها بالجنيه، وبعدها اختارها في أي محفظة.</p>'}
+  </div>
+  <div class="sec"><h2>ضيف أو عدّل</h2></div>
+  <div class="panel">
+    <div class="field"><label>الكود</label><input id="curCode" maxlength="4" placeholder="USD" style="text-transform:uppercase"></div>
+    <div class="field"><label>الاسم (اختياري)</label><input id="curName" maxlength="20" placeholder="دولار"></div>
+    <div class="field"><label>١ وحدة = كام جنيه؟</label><input id="curRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="50.00"></div>
+    <button class="btn gold" onclick="saveCur()">حفظ السعر</button>
+    <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">لما تغيّر السعر، الإجماليات والتقارير والميزانيات بتتحسب بالسعر الجديد. العمليات القديمة بتفضل بالقيمة اللي كانت يوم ما اتسجلت.</div>
+  </div>`;
+}
 function viewSettings() {
   return `<section class="greet"><h1>الإعدادات</h1><p>إعدادات التطبيق نفسه — مش بياناتك.</p></section>
   <div class="sec"><h2>كلام مليم</h2></div>
@@ -5321,6 +5439,12 @@ function viewSettings() {
       <button class="chip ${nudgeMode() === 'off' ? 'on gold' : ''}" onclick="setNudge('off')">مقفول</button>
     </div>
     <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">لما تصرف كتير — تعدّي ميزانية فئة، تكرر نفس الحاجة، أو تصرف أكتر من عادتك — مليم بيعلّق. «هادي» يخفف الكلام، و«مقفول» يسكته خالص.</div>
+    <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7">مليم بيجاوب من بياناتك اللي على جهازك — مفيش أي كلام أو رقم بيطلع من الموبايل، ولا محتاج نت عشان يرد.</div>
+  </div>
+  <div class="sec"><h2>العملات</h2></div>
+  <div class="panel">
+    <div class="kv"><span>عملات غير الجنيه</span><b>${(data.currencies || []).length}</b></div>
+    <button class="btn line" style="margin-top:10px" onclick="sub('currencies')">إدارة العملات وأسعارها</button>
   </div>
   <div class="sec"><h2>البيانات</h2></div>
   <div class="panel">
@@ -6120,8 +6244,12 @@ function startSplash() {
   const u = currentUser();
   const nm = (u && u.name) || (data && data.settings && data.settings.name) || '';
   const hi = document.getElementById('spHi'), nn = document.getElementById('spName'), sq = document.getElementById('spSq');
-  if (hi) hi.textContent = greeting().replace(/\s*؟\s*$/, '') + ' يا';
-  if (nn) nn.textContent = nm || 'فكة';
+  if (hi) {
+    const fn = displayName(nm);
+    if (fn) hi.textContent = greeting().replace(/\s*؟\s*$/, '') + ' يا ' + fn;
+    else hi.style.display = 'none';
+  }
+  if (nn && !nn.textContent) nn.textContent = 'فكة';
   if (sq) { let h = ''; for (let i = 0; i < 15; i++) h += '<i style="--i:' + i + '"></i>'; sq.innerHTML = h; }
   splashActive = true;
   el.classList.remove('out');
